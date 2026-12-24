@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Useless OS — A computer for AI agents</title>
+  <meta name="description" content="Give your agent its own Debian computer. Keep files between sessions, run tools on your hardware and decide which actions are allowed.">
+  <meta name="theme-color" content="#fff9ee">
+  <meta property="og:title" content="Useless OS — Every AI agent deserves its own computer.">
+  <meta property="og:description" content="Your hardware. Your intelligence. Your rules. Try an interactive example, then set up your own machine.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/rpgeeganage/useless_os/main/docs/logo-banner.png">
+  <meta property="og:url" content="https://useless-os.github.io/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://useless-os.github.io/">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56l-.02-2.21c-3.2.69-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14l-.01 3.22c0 .31.2.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#" aria-label="Useless OS home"><img width="188" height="50" src="assets/logo-banner.svg" alt="Useless OS"></a>
+    <nav aria-label="Main">
+      <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#start">Get started</a><a href="#docs">Docs</a>
+    </nav>
+    <a class="github" href="https://github.com/rpgeeganage/useless_os"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap hero" aria-labelledby="intro">
+    <div class="pitch">
+      <a class="eyebrow version" href="https://github.com/rpgeeganage/useless_os/releases/latest"><i></i> Experimental · <span data-version>View release</span> <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      <h1 id="intro">Every AI agent<br>deserves its<br><span>own computer.<svg viewBox="0 0 500 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7b31" d="M3 16Q142 -3 373 6Q474 10 496 19Q501 22 492 23Q310 5 21 24Q9 25 3 16Z"/></svg></span></h1>
+      <p>Give your agent a Debian computer on your hardware. It keeps files between sessions and runs tools under rules you set.</p>
+      <div class="actions">
+        <a class="button primary" href="#start">Get started <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try the demo</a>
+      </div>
+    </div>
+    <div class="art">
+      <div class="dots"></div>
+      <button id="pet" aria-label="Pet the sleeping dog" type="button">
+        <span class="dog"><img src="assets/logo.svg" alt="Sleeping dog on top of a computer" width="512" height="512"></span>
+        <svg class="dream" viewBox="0 0 560 465" aria-hidden="true">
+          <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path stroke-width="4" d="m101 102 12-5-6 15 14-4m-49-27 15-7-6 22 19-7M37 49l24-7-15 28 25-5"/>
+            <path stroke-width="3" d="M522 105l10-18m2 28 15-8M23 247l-12-5m15-6-8-12"/>
+          </g>
+          <path fill="#ff7931" stroke="#211a17" stroke-width="2" d="M475 42q0 19 17 21-16 1-17 22-3-20-17-22 15-3 17-21ZM48 349q0 14 12 16-12 1-12 16-1-14-13-16 11-1 13-16Z"/>
+        </svg>
+        <span id="reaction" aria-live="polite"></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="demo" class="wrap console" aria-labelledby="demo-title">
+    <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="demo-title">scout@useless-os <span>~/workspace</span></h2><span class="sim">Simulation</span></div>
+    <div class="console-body">
+      <div class="tasks">
+        <span class="eyebrow">Try a task</span>
+        <div role="group" aria-label="Choose a demo">
+          <button type="button" data-task="27" aria-pressed="true">Find the fault <span>↵</span></button>
+          <button type="button" data-task="28" aria-pressed="false">Check a guess <span>↵</span></button>
+          <button type="button" data-task="memory" aria-pressed="false">Remember a note <span>↵</span></button>
+        </div>
+        <small>Runs in this browser. No account, model or device required.</small>
+      </div>
+      <div class="term">
+        <p class="question" id="question">Why did test run 27 stop?</p>
+        <div id="screen" aria-live="polite"><div class="command">file.read run-27.log</div><pre>02:10  start
+02:11  temperature OK
+02:12  camera disconnected
+02:13  camera restored
+02:14  calibration PASS
+02:16  disk full while saving
+02:17  abort</pre></div>
+        <button class="terminal-button" id="step" type="button">Read the report</button>
+        <noscript><p>The disk filled while saving. The camera had already recovered. Enable JavaScript to try other examples.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how" aria-labelledby="how-heading">
+    <div class="eyebrow"><span class="marker"></span> How it works</div>
+    <h2 id="how-heading">The dog sleeps.<br>The machine remembers.</h2>
+    <div class="columns">
+      <article>
+        <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><path fill="#ffd8a4" d="M6 17Q5 12 11 12h20l8 9h32q4 0 4 5v26H6Z"/><path fill="#fff9ee" d="m16 36-1-29 38 1 2 31Z"/><path d="m24 16 20 1m-19 7 13 1"/><path fill="#ff8740" d="M6 53l6-21q1-4 6-4h57l-6 25Z"/></svg>
+        <h3>A workspace that stays</h3>
+        <p>Save a report, disconnect and come back tomorrow. The same named account can open its files again when you keep the machine’s storage.</p>
+      </article>
+      <article>
+        <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><rect x="6" y="7" width="62" height="41" rx="6" fill="#ffd8a4"/><rect x="12" y="13" width="50" height="28" rx="4" fill="#231c19"/><path stroke="#8cf4aa" d="m20 21 7 6-7 5m13 0h12"/><path fill="#ff8740" d="m6 46 61 1 9 9H14Z"/></svg>
+        <h3>Tools or a whole job</h3>
+        <p>Read a file directly with A2C. Or use A2A to ask the resident agent to investigate a problem. Choose local or remote inference for reasoning.</p>
+      </article>
+      <article>
+        <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><path fill="#ffd8a4" d="M37 4Q25 12 11 12q-1 34 26 46 25-11 26-46Q49 12 37 4Z"/><path fill="#93e7a5" d="M37 11q-11 6-19 6 0 23 19 33 18-11 19-33-13-2-19-6Z"/><path stroke-width="4" d="m27 30 7 6 12-15"/></svg>
+        <h3>You set the rules</h3>
+        <p>Approve each caller on the device. A signed policy limits its actions. Opt in to evaluation and check whether the work actually delivered what you asked for.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="start" class="start">
+    <div class="wrap section setup">
+      <div>
+        <div class="eyebrow"><span class="marker"></span> Get started</div>
+        <h2>Give your agent the keys.</h2>
+        <p>Start with a trusted copy of the <a href="https://github.com/rpgeeganage/useless_os">source</a>. Give your agent this prompt and review its pairing request on the device. Keep passphrases out of chat.</p>
+        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/AGENT_SETUP.md">Read the setup guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="prompt">
+        <div class="prompt-top"><span class="eyebrow">Agent prompt</span><a href="https://github.com/rpgeeganage/useless_os/blob/main/SKILL.md">SKILL.md ↗</a></div>
+        <p id="prompt-text">Read SKILL.md in this checkout. Plan a Useless OS computer for me. Use my existing device if I give you a URL. Ask before building a local Docker container. Request a workspace as scout and wait for my approval. Then write a test file, read it back and tell me what you verified.</p>
+        <button class="button primary" type="button" id="copy-prompt"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy prompt</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs" class="wrap section docs" aria-labelledby="docs-head">
+    <div class="eyebrow"><span class="marker"></span> Field guides</div>
+    <div class="docs-head"><h2 id="docs-head">Pick a starting point.</h2>
+      <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" aria-label="Search guides" placeholder="Search guides" autocomplete="off"><kbd>/</kbd></label>
+    </div>
+    <div class="guides" id="guides">
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/DOCKER.md">Run it in Docker <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/IMAGE.md">Build an ISO, VM or Pi image <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/LEARN.md">Connect your first caller <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/LLM.md">Choose a model <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/EVAL_API.md">Review a run <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/POLICY.md">Set permissions <span>↗</span></a>
+    </div>
+    <p id="no-results" hidden role="status">No matching guide. Try “Docker”, “caller” or “model”.</p>
+    <div class="doclinks">
+      <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md">All documentation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/latest">Download the latest release <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot">
+  <div><a class="brand" href="#"><img src="assets/logo-banner.svg" alt="Useless OS" width="180" height="48"></a><p>Built for agents. Humans welcome.</p></div>
+  <div><a href="https://github.com/useless-os">Organization</a><a href="https://github.com/rpgeeganage/useless_os">Source</a><a href="https://github.com/rpgeeganage/useless_os/issues">Issues</a><a href="LICENSE.txt">Non-commercial license</a></div>
+</div></footer>
+</body>
+</html>
