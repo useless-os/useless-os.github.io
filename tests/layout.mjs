@@ -32,12 +32,17 @@ try {
       await page.getByRole('link', {name:'Try a sample task'}).click();
       assert.equal(new URL(page.url()).hash, '#demo');
       const frame = page.frameLocator('#demo iframe');
-      await frame.locator('#send').waitFor();
-      await capture('#demo', 'console');
+      const consoleFrame = await (await page.locator('#demo iframe').elementHandle()).contentFrame();
       for (const [key, text] of [['27','disk full while saving'], ['28','unknown'], ['note','behind the oats']]) {
         if (key !== '27') await page.locator('[data-task="' + key + '"]').click();
+        await consoleFrame.waitForURL(url => url.searchParams.get('case') === key);
         await frame.locator('#status-text').filter({hasText:'ready'}).waitFor();
         assert.ok(await frame.locator('.shell').evaluate(node => getComputedStyle(node).display === 'grid'));
+        if (key === '27') {
+          await frame.locator('#send').click({trial:true});
+          await consoleFrame.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+          await capture('#demo', 'console');
+        }
         await frame.locator('#send').click();
         await frame.locator('.msg.agent').waitFor();
         await frame.locator('#tab-files').click();
