@@ -2,8 +2,10 @@
 
 [Visit the site](https://useless-os.github.io/) · [Source code](https://github.com/rpgeeganage/useless_os) · [Documentation](https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md)
 
-The site lives in `public/`. The interactive examples run entirely in the browser. No credentials, live device or inference service are involved.
+The site lives in `public/`. The guided preview uses the device's Talk and Files markup, stylesheet, logo and rendering functions with the two public benchmark logs and reference files. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
 
-For a local preview, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory public` and visit [localhost](http://127.0.0.1:8080/). Push to `main` to deploy through GitHub Pages.
+Use Node 20+ and a reviewed checkout of [Useless OS v0.1.2](https://github.com/rpgeeganage/useless_os/tree/v0.1.2). Run `node build.mjs /path/to/useless_os` and then `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist`. Visit [localhost](http://127.0.0.1:8080/). A push to `main` deploys only `dist/` via GitHub Pages.
+
+Run `npm ci --ignore-scripts` and `npm test` after building. For a new release, review the public source changes before updating the pinned revision in [the Pages workflow](.github/workflows/pages.yml). Check all three demo cases and the version-specific setup instructions. The build indexes the Markdown guide headings and fails if required console sections have moved.
 
 The [project license](LICENSE) applies to the site and dog artwork. [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) is bundled under the [SIL Open Font License](public/assets/OFL.txt).

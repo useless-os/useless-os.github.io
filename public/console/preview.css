@@ -1,0 +1,19 @@
+/* The console stylesheet is copied byte for byte. These are demo-only affordances. */
+.tab:disabled { opacity: .55; cursor: default; }
+#profile-flag { color: var(--uos-demo); border-color: var(--uos-demo); }
+#device-state, .online-bars { color: var(--uos-demo); }
+#prompt[readonly] { cursor: default; }
+#file-list { flex: none; max-height: 32%; }
+.source-lines { overflow-wrap: anywhere; }
+.source-head { text-transform: uppercase; }
+@media(max-width:550px) {
+  .source-lines { padding: 10px; }
+  .source-lines li { grid-template-columns: 18px 45px minmax(0,1fr); gap: 6px; font-size: 13px; }
+  .topbar { gap: 6px; }
+  .brand-sub { font-size: 11px; }
+  .online { font-size: 12px; }
+  .online-bars { display: none; }
+  .tab { padding-inline: 8px; }
+  .meta-strip { gap: 8px; }
+  .meta-phone { font-size: 12px; }
+}

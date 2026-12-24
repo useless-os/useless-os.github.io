@@ -1,58 +1,18 @@
 'use strict';
 
 const byId = id => document.getElementById(id);
-const demos = {
-  '27': {
-    question: 'Why did test run 27 stop?',
-    stages: [
-      ['file.read run-27.log', byId('screen').querySelector('pre').textContent, 'Read the report'],
-      ['file.read report-27.txt', 'The disk filled while saving at 02:16.\nThe run stopped a minute later.\n\nThe camera recovered at 02:13 and calibration passed at 02:14. Check free space first.', 'Back to the log']
-    ]
-  },
-  '28': {
-    question: 'Did the disk fill up again in run 28?',
-    stages: [
-      ['file.read missing-28.log', '03:40  start\n03:41  temperature OK\n03:42  abort', 'Read the report'],
-      ['file.read report-28.txt', 'Cause unknown.\n\nThe log records an abort. There is no disk error or other explanation in this run. Check the device logs around 03:42.', 'Back to the log']
-    ]
-  },
-  memory: {
-    question: 'Where did we hide the dog treats?',
-    stages: [
-      ['memory.write treats', '“Top shelf, behind the oats.”\n\nNote saved to the local computer.', 'Simulate a reboot'],
-      ['boot', 'The computer restarted with the same storage.\nThe previous session is closed.', 'Find the note'],
-      ['memory.find treats', 'Top shelf, behind the oats.\n\nThe dog would like to know why this was written down.', 'Try it again']
-    ]
-  }
+const tasks = {
+  '27': 'A camera went offline. Did that stop the test? Send the sample prompt, then open Files to check the report.',
+  '28': 'The next log ends in an abort. Is there enough evidence to name a cause? Send the prompt and check the report in Files.',
+  note: 'Send the prompt to save a note in the simulated workspace. Open Files to read it back. Changing examples clears the demo.'
 };
-
-let task = '27';
-let stage = 0;
 const taskButtons = document.querySelectorAll('[data-task]');
-function showTask() {
-  for (const button of taskButtons) button.setAttribute('aria-pressed', String(button.dataset.task === task));
-  const demo = demos[task];
-  const [command, output, next] = demo.stages[stage];
-  byId('question').textContent = demo.question;
-  const line = document.createElement('div');
-  line.className = 'command';
-  line.textContent = command;
-  const contents = document.createElement('pre');
-  contents.textContent = output;
-  if (stage) contents.className = 'insight';
-  byId('screen').replaceChildren(line, contents);
-  byId('step').textContent = next;
-}
 for (const button of taskButtons) button.addEventListener('click', () => {
-  task = button.dataset.task;
-  stage = 0;
-  showTask();
+  for (const other of taskButtons) other.setAttribute('aria-pressed', String(button === other));
+  const task = button.dataset.task;
+  byId('guide').textContent = tasks[task];
+  document.querySelector('#demo iframe').src = 'console/index.html?case=' + task;
 });
-byId('step').addEventListener('click', () => {
-  stage = (stage + 1) % demos[task].stages.length;
-  showTask();
-});
-
 let pets = 0;
 let nap;
 byId('pet').addEventListener('click', () => {
@@ -81,6 +41,15 @@ byId('copy-prompt').addEventListener('click', async () => {
   copied = setTimeout(() => { label.textContent = 'Copy prompt'; }, 3000);
 });
 
+const routes = document.querySelectorAll('[data-path]');
+for (const choice of routes) choice.addEventListener('click', () => {
+  for (const other of routes) other.setAttribute('aria-pressed', String(other === choice));
+  const direct = choice.dataset.path === 'direct';
+  byId('request').textContent = direct ? 'A2C · file.read' : 'A2A · SendMessage';
+  byId('middle').textContent = direct ? 'Policy check' : 'Resident agent + policy';
+  byId('response').textContent = direct ? 'Log contents' : 'Task result';
+});
+
 const query = byId('query');
 const guides = Array.from(byId('guides').querySelectorAll('a'));
 function search() {
@@ -88,7 +57,7 @@ function search() {
   let hits = 0;
   for (const link of guides) {
     const content = (link.textContent + ' ' + (link.dataset.search || '')).toLowerCase();
-    link.hidden = !terms.every(word => content.includes(word));
+    link.hidden = (!terms[0] && link.hasAttribute('data-extra')) || !terms.every(word => content.includes(word));
     if (!link.hidden) hits++;
   }
   byId('no-results').hidden = hits !== 0;

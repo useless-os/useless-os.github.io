@@ -16,10 +16,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node --check public/app.js
+        with:
+          persist-credentials: false
+      - name: Get reviewed public console and docs
+        uses: actions/checkout@v4
+        with:
+          repository: rpgeeganage/useless_os
+          ref: 27e94634ea52e6bbce4450ea54895198a9dcc119
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            web
+            docs
+            examples/bench
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit
+      - run: node build.mjs source
+      - run: node --check dist/app.js && node --check dist/console/demo.js
+      - run: npm test
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: public
+          path: dist
   deploy:
     needs: check
     permissions:

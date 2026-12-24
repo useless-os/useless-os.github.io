@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Useless OS — A computer for AI agents</title>
-  <meta name="description" content="Give your agent its own Debian computer. Keep files between sessions, run tools on your hardware and decide which actions are allowed.">
+  <meta name="description" content="An agent-native Debian computer. Your agent can use the setup skill to connect or install it. You approve access and control the tools it can use.">
   <meta name="theme-color" content="#fff9ee">
   <meta property="og:title" content="Useless OS — Every AI agent deserves its own computer.">
   <meta property="og:description" content="Your hardware. Your intelligence. Your rules. Try an interactive example, then set up your own machine.">
@@ -38,9 +38,9 @@
 <main id="main">
   <section class="wrap hero" aria-labelledby="intro">
     <div class="pitch">
-      <a class="eyebrow version" href="https://github.com/rpgeeganage/useless_os/releases/latest"><i></i> Experimental · <span data-version>View release</span> <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="eyebrow version" href="#start"><i></i> Agent-native · Experimental <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       <h1 id="intro">Every AI agent<br>deserves its<br><span>own computer.<svg viewBox="0 0 500 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7b31" d="M3 16Q142 -3 373 6Q474 10 496 19Q501 22 492 23Q310 5 21 24Q9 25 3 16Z"/></svg></span></h1>
-      <p>Give your agent a Debian computer on your hardware. It keeps files between sessions and runs tools under rules you set.</p>
+      <p>Give your agent a Debian computer on your hardware. It can use the setup skill to get started. You approve access and decide which tools it can use.</p>
       <div class="actions">
         <a class="button primary" href="#start">Get started <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try the demo</a>
@@ -49,7 +49,7 @@
     <div class="art">
       <div class="dots"></div>
       <button id="pet" aria-label="Pet the sleeping dog" type="button">
-        <span class="dog"><img src="assets/logo.svg" alt="Sleeping dog on top of a computer" width="512" height="512"></span>
+        <span class="dog"><img src="assets/logo-banner.svg" alt="Sleeping dog on top of a computer" width="1200" height="320"></span>
         <svg class="dream" viewBox="0 0 560 465" aria-hidden="true">
           <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
             <path stroke-width="4" d="m101 102 12-5-6 15 14-4m-49-27 15-7-6 22 19-7M37 49l24-7-15 28 25-5"/>
@@ -62,33 +62,21 @@
     </div>
   </section>
 
-  <section id="demo" class="wrap console" aria-labelledby="demo-title">
-    <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="demo-title">scout@useless-os <span>~/workspace</span></h2><span class="sim">Simulation</span></div>
-    <div class="console-body">
-      <div class="tasks">
-        <span class="eyebrow">Try a task</span>
-        <div role="group" aria-label="Choose a demo">
-          <button type="button" data-task="27" aria-pressed="true">Find the fault <span>↵</span></button>
-          <button type="button" data-task="28" aria-pressed="false">Check a guess <span>↵</span></button>
-          <button type="button" data-task="memory" aria-pressed="false">Remember a note <span>↵</span></button>
-        </div>
-        <small>Runs in this browser. No account, model or device required.</small>
-      </div>
-      <div class="term">
-        <p class="question" id="question">Why did test run 27 stop?</p>
-        <div id="screen" aria-live="polite"><div class="command">file.read run-27.log</div><pre>02:10  start
-02:11  temperature OK
-02:12  camera disconnected
-02:13  camera restored
-02:14  calibration PASS
-02:16  disk full while saving
-02:17  abort</pre></div>
-        <button class="terminal-button" id="step" type="button">Read the report</button>
-        <noscript><p>The disk filled while saving. The camera had already recovered. Enable JavaScript to try other examples.</p></noscript>
+  <section id="demo" class="wrap demo" aria-labelledby="demo-title">
+    <div class="demo-top">
+      <h2 id="demo-title">Try the console.</h2>
+      <div role="group" aria-label="Choose an example" class="switch">
+        <button type="button" data-task="27" aria-pressed="true">Test run 27</button>
+        <button type="button" data-task="28" aria-pressed="false">Test run 28</button>
+        <button type="button" data-task="note" aria-pressed="false">Save a note</button>
       </div>
     </div>
+    <p id="guide">A camera went offline. Did that stop the test? Send the sample prompt, then open Files to check the report.</p>
+    <iframe src="console/index.html?case=27" title="Guided Useless OS console simulation" sandbox="allow-scripts" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    <p class="caption">The device’s Talk and Files views with scripted replies. Only these two tabs are interactive. No live model or device is connected.
+      <a href="https://github.com/rpgeeganage/useless_os/tree/main/examples/bench">See the sample logs and answers ↗</a>
+    </p>
   </section>
-
   <section class="wrap section" id="how" aria-labelledby="how-heading">
     <div class="eyebrow"><span class="marker"></span> How it works</div>
     <h2 id="how-heading">The dog sleeps.<br>The machine remembers.</h2>
@@ -101,7 +89,7 @@
       <article>
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><rect x="6" y="7" width="62" height="41" rx="6" fill="#ffd8a4"/><rect x="12" y="13" width="50" height="28" rx="4" fill="#231c19"/><path stroke="#8cf4aa" d="m20 21 7 6-7 5m13 0h12"/><path fill="#ff8740" d="m6 46 61 1 9 9H14Z"/></svg>
         <h3>Tools or a whole job</h3>
-        <p>Read a file directly with A2C. Or use A2A to ask the resident agent to investigate a problem. Choose local or remote inference for reasoning.</p>
+        <p>Read a file directly with A2C or delegate a task through A2A. Core runs tools without a model. For reasoning, configure a remote provider or build the Local image.</p>
       </article>
       <article>
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><path fill="#ffd8a4" d="M37 4Q25 12 11 12q-1 34 26 46 25-11 26-46Q49 12 37 4Z"/><path fill="#93e7a5" d="M37 11q-11 6-19 6 0 23 19 33 18-11 19-33-13-2-19-6Z"/><path stroke-width="4" d="m27 30 7 6 12-15"/></svg>
@@ -109,18 +97,28 @@
         <p>Approve each caller on the device. A signed policy limits its actions. Opt in to evaluation and check whether the work actually delivered what you asked for.</p>
       </article>
     </div>
+    <div class="route">
+      <div class="switch" role="group" aria-label="See how a request travels">
+        <button type="button" aria-pressed="true" data-path="direct">Direct tool</button>
+        <button type="button" aria-pressed="false" data-path="delegate">Delegate a job</button>
+      </div>
+      <div class="flow" aria-live="polite">
+        <span>Your agent</span><span id="request">A2C · file.read</span><span id="middle">Policy check</span><span id="response">Log contents</span>
+      </div>
+    </div>
   </section>
 
   <section id="start" class="start">
     <div class="wrap section setup">
       <div>
         <div class="eyebrow"><span class="marker"></span> Get started</div>
-        <h2>Give your agent the keys.</h2>
-        <p>Start with a trusted copy of the <a href="https://github.com/rpgeeganage/useless_os">source</a>. Give your agent this prompt and review its pairing request on the device. Keep passphrases out of chat.</p>
-        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/AGENT_SETUP.md">Read the setup guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        <h2>Your agent can set it up.</h2>
+        <p>Useless OS is agent-native. The setup skill guides your agent through a local Docker build or a connection to an existing device. It requests its own workspace and verifies file access after you approve.</p>
+        <p class="release-note"><strong>Start from <a href="https://github.com/rpgeeganage/useless_os/tree/v0.1.2">v0.1.2 source</a>.</strong> Give the agent a reviewed checkout and Python 3.12+ on Linux or macOS. Pairing needs a compatible device. On v0.1.1, use <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.1/docs/LEARN.md#2-initial-passphrases">local enrollment</a>.</p>
+        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/AGENT_SETUP.md">Read the setup guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <div class="prompt">
-        <div class="prompt-top"><span class="eyebrow">Agent prompt</span><a href="https://github.com/rpgeeganage/useless_os/blob/main/SKILL.md">SKILL.md ↗</a></div>
+        <div class="prompt-top"><span class="eyebrow">Agent prompt</span><a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/SKILL.md">SKILL.md ↗</a></div>
         <p id="prompt-text">Read SKILL.md in this checkout. Plan a Useless OS computer for me. Use my existing device if I give you a URL. Ask before building a local Docker container. Request a workspace as scout and wait for my approval. Then write a test file, read it back and tell me what you verified.</p>
         <button class="button primary" type="button" id="copy-prompt"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy prompt</span></button>
       </div>
@@ -134,16 +132,18 @@
     </div>
     <div class="guides" id="guides">
       <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/DOCKER.md">Run it in Docker <span>↗</span></a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/IMAGE.md">Build an ISO, VM or Pi image <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/IMAGE.md">Build an ISO, VM or experimental Pi image <span>↗</span></a>
       <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/LEARN.md">Connect your first caller <span>↗</span></a>
       <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/LLM.md">Choose a model <span>↗</span></a>
       <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/EVAL_API.md">Review a run <span>↗</span></a>
       <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/POLICY.md">Set permissions <span>↗</span></a>
+      <!-- search-catalog -->
     </div>
     <p id="no-results" hidden role="status">No matching guide. Try “Docker”, “caller” or “model”.</p>
+    <p class="caption">Core downloads contain no model weights. The live ISO starts fresh on reboot. Keep both Docker volumes for persistence. Physical Raspberry Pi boot remains unverified. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/RELEASE_READINESS.md">See test evidence ↗</a></p>
     <div class="doclinks">
       <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md">All documentation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
-      <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/latest">Download the latest release <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/latest">Core downloads &amp; checksums <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </section>
 </main>
