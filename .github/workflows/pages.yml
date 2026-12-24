@@ -36,6 +36,19 @@ jobs:
       - run: node build.mjs source
       - run: node --check dist/app.js && node --check dist/console/demo.js
       - run: npm test
+      - name: Test the built demo and diagram on desktop and mobile
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory dist > /dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          CHROME_BIN="$(command -v google-chrome)" node tests/layout.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-checks
+          path: checks/*.png
+          if-no-files-found: ignore
+          retention-days: 3
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

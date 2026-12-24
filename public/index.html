@@ -43,13 +43,13 @@
       <p>Give your agent a Debian computer on your hardware. It can use the setup skill to get started. You approve access and decide which tools it can use.</p>
       <div class="actions">
         <a class="button primary" href="#start">Get started <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try the demo</a>
+        <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try a sample task</a>
       </div>
     </div>
     <div class="art">
       <div class="dots"></div>
       <button id="pet" aria-label="Pet the sleeping dog" type="button">
-        <span class="dog"><img src="assets/logo-banner.svg" alt="Sleeping dog on top of a computer" width="1200" height="320"></span>
+        <span class="dog"><img src="assets/logo.svg" alt="A sleeping dog draped over the Useless OS computer" width="512" height="512"></span>
         <svg class="dream" viewBox="0 0 560 465" aria-hidden="true">
           <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
             <path stroke-width="4" d="m101 102 12-5-6 15 14-4m-49-27 15-7-6 22 19-7M37 49l24-7-15 28 25-5"/>
@@ -64,7 +64,10 @@
 
   <section id="demo" class="wrap demo" aria-labelledby="demo-title">
     <div class="demo-top">
-      <h2 id="demo-title">Try the console.</h2>
+      <div>
+        <div class="eyebrow"><span class="marker"></span> Scripted demo · No setup</div>
+        <h2 id="demo-title">Try the console.</h2>
+      </div>
       <div role="group" aria-label="Choose an example" class="switch">
         <button type="button" data-task="27" aria-pressed="true">Test run 27</button>
         <button type="button" data-task="28" aria-pressed="false">Test run 28</button>
@@ -97,15 +100,89 @@
         <p>Approve each caller on the device. A signed policy limits its actions. Opt in to evaluation and check whether the work actually delivered what you asked for.</p>
       </article>
     </div>
-    <div class="route">
-      <div class="switch" role="group" aria-label="See how a request travels">
-        <button type="button" aria-pressed="true" data-path="direct">Direct tool</button>
-        <button type="button" aria-pressed="false" data-path="delegate">Delegate a job</button>
+    <figure class="route" id="paths" aria-labelledby="route-title">
+      <figcaption>
+        <h3 id="route-title">One log. Two ways to use it.</h3>
+        <div class="switch" role="group" aria-label="Compare ways to use the same log">
+          <button type="button" aria-controls="journey" aria-pressed="true" data-path="direct">Direct tools</button>
+          <button type="button" aria-controls="journey" aria-pressed="false" data-path="delegate">Delegate a job</button>
+        </div>
+      </figcaption>
+      <div id="journey" data-mode="direct" aria-live="polite" aria-atomic="true">
+        <div class="flow">
+          <div class="station">
+            <svg class="drawing" viewBox="0 0 150 118" aria-hidden="true">
+              <ellipse class="shade" cx="76" cy="107" rx="51" ry="5"/>
+              <g transform="rotate(-5 74 65)">
+                <path d="M70 32V16" stroke-width="4"/><circle cx="70" cy="12" r="6" fill="#ff843f"/>
+                <path fill="#ff843f" d="M46 72h52l9 27q-28 10-68 0z"/>
+                <rect x="19" y="44" width="108" height="23" rx="7" fill="#ff843f"/>
+                <rect x="29" y="26" width="88" height="55" rx="17" fill="#ffdcac"/>
+                <rect x="39" y="36" width="68" height="34" rx="11" fill="#241b18"/>
+                <path d="M60 48v9m28-9v9" stroke="#94faae" stroke-width="7"/>
+                <path d="M70 57q4 4 8 0" stroke="#94faae"/>
+                <path d="M69 91h14M11 39l-7-5m13-4-4-9m116 9 7-9m-1 17 10-2"/>
+              </g>
+              <path fill="#fff8e9" d="M96 82q-4-3-9 2l-9 14q-3 7 3 9l30 1q3 0 6-4l10-16q3-6-3-6z"/>
+              <path d="m96 90 3 4-7 4m10 0h9"/>
+            </svg>
+            <div><strong>Your agent</strong><p id="question">“Read run-27.log.”</p></div>
+          </div>
+          <div class="linkage">
+            <span id="request">A2C · file.read</span>
+            <svg viewBox="0 0 170 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M5 30Q75 -9 160 26"/><path class="head-tip" d="m150 11 13 16-20 4"/>
+            </svg>
+          </div>
+          <div class="station">
+            <svg class="drawing" viewBox="0 0 150 118" aria-hidden="true">
+              <ellipse class="shade" cx="75" cy="108" rx="61" ry="5"/>
+              <path fill="#ffc886" d="m29 22 14-10h70q10 0 12 11l6 50-19 14H29Z"/>
+              <rect x="21" y="21" width="94" height="66" rx="9" fill="#ffdfb2"/>
+              <rect x="30" y="29" width="76" height="46" rx="8" fill="#241b18"/>
+              <g stroke="#94faae" stroke-width="4">
+                <path class="file-art" d="m43 43 10 8-10 8m18 1h15"/>
+                <path class="job-art" d="M46 49v6m24-6v6m-13 1q2 3 5 0"/>
+              </g>
+              <path fill="#ffdfb2" d="M21 85h98l-9 18H14q-5 0-3-5Z"/>
+              <path d="M25 92h9m7 0h8m7 0h8m7 0h8M34 98h36M11 103h94"/>
+              <path fill="#91e7a6" d="M112 51q10 9 26 9-1 32-26 45-25-13-26-45 15 0 26-9Z"/>
+              <path d="m101 76 8 8 15-18" stroke-width="5"/>
+              <path d="m5 30 8 4m-1-19 7 8m112-6 6-7m-3 16 10-3"/>
+            </svg>
+            <div><strong id="middle">Useless OS</strong><p id="decision">Checks access and reads the file.</p></div>
+          </div>
+          <div class="linkage">
+            <span id="return-kind">File contents</span>
+            <svg viewBox="0 0 170 40" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M6 11q71 33 155 2"/><path class="head-tip" d="m143 6 20 6-13 16"/>
+            </svg>
+          </div>
+          <div class="station">
+            <svg class="drawing" viewBox="0 0 150 118" aria-hidden="true">
+              <ellipse class="shade" cx="74" cy="108" rx="51" ry="5"/>
+              <g class="file-art" transform="rotate(4 75 60)">
+                <rect x="17" y="24" width="114" height="74" rx="8" fill="#ff843f"/>
+                <rect x="17" y="19" width="114" height="74" rx="8" fill="#fff8e9"/>
+                <path d="M17 38h114M28 29h1m8 0h1m8 0h1" stroke-width="3.6"/>
+                <path d="M31 52h16m11 0h40M31 78h16m11 0h23"/>
+                <path d="M28 65h86" stroke="#ffae72" stroke-width="11"/><path d="M31 65h16m11 0h52"/>
+              </g>
+              <g class="job-art" transform="rotate(6 75 60)">
+                <path fill="#ff843f" d="M36 19h73v86H36z"/>
+                <path fill="#fff8e9" d="M42 11h52l20 20v66H42z"/>
+                <path fill="#ffdcac" d="M94 11v20h20z"/>
+                <path d="M54 32h27M54 46h47M54 56h46M54 66h20"/>
+                <circle cx="107" cy="84" r="20" fill="#91e7a6"/><path d="m97 85 7 6 13-15" stroke-width="4"/>
+              </g>
+              <path fill="#ffae72" d="M129 6q1 12 13 15-12 2-13 15-3-13-14-15 11-3 14-15Z"/>
+            </svg>
+            <div><strong id="response">A line from the log</strong><p id="result">02:16&nbsp; disk full while saving</p></div>
+          </div>
+        </div>
+        <p class="outcome" id="outcome">Your agent interprets the log. Core can read the file without a model.</p>
       </div>
-      <div class="flow" aria-live="polite">
-        <span>Your agent</span><span id="request">A2C · file.read</span><span id="middle">Policy check</span><span id="response">Log contents</span>
-      </div>
-    </div>
+    </figure>
   </section>
 
   <section id="start" class="start">

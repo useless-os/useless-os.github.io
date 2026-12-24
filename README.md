@@ -8,4 +8,8 @@ Use Node 20+ and a reviewed checkout of [Useless OS v0.1.2](https://github.com/r
 
 Run `npm ci --ignore-scripts` and `npm test` after building. For a new release, review the public source changes before updating the pinned revision in [the Pages workflow](.github/workflows/pages.yml). Check all three demo cases and the version-specific setup instructions. The build indexes the Markdown guide headings and fails if required console sections have moved.
 
+Each built page includes its matching styles and scripts. The preview URL includes the content hash so the site can change without mixing files from different deployments. The build also checks the preview's script and style hashes against its content security policy.
+
+Before publishing, CI runs `tests/layout.mjs` against a temporary local server. It checks the logo, both diagram paths and all three console examples across screen sizes. The run keeps screenshots for three days. To reproduce it, serve `dist/` on port 8080 as above and run `CHROME_BIN=/path/to/chrome node tests/layout.mjs`.
+
 The [project license](LICENSE) applies to the site and dog artwork. [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) is bundled under the [SIL Open Font License](public/assets/OFL.txt).

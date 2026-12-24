@@ -11,7 +11,10 @@ for (const button of taskButtons) button.addEventListener('click', () => {
   for (const other of taskButtons) other.setAttribute('aria-pressed', String(button === other));
   const task = button.dataset.task;
   byId('guide').textContent = tasks[task];
-  document.querySelector('#demo iframe').src = 'console/index.html?case=' + task;
+  const frame = document.querySelector('#demo iframe');
+  const next = new URL(frame.src);
+  next.searchParams.set('case', task);
+  frame.src = next.href;
 });
 let pets = 0;
 let nap;
@@ -42,12 +45,24 @@ byId('copy-prompt').addEventListener('click', async () => {
 });
 
 const routes = document.querySelectorAll('[data-path]');
+const pathCopy = {
+  question: '“Why did test run 27 stop?”',
+  request: 'A2A · SendMessage',
+  middle: 'Resident agent',
+  decision: 'Investigates with the tools your policy allows.',
+  'return-kind': 'Task result',
+  response: 'An explanation',
+  result: 'The disk filled while saving. The camera had recovered.',
+  outcome: 'The resident agent interprets the log. For reasoning, configure a remote model or build the Local image.'
+};
+const directCopy = Object.fromEntries(Object.keys(pathCopy).map(id => [id, byId(id).textContent]));
 for (const choice of routes) choice.addEventListener('click', () => {
   for (const other of routes) other.setAttribute('aria-pressed', String(other === choice));
-  const direct = choice.dataset.path === 'direct';
-  byId('request').textContent = direct ? 'A2C · file.read' : 'A2A · SendMessage';
-  byId('middle').textContent = direct ? 'Policy check' : 'Resident agent + policy';
-  byId('response').textContent = direct ? 'Log contents' : 'Task result';
+  const mode = choice.dataset.path;
+  byId('journey').dataset.mode = mode;
+  for (const [id, value] of Object.entries(mode === 'direct' ? directCopy : pathCopy)) {
+    byId(id).textContent = value;
+  }
 });
 
 const query = byId('query');

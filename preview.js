@@ -88,10 +88,9 @@ function submit() {
   get('send').setAttribute('aria-label', 'Replay example');
   get('status-text').textContent = 'sample complete · check Files';
 }
-get('composer').addEventListener('submit', event => {
-  event.preventDefault();
-  submit();
-});
+// The frame deliberately cannot submit forms, even if a browser blocks the submit event.
+get('send').addEventListener('click', submit);
+get('composer').addEventListener('submit', event => event.preventDefault());
 promptBox.addEventListener('keydown', event => {
   if (event.key === 'Enter') {
     event.preventDefault();

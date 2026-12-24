@@ -1,0 +1,68 @@
+// Gate Pages deployments on the published artifact, including the actual sandbox policy.
+import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+
+mkdirSync('checks', {recursive: true});
+const browser = await chromium.launch({executablePath: process.env.CHROME_BIN});
+try {
+  for (const width of [1440, 390, 320, 768, 1024, 3204]) {
+    const page = await browser.newPage({viewport: {width, height: 940}, reducedMotion: 'reduce'});
+    const errors = [];
+    page.setDefaultTimeout(8000);
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', event => { if (event.type() === 'error') errors.push(event.text()); });
+    try {
+      await page.goto('http://127.0.0.1:8080/');
+      await page.evaluate(() => document.fonts.ready);
+      const capture = async (selector, name) => {
+        if (width === 1440 || width === 390) {
+          await page.locator(selector).screenshot({path: 'checks/' + name + '-' + width + '.png'});
+        }
+      };
+      const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+      await capture('.hero', 'hero');
+      assert.ok(await fits(), 'Homepage overflows at ' + width);
+      assert.ok(await page.locator('#pet img').evaluate(img => {
+        const dog = img.getBoundingClientRect();
+        const area = img.closest('.art').getBoundingClientRect();
+        return img.naturalWidth > 0 && Math.abs(dog.height - dog.width) < 1 &&
+          dog.bottom <= area.bottom + 2 && getComputedStyle(img).objectFit === 'contain';
+      }), 'Incomplete dog at ' + width);
+      await page.getByRole('link', {name:'Try a sample task'}).click();
+      assert.equal(new URL(page.url()).hash, '#demo');
+      const frame = page.frameLocator('#demo iframe');
+      await frame.locator('#send').waitFor();
+      await capture('#demo', 'console');
+      for (const [key, text] of [['27','disk full while saving'], ['28','unknown'], ['note','behind the oats']]) {
+        if (key !== '27') await page.locator('[data-task="' + key + '"]').click();
+        await frame.locator('#status-text').filter({hasText:'ready'}).waitFor();
+        assert.ok(await frame.locator('.shell').evaluate(node => getComputedStyle(node).display === 'grid'));
+        await frame.locator('#send').click();
+        await frame.locator('.msg.agent').waitFor();
+        await frame.locator('#tab-files').click();
+        await frame.locator('#source-lines').filter({hasText:text}).waitFor();
+        await frame.locator('#tab-talk').click();
+        await frame.getByLabel('Replay example').click();
+      }
+      for (const mode of ['direct', 'delegate']) {
+        await page.locator('[data-path="' + mode + '"]').click();
+        assert.equal(await page.locator('#journey').getAttribute('data-mode'), mode);
+        await capture('#paths', mode);
+        assert.ok(await fits(), 'Diagram page overflows at ' + width);
+        assert.ok(await page.locator('#paths').evaluate(node => node.scrollWidth <= node.clientWidth + 1),
+          'Diagram content clipped at ' + width);
+      }
+      assert.deepEqual(errors, []);
+      console.log('Passed', width, 'px');
+    } catch (error) {
+      console.error(width, errors);
+      await page.screenshot({path: 'checks/failure-' + width + '.png'});
+      throw error;
+    } finally {
+      await page.close();
+    }
+  }
+} finally {
+  await browser.close();
+}

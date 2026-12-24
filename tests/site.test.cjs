@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const root = process.env.SITE_DIR || 'dist';
@@ -17,8 +18,9 @@ function mount(t, example) {
     runScripts: 'outside-only', virtualConsole: log
   });
   t.after(() => { dom.window.close(); assert.deepEqual(errors, []); });
-  dom.window.eval(read(frame ? 'console/demo.js' : 'app.js'));
   const document = dom.window.document;
+  assert.equal(document.querySelectorAll('script').length, 1);
+  dom.window.eval(document.querySelector('script').textContent);
   const ids = Array.from(document.querySelectorAll('[id]'), n => n.id);
   assert.equal(ids.length, new Set(ids).size);
   return selector => {
@@ -33,21 +35,61 @@ test('public page points to a real source checkout and a sandboxed preview', t =
   assert.match(find('main').textContent, /agent-native/i);
   assert.match(find('a[href$="SKILL.md"]').href, /\/v0\.1\.2\/SKILL.md$/);
   assert.equal(find('#demo iframe').getAttribute('sandbox'), 'allow-scripts');
-  assert.equal(find('#demo iframe').src, app + 'console/index.html?case=27');
+  const version = createHash('sha256').update(read('console/index.html')).digest('hex').slice(0,16);
+  const frameURL = id => app + 'console/index.html?case=' + id + '&v=' + version;
+  assert.equal(find('#demo iframe').src, frameURL('27'));
   for (const link of find('body').querySelectorAll('a[href^="#"]')) {
     if (link.hash) find(link.hash);
   }
   for (const id of ['28', 'note', '27']) {
     find('[data-task="' + id + '"]').click();
-    assert.equal(find('#demo iframe').src, app + 'console/index.html?case=' + id);
+    assert.equal(find('#demo iframe').src, frameURL(id));
     assert.equal(find('[data-task][aria-pressed="true"]').dataset.task, id);
   }
-  find('[data-path="delegate"]').click();
-  assert.match(find('#request').textContent, /A2A/);
-  find('[data-path="direct"]').click();
-  assert.match(find('#request').textContent, /A2C/);
   find('#pet').click();
   assert.ok(find('#reaction').textContent.length);
+});
+
+test('both documents carry matching styles and scripts and preserve the complete square logo', t => {
+  const find = mount(t);
+  const consoleView = mount(t, '27');
+  for (const get of [find, consoleView]) {
+    assert.equal(get('html').querySelectorAll('link[rel="stylesheet"], script[src]').length, 0);
+    assert.ok(get('style').textContent.length && get('script').textContent.length);
+  }
+  assert.equal(find('style').textContent, read('style.css'));
+  assert.equal(consoleView('style').textContent, read('console/app.css') + '\n' + read('console/preview.css'));
+  assert.equal(consoleView('script').textContent, read('console/demo.js'));
+  const policy = consoleView('meta[http-equiv]').content;
+  for (const tag of ['style', 'script']) {
+    const hash = createHash('sha256').update(consoleView(tag).textContent).digest('base64');
+    assert.ok(policy.includes(tag + "-src 'sha256-" + hash + "'"));
+  }
+  assert.equal(consoleView('#send').type, 'button');
+  const image = find('#pet img');
+  assert.equal(image.src, app + 'assets/logo.svg');
+  assert.equal(image.width, image.height);
+  const style = target => image.ownerDocument.defaultView.getComputedStyle(target);
+  assert.equal(style(image).objectFit, 'contain');
+  assert.equal(style(find('.dog')).overflow, 'visible');
+  assert.equal(style(find('#pet')).overflow, 'visible');
+});
+
+test('the diagram switches the caller, protocol, result, artwork and model requirement together', t => {
+  const find = mount(t);
+  const journey = find('#journey');
+  const shown = selector => journey.ownerDocument.defaultView.getComputedStyle(find(selector)).display !== 'none';
+  for (const mode of ['direct','delegate','direct']) {
+    find('[data-path="' + mode + '"]').click();
+    const direct = mode === 'direct';
+    assert.equal(journey.dataset.mode, mode);
+    assert.equal(find('[data-path][aria-pressed=true]').dataset.path, mode);
+    assert.equal(shown('#journey .file-art'), direct);
+    assert.equal(shown('#journey .job-art'), !direct);
+    assert.match(find('#request').textContent, direct ? /A2C · file.read/ : /A2A · SendMessage/);
+    assert.match(find('#result').textContent, direct ? /02:16\s+disk full/ : /camera had recovered/);
+    assert.match(find('#outcome').textContent, direct ? /without a model/ : /remote model/);
+  }
 });
 
 test('guide index is searchable and resets to six starting points', t => {
