@@ -48,13 +48,15 @@ test('public page points to a real source checkout and a sandboxed preview', t =
     assert.equal(find('[data-task][aria-pressed="true"]').dataset.task, id);
   }
   const line = find('#reaction');
-  assert.equal(line.textContent, 'might be AI slop :D');
+  assert.equal(line.textContent, 'might be AI slop 😄');
+  const face = find('#reaction .smile');
   let settle;
   line.ownerDocument.defaultView.setTimeout = fn => { settle = fn; };
   find('#pet').click();
   assert.equal(line.textContent, 'Five more minutes…');
   settle();
-  assert.equal(line.textContent, 'might be AI slop :D');
+  assert.equal(line.textContent, 'might be AI slop 😄');
+  assert.equal(find('#reaction .smile'), face);
 });
 
 test('both documents carry matching styles and scripts and preserve the complete square logo', t => {
@@ -109,6 +111,8 @@ test('guide index is searchable and resets to six starting points', t => {
     return Array.from(index.querySelectorAll('a:not([hidden])'), a => a.href);
   };
   assert.ok(index.children.length >= 22);
+  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/v0.1.2/docs/'));
+  assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/v0.1.2/docs/'));
   assert.ok(search('approval').length);
   assert.ok(search('backup').some(href => href.endsWith('STATE.md')));
   assert.ok(search('evaluation').some(href => href.endsWith('ONLINE_EVAL.md')));

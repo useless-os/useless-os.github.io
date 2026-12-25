@@ -8,6 +8,9 @@ import { join } from 'node:path';
 const source = process.argv[2];
 assert(source, 'Run node build.mjs /path/to/useless_os');
 const read = path => readFileSync(join(source, path), 'utf8');
+const versionLine = read('Cargo.toml').match(/^version\s*=\s*"([^"]+)"/m);
+assert(versionLine, 'Missing Useless OS version');
+const releaseTag = 'v' + versionLine[1];
 const write = (path, text) => writeFileSync(join('dist', path), text);
 const digest = (text, encoding = 'hex') => createHash('sha256').update(text).digest(encoding);
 function inline(tag, text) {
@@ -100,7 +103,7 @@ for (const file of docs) {
   const markdown = read('docs/' + file).replace(/^\x60{3}[\s\S]*?^\x60{3}/gm, '');
   const headers = Array.from(markdown.matchAll(/^#{1,4} (.+)$/gm), match => match[1]);
   assert(headers.length > 0, file + ' has no heading');
-  const url = 'https://github.com/rpgeeganage/useless_os/blob/main/docs/' + file;
+  const url = 'https://github.com/rpgeeganage/useless_os/blob/' + releaseTag + '/docs/' + file;
   const attrs = 'data-search="' + escape([file, aliases[file], ...headers].join(' ')) + '"';
   const link = '<a href="' + url + '">';
   if (section(home, 'id="guides"', '<!-- search-catalog -->').includes(link))
@@ -108,6 +111,11 @@ for (const file of docs) {
   else extras.push('      <a hidden data-extra ' + attrs + ' href="' + url + '">' + escape(headers[0]) + ' <span>↗</span></a>');
 }
 assert(home.includes('<!-- search-catalog -->'));
+assert(home.includes('/tree/' + releaseTag + '"'), 'Setup and preview releases differ');
+for (const link of home.matchAll(/useless_os\/(?:blob|tree)\/([^/"]+)\/(?:docs|examples|SKILL.md)[^"]*/g)) {
+  if (link[0] === 'useless_os/blob/v0.1.1/docs/LEARN.md#2-initial-passphrases') continue;
+  assert.equal(link[1], releaseTag, 'Guide or example refers to a different release');
+}
 const app = readFileSync('public/app.js', 'utf8');
 const styles = readFileSync('public/style.css', 'utf8');
 const version = digest(frame).slice(0, 16);
