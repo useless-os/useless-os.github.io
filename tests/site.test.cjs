@@ -36,12 +36,12 @@ test('public page points to a real source checkout and a sandboxed preview', t =
   assert.match(find('.debian-note').textContent, /Debian-first/);
   assert.match(find('.debian-note').textContent, /runs on Debian 13/i);
   assert.equal(find('.debian-note a').href,
-    'https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/DEBIAN_AGENT_API.md');
+    'https://github.com/rpgeeganage/useless_os/blob/main/docs/DEBIAN_AGENT_API.md');
   assert.match(find('#thesis-title').textContent, /One computer/i);
   assert.match(find('.thesis').textContent, /Ask by capability/i);
   assert.match(find('#openclaw-title').textContent, /computer it can explain/i);
   assert.equal(find('#openclaw a').href,
-    'https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/OPENCLAW.md');
+    'https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENCLAW.md');
   assert.match(find('#openclaw').textContent, /MCP stdio bridge/i);
   assert.equal(find('a[href="#openclaw"] span').textContent, 'OpenClaw');
   assert.match(find('a[href$="SKILL.md"]').href, /\/v0\.1\.2\/SKILL.md$/);
