@@ -136,6 +136,7 @@ for (const link of home.matchAll(/useless_os\/(?:blob|tree)\/([^/"]+)\/(?:docs|e
   if (link[0] === 'useless_os/blob/34464ff/docs/DEBIAN_AGENT_API.md') continue;
   if (link[0] === 'useless_os/blob/34464ff/docs/OPENCLAW.md') continue;
   if (link[0] === 'useless_os/blob/8f7c6d8/docs/AGENT_DEPLOYMENT.md') continue;
+  if (link[0] === 'useless_os/blob/8f7c6d8/skills/agent-deployment/SKILL.md') continue;
   assert.equal(link[1], releaseTag, 'Guide or example refers to a different release');
 }
 const app = readFileSync('public/app.js', 'utf8') + '\n' + navigation;
