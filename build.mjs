@@ -101,7 +101,8 @@ assert(!story.includes('@@') && story.includes('<style>'));
 mkdirSync('dist/story', {recursive:true});
 write('story/index.html', story);
 mkdirSync('dist/skills', { recursive:true });
-const catalog = buildSkills({source, client:process.argv[3], releaseTag, read, write, escape, inline, styles});
+const navigation = readFileSync('navigation.js', 'utf8');
+const catalog = buildSkills({source, client:process.argv[3], releaseTag, read, write, escape, inline, styles, navigation});
 let home = readFileSync('public/index.html', 'utf8')
   .replaceAll('@@total@@', String(catalog.total))
   .replaceAll('@@clients@@', String(catalog.clients))
@@ -135,7 +136,7 @@ for (const link of home.matchAll(/useless_os\/(?:blob|tree)\/([^/"]+)\/(?:docs|e
   if (link[0] === 'useless_os/blob/v0.1.1/docs/LEARN.md#2-initial-passphrases') continue;
   assert.equal(link[1], releaseTag, 'Guide or example refers to a different release');
 }
-const app = readFileSync('public/app.js', 'utf8');
+const app = readFileSync('public/app.js', 'utf8') + '\n' + navigation;
 const version = digest(frame).slice(0, 16);
 home = home.replace('      <!-- search-catalog -->', () => extras.join('\n'))
   .replace('<link rel="stylesheet" href="style.css">', () => inline('style', styles))

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 // Index source metadata only. Skill instructions are never run or injected as HTML.
-export function buildSkills({source, client, releaseTag, read, write, escape, inline, styles}) {
+export function buildSkills({source, client, releaseTag, read, write, escape, inline, styles, navigation}) {
   assert(client, 'Pass the reviewed client checkout after the release checkout');
   const revision = execFileSync('git', ['rev-parse','HEAD'], {cwd:client,encoding:'utf8'}).trim();
   assert.match(revision, /^[a-f0-9]{40}$/);
@@ -73,7 +73,7 @@ export function buildSkills({source, client, releaseTag, read, write, escape, in
   const homeStyles = styles.replaceAll('url("assets/', 'url("../assets/');
   const page = file('index.html')
     .replace('<!-- styles -->', () => inline('style',homeStyles + '\n' + file('style.css')))
-    .replace('<!-- script -->', () => inline('script',file('app.js')))
+    .replace('<!-- script -->', () => inline('script',file('app.js') + '\n' + navigation))
     .replace('<!-- entries -->', () => entries)
     .replace('<!-- categories -->', () => filters)
     .replaceAll('@@release@@', releaseTag)

@@ -21,6 +21,15 @@ try {
         }
       };
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+      const menuFits = () => page.locator('.menu a:visible').evaluateAll(links =>
+        links.length >= 4 && links.every(link =>
+          link.offsetHeight >= 44 && link.querySelector('span').getClientRects().length === 1 &&
+          link.querySelector('use').getBBox().width > 0));
+      const pawFollows = href => page.waitForFunction(target => {
+        const link = document.querySelector('.menu a[href="' + target + '"]').getBoundingClientRect();
+        const paw = document.querySelector('.menu-paw.visible')?.getBoundingClientRect();
+        return paw && Math.abs(paw.left - (link.left + link.width / 2)) < paw.width;
+      }, href);
       await capture('.hero', 'hero');
       assert.ok(await fits(), 'Homepage overflows at ' + width);
       assert.ok(await page.locator('#reaction').evaluate(tag => {
@@ -43,8 +52,7 @@ try {
         assert.ok(await page.locator('.pitch .button').evaluateAll(
           choices => choices.length === 2 && Math.abs(choices[0].offsetTop - choices[1].offsetTop) < 5),
           'Hero actions wrap at ' + probe);
-        assert.ok(await page.locator('.head nav').evaluate(nav =>
-          Array.from(nav.querySelectorAll('a')).every(a => a.offsetHeight <= 32)), 'Navigation wraps at ' + probe);
+        assert.ok(await menuFits(), 'Missing drawing, wrapped label or short tap target at ' + probe);
         assert.ok(await page.locator('.head').evaluate(head => {
           const nav = head.querySelector('nav').getBoundingClientRect();
           const repo = head.querySelector('.github').getBoundingClientRect();
@@ -55,6 +63,17 @@ try {
         assert.ok(await fits(), 'Homepage overflows at ' + probe);
       }
       await capture('.head','navigation');
+      await page.locator('.menu a[href="#demo"]').hover();
+      await pawFollows('#demo');
+      await capture('.head','nav-hover');
+      await page.mouse.move(0,0);
+      await page.locator('.menu a[href="skills/"]').focus();
+      await page.keyboard.press('Tab');
+      await pawFollows('#demo');
+      await page.keyboard.press('Shift+Tab');
+      await pawFollows('skills/');
+      await page.locator('.menu a[href="skills/"]').blur();
+      await page.locator('.menu-paw.visible').waitFor({state:'hidden'});
       await page.locator('.story-note img').scrollIntoViewIfNeeded();
       await page.locator('.story-note img').evaluate(img=>img.decode());
       await capture('.story-note','story-note');
@@ -64,8 +83,11 @@ try {
       await page.evaluate(async () => { await Promise.all([...document.images].map(img=>img.decode())); });
       assert.equal(new URL(page.url()).pathname,'/story/');
       assert.ok(await fits(),'Story overflows at ' + width);
+      assert.ok(await menuFits(),'Story menu at ' + width);
+      await capture('.head','nav-story');
       await capture('.story-cover','story-title');
-      await capture('.turn.creator:first-child','story-ruwan');
+      await capture('.turn.creator:first-child','story-creator');
+      await capture('.last-word','story-credit');
       for (const selector of ['.file-path','.other-ideas']) {
         await page.locator(selector + ' summary').click();
         assert.ok(await page.locator(selector + ' li').first().isVisible());
@@ -76,7 +98,14 @@ try {
       await page.locator('.endnote .primary').click();
       await page.locator('#demo iframe').waitFor();
       assert.equal(new URL(page.url()).hash, '#demo');
+      await page.locator('.menu a[href="#demo"][aria-current="location"]').waitFor();
       await page.locator('.head a[href="#start"]').click();
+      await page.mouse.move(0,0);
+      await page.locator('.menu a[href="#start"][aria-current="location"]').waitFor();
+      await pawFollows('#start');
+      assert.ok(await page.evaluate(() => document.getElementById('start').getBoundingClientRect().top >=
+        document.querySelector('.topbar').getBoundingClientRect().bottom), 'Menu covers section at ' + width);
+      await capture('.menu','nav-active');
       for (const id of ['image-task','log-task','eval-task','pair-task']) {
         await page.locator('[aria-controls="' + id + '"]').click();
         await page.locator('#' + id + ' .starter-text').waitFor();
@@ -140,6 +169,10 @@ try {
       await page.locator('#alert-review a').click();
       await page.locator('#review').waitFor();
       await page.evaluate(() => document.fonts.ready);
+      assert.ok(await menuFits(),'Skills menu at ' + width);
+      await page.locator('.menu a[href="#flow"][aria-current="location"]').waitFor();
+      await page.mouse.move(0,0);
+      await pawFollows('#flow');
       await capture('.shelf-head','skills');
       await capture('#flow','review');
       await capture('#builds','coverage');

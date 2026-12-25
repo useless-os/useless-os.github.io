@@ -59,6 +59,30 @@ test('public page points to a real source checkout and a sandboxed preview', t =
   assert.equal(find('#reaction .smile'), face);
 });
 
+test('illustrated navigation preserves link labels, section targets and the shared drawings', t => {
+  const drawings = new JSDOM(read('assets/menu.svg'), {contentType:'image/svg+xml'});
+  t.after(() => drawings.window.close());
+  const used = new Set();
+  for (const section of ['', 'skills/', 'story/']) {
+    const dom = new JSDOM(read(section + 'index.html'), {url:app + section});
+    t.after(() => dom.window.close());
+    const doc = dom.window.document;
+    for (const link of doc.querySelectorAll('.menu a')) {
+      assert.ok(link.querySelector('span').textContent.trim());
+      assert.equal(link.querySelector('.menu-icon').getAttribute('aria-hidden'), 'true');
+      if (link.getAttribute('href').startsWith('#')) assert.ok(doc.getElementById(link.hash.slice(1)));
+    }
+    for (const use of doc.querySelectorAll('.menu use')) {
+      const url = new URL(use.getAttribute('href'), doc.URL);
+      assert.equal(url.pathname, '/assets/menu.svg');
+      const id = url.hash.slice(1);
+      assert.equal(drawings.window.document.getElementById(id)?.localName, 'symbol', id);
+      used.add(id);
+    }
+  }
+  assert.equal(used.size, drawings.window.document.querySelectorAll('symbol').length);
+});
+
 test('both documents carry matching styles and scripts and preserve the complete square logo', t => {
   const find = mount(t);
   const consoleView = mount(t, '27');

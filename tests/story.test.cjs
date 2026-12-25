@@ -19,7 +19,11 @@ test('story is an edited, attributed conversation, readable without scripts', t 
   assert.equal(doc.querySelectorAll('script,iframe,form').length,0);
   assert.match(doc.querySelector('.story-cover p').textContent,/edited for length and clarity/);
   assert.deepEqual(Array.from(doc.querySelectorAll('.speaker small'),item=>item.textContent),
-    ['Creator of Useless OS','AI model · CTO perspective','AI model · Entrepreneur perspective','Creator of Useless OS']);
+    ['How it started','AI model · CTO perspective','AI model · Entrepreneur perspective','What I wanted to learn']);
+  assert.equal(doc.querySelector('.last-word .signature').textContent, '— Ruwan');
+  assert.equal(doc.documentElement.outerHTML.match(/\bruwan\b/gi)?.length,1);
+  assert.doesNotMatch(doc.body.textContent,/\bgeeganage\b/i);
+  assert.doesNotMatch(page(t,'/').documentElement.outerHTML,/\bruwan\b/i);
   assert.equal(doc.querySelectorAll('.bets li').length,3);
   assert.equal(doc.querySelectorAll('.other-ideas li').length,7);
   assert.equal(doc.querySelectorAll('.file-path li').length,3);

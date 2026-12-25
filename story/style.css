@@ -47,6 +47,7 @@
 .bets h3{margin:0 0 9px;color:var(--ink);font-size:clamp(23px,2.15vw,29px)}
 .bets p+p{margin-top:11px}
 .last-word{border-radius:20px 20px 4px 20px}
+.last-word .signature{color:var(--muted);font-size:15px;line-height:1.4;text-align:right}
 .endnote{display:grid;grid-template-columns:1fr 25%;gap:3%;align-items:center;padding:42px 0 68px;border-top:1px solid var(--line)}
 .endnote h2{font-size:clamp(34px,3.2vw,46px);line-height:1.04;margin:14px 0}
 .endnote p{color:var(--muted);font-size:18px}
