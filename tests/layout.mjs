@@ -36,11 +36,18 @@ try {
         return img.naturalWidth > 0 && Math.abs(dog.height - dog.width) < 1 &&
           dog.bottom <= area.bottom + 2 && getComputedStyle(img).objectFit === 'contain';
       }), 'Incomplete dog at ' + width);
-      assert.ok(await page.locator('.pitch .button').evaluateAll(
-        choices => choices.length === 2 && Math.abs(choices[0].offsetTop - choices[1].offsetTop) < 5),
-        'Hero actions wrap at ' + width);
-      assert.ok(await page.locator('.head nav').evaluate(nav =>
-        Array.from(nav.querySelectorAll('a')).every(a => a.offsetHeight <= 32)), 'Navigation wraps at ' + width);
+      const probes = width === 1440 ?
+        [366,375,396,476,551,761,901,981,1051,1081,1131,1261,1366,width] : [width];
+      for (const probe of probes) {
+        if (probes.length > 1) await page.setViewportSize({width:probe,height:940});
+        assert.ok(await page.locator('.pitch .button').evaluateAll(
+          choices => choices.length === 2 && Math.abs(choices[0].offsetTop - choices[1].offsetTop) < 5),
+          'Hero actions wrap at ' + probe);
+        assert.ok(await page.locator('.head nav').evaluate(nav =>
+          Array.from(nav.querySelectorAll('a')).every(a => a.offsetHeight <= 32)), 'Navigation wraps at ' + probe);
+        assert.ok(await fits(), 'Homepage overflows at ' + probe);
+      }
+      await capture('.head','navigation');
       await page.locator('.head a[href="#start"]').click();
       for (const id of ['image-task','log-task','eval-task','pair-task']) {
         await page.locator('[aria-controls="' + id + '"]').click();

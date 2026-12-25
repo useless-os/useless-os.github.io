@@ -21,7 +21,7 @@ button{background:none;border:0;cursor:pointer;padding:0}
 .brand,.brand img{display:block}
 .brand img{height:auto;max-width:100%}
 nav,.github,.button,.inline,.actions,.eyebrow,.search,.foot>div:last-child{display:flex;align-items:center}
-nav{gap:clamp(20px,3vw,45px);font-weight:600;font-size:16px;letter-spacing:-.025em}
+nav{gap:clamp(18px,2vw,29px);font-weight:600;font-size:16px;letter-spacing:-.025em}
 nav a,.button,.github,.inline,.version,.guides a,.foot a{text-decoration:none}
 nav a:hover,.foot a:hover,.inline:hover{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px}
 .github{gap:9px;padding:8px 16px;font-size:15px;font-weight:700;border:1.5px solid;border-radius:10px}
@@ -110,11 +110,11 @@ article p,.foot p{color:var(--muted)}
 .setup-help{margin-top:46px;border-top:1px solid #d9b884;padding-top:22px;font-size:15px;font-weight:580;gap:12px 32px}
 .setup-help a{text-decoration:none}
 .setup-help a:hover,.browse:hover{text-decoration:underline}
-@media(max-width:1260px){.head nav{gap:clamp(14px,1.75vw,22px)}}
+@media(max-width:1260px){.head nav{gap:clamp(13px,1.5vw,19px)}}
 @media(max-width:1130px){nav a[href="#how"]{display:none}}
 @media(max-width:1050px){nav a[href="#testing"]{display:none}}
 @media(max-width:900px){.head nav{font-size:14px;gap:11px}}
-@media(min-width:761px) and (max-width:880px){.actions .button{font-size:15px;padding-inline:10px}.actions .icon{width:17px}.actions{gap:10px}}
+@media(min-width:761px) and (max-width:1080px){.actions .button{font-size:clamp(14px,1.75vw,16px);padding-inline:10px}.actions .icon{width:17px}.actions{gap:10px}}
 @media(max-width:760px){.head nav{gap:5px}.skill-key{font-size:13px}.setup-help{gap:12px 22px}}
 @media(max-width:550px){nav a[href="#uses"]{display:none}}
 @media(max-width:365px){.head nav{font-size:12px}}
