@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why I called it Useless · Useless OS</title>
+  <meta name="description" content="Ruwan Geeganage built Useless OS for fun and to learn a little about operating systems. Then he asked ChatGPT what it might be good for.">
+  <meta name="theme-color" content="#fff9ee">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why I called it Useless">
+  <meta property="og:description" content="I built it to learn how operating systems work. Then I asked an AI what it was good for. An edited conversation between Ruwan Geeganage and ChatGPT.">
+  <meta property="og:url" content="https://useless-os.github.io/story/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/rpgeeganage/useless_os/v0.1.2/docs/logo-banner.png">
+  <link rel="canonical" href="https://useless-os.github.io/story/">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- styles -->
+</head>
+<body class="story">
+<a class="skip" href="#conversation">Skip to the conversation</a>
+<header class="wrap head">
+  <a class="brand" href="../"><img src="../assets/logo-banner.svg" alt="Useless OS home" width="188" height="50"></a>
+  <nav aria-label="Main"><a href="../">Home</a><a href="../skills/">Skills</a><a href="../#demo">Demo</a><a href="../#docs">Docs</a></nav>
+  <a class="github" href="https://github.com/rpgeeganage/useless_os">GitHub <svg class="icon small" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</header>
+<main>
+  <article aria-labelledby="title">
+    <header class="story-cover wrap">
+      <div>
+        <div class="eyebrow"><span class="marker"></span> Project notes</div>
+        <h1 id="title">Why I called it<br><span>Useless.<svg viewBox="0 0 285 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7734" d="M4 12Q112-5 280 10q7 2 0 6Q126 5 10 20q-8 0-6-8Z"/></svg></span></h1>
+        <p>A conversation between <strong>Ruwan Geeganage</strong> and <strong>ChatGPT</strong>, edited for length and clarity.</p>
+      </div>
+      <img src="../assets/story.svg" alt="" width="420" height="300">
+    </header>
+
+    <div id="conversation" class="conversation">
+      <section class="turn creator" aria-labelledby="first">
+        <h2 id="first" class="speaker"><span class="speaker-icon" aria-hidden="true">R</span> Ruwan <small>Creator of Useless OS</small></h2>
+        <div class="words">
+          <p>I built this for fun. I wanted to play around with some of the low-level stuff in operating systems and see what I could learn.</p>
+          <p>Then I had this thing running, and I still couldn’t quite figure out what it was good for. That’s why I called it Useless.</p>
+          <p class="question">If you looked at it as an entrepreneur and a CTO, what would you use it for?</p>
+        </div>
+      </section>
+
+      <section class="turn" aria-labelledby="technical">
+        <h2 id="technical" class="speaker"><span class="speaker-icon" aria-hidden="true">&gt;_</span> ChatGPT <small>AI model · CTO perspective</small></h2>
+        <div class="words">
+          <p>I’d start with one file.</p>
+          <p>Say I ask an agent to investigate a failed test and leave me a report. I shut my laptop. Tomorrow I open a new chat. Where’s my report? Which agent can read it? How can I tell whether it’s yesterday’s file?</p>
+          <p>You can follow those questions all the way down into the code. Debian supplies the operating system underneath. Useless OS decides which workspace a caller gets, checks what it can do and looks for the result on disk.</p>
+
+          <details class="file-path">
+            <summary>Follow a file through the code</summary>
+            <ol>
+              <li><a href="@@repo@@docs/HOW_IT_WORKS.md#2-what-follows-the-caller">Whose file is it?</a> The caller’s enrollment selects its workspace. The same caller can return in a new session if the device keeps its storage.</li>
+              <li><a href="@@repo@@docs/HOW_IT_WORKS.md#6-policy-gate">Can the agent write it?</a> The runtime checks the request against the caller’s rights and the device policy. The file handler checks the path.</li>
+              <li><a href="@@repo@@src/job.rs">Did this job produce it?</a> For a recognized report request, the checker looks for the file, checks its timestamp and reads the contents. Some tasks have extra checks for fields or facts.</li>
+            </ol>
+          </details>
+
+          <p>We ran into a good example while testing v0.1.2. An agent was asked to investigate a sample test log. The client gave up waiting after 15 seconds.</p>
+          <figure class="receipt" aria-label="Two observations from the same test">
+            <div class="receipt-row"><span>Client response</span><code>connection_failed</code></div>
+            <div class="receipt-row"><span>Separate file read</span><code>report-27.txt</code></div>
+            <figcaption>The new report was there. The camera had reconnected. The disk filled up while the test was saving its results.</figcaption>
+          </figure>
+          <p>The timeout told us what happened to the client. Reading the file told us what the agent had done. That distinction is worth building around.</p>
+          <div class="source-links"><a href="@@repo@@examples/bench/run-27.log">Read the sample log ↗</a><a href="https://github.com/rpgeeganage/useless_os/releases/tag/v0.1.2">Release notes ↗</a></div>
+        </div>
+      </section>
+
+      <section class="turn" aria-labelledby="business">
+        <h2 id="business" class="speaker"><span class="speaker-icon" aria-hidden="true">&gt;_</span> ChatGPT <small>AI model · Entrepreneur perspective</small></h2>
+        <div class="words">
+          <p class="question">I’d find someone who has to check an agent’s work every morning.</p>
+          <p>I see three possible uses. I’d try each with someone who already has a reason to care about the result.</p>
+          <ol class="bets">
+            <li><h3>A spare computer for an agent</h3>
+              <p>Give an old laptop a job. Let an agent keep its files there, disconnect and come back tomorrow. I’d watch whether people return to the same workspace once the novelty wears off.</p></li>
+            <li><h3>A test bench for AI work</h3>
+              <p>Give two models the same set of logs. Compare the reports they leave behind. Which one spots the real fault? Which one admits the evidence runs out? Which one needs someone to step in?</p>
+              <p><strong>This is the one I’d try first.</strong> The <a href="@@repo@@docs/ONLINE_EVAL.md#read-a-report">opt-in evaluation report</a> already separates completed tasks from results that passed an available check. A human still needs to judge the explanation.</p></li>
+            <li><h3>An assistant beside a test rig</h3>
+              <p>Picture an engineer coming in after an overnight test failed. A computer beside the rig could prepare a report pointing to the lines worth reading. I’d start with exported logs. Connecting the equipment and making it dependable unattended would take more work.</p></li>
+          </ol>
+          <details class="other-ideas">
+            <summary>Seven more ideas from our conversation</summary>
+            <p>Some would need new integrations or hardware testing.</p>
+            <ul>
+              <li>Run a personal assistant on a spare machine with a local model.</li>
+              <li>Give a second agent read-only access to selected evaluation evidence.</li>
+              <li>Let a support engineer’s agent review approved diagnostic exports.</li>
+              <li>Give an OpenClaw assistant a separate computer to ask for help.</li>
+              <li>Build a home lab for experimenting with storage, permissions and recovery.</li>
+              <li>Review redacted security alerts as text. Keep suspect files out of the system.</li>
+              <li>Connect a sensor and have an agent explain the readings.</li>
+            </ul>
+          </details>
+          <p>I’d keep the name. And the sleeping dog. The question I’d ask someone after they’d tried it is simple.</p>
+          <p class="question">What would you come back and use it for tomorrow?</p>
+        </div>
+      </section>
+
+      <section class="turn creator last-word" aria-labelledby="closing">
+        <h2 id="closing" class="speaker"><span class="speaker-icon" aria-hidden="true">R</span> Ruwan <small>Creator of Useless OS</small></h2>
+        <div class="words">
+          <p>For me, it was a way to get my hands on the low-level stuff. If I learned even a little about how an operating system works, that was enough.</p>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <aside class="endnote" aria-labelledby="try-title">
+    <div>
+      <div class="eyebrow"><span class="marker"></span> Try the example</div>
+      <h2 id="try-title">What stopped test run 27?</h2>
+      <p>Open the scripted demo, send the sample prompt and look for the report in Files.</p>
+      <div class="actions"><a class="button primary" href="../#demo">Try the demo →</a><a class="inline" href="../skills/">Explore the skills →</a></div>
+    </div>
+    <img src="../assets/logo.svg" width="190" height="190" alt="The Useless OS dog asleep on a computer">
+  </aside>
+</main>
+<footer class="wrap foot">
+  <a class="brand" href="../"><img src="../assets/logo-banner.svg" alt="Useless OS home" width="180" height="48"></a>
+  <div><a href="../#start">Get started</a><a href="../#testing">Help test</a><a href="@@repo@@docs/INDEX.md">Documentation</a><a href="../LICENSE.txt">Non-commercial license</a></div>
+</footer>
+</body>
+</html>

@@ -90,6 +90,16 @@ write('console/index.html', frame);
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const styles = readFileSync('public/style.css', 'utf8');
+// The edited conversation is a static article. Only its public source links
+// and bundled stylesheet are resolved at build time.
+const storyStyle = styles.replaceAll('url("assets/', 'url("../assets/') +
+  '\n' + readFileSync('story/style.css','utf8');
+const story = readFileSync('story/index.html','utf8')
+  .replace('<!-- styles -->', () => inline('style', storyStyle))
+  .replaceAll('@@repo@@','https://github.com/rpgeeganage/useless_os/blob/v0.1.2/');
+assert(!story.includes('@@') && story.includes('<style>'));
+mkdirSync('dist/story', {recursive:true});
+write('story/index.html', story);
 mkdirSync('dist/skills', { recursive:true });
 const catalog = buildSkills({source, client:process.argv[3], releaseTag, read, write, escape, inline, styles});
 let home = readFileSync('public/index.html', 'utf8')

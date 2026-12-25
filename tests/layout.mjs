@@ -48,6 +48,27 @@ try {
         assert.ok(await fits(), 'Homepage overflows at ' + probe);
       }
       await capture('.head','navigation');
+      await page.locator('.story-note img').scrollIntoViewIfNeeded();
+      await page.locator('.story-note img').evaluate(img=>img.decode());
+      await capture('.story-note','story-note');
+      await page.locator('.story-note>a').click();
+      await page.locator('#conversation').waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(async () => { await Promise.all([...document.images].map(img=>img.decode())); });
+      assert.equal(new URL(page.url()).pathname,'/story/');
+      assert.ok(await fits(),'Story overflows at ' + width);
+      await capture('.story-cover','story-title');
+      await capture('.turn.creator:first-child','story-ruwan');
+      for (const selector of ['.file-path','.other-ideas']) {
+        await page.locator(selector + ' summary').click();
+        assert.ok(await page.locator(selector + ' li').first().isVisible());
+        assert.ok(await fits(),'Expanded story overflows at ' + width);
+      }
+      await capture('.turn:has(#technical)','story-answer');
+      await capture('.endnote','story-end');
+      await page.locator('.endnote .primary').click();
+      await page.locator('#demo iframe').waitFor();
+      assert.equal(new URL(page.url()).hash, '#demo');
       await page.locator('.head a[href="#start"]').click();
       for (const id of ['image-task','log-task','eval-task','pair-task']) {
         await page.locator('[aria-controls="' + id + '"]').click();
