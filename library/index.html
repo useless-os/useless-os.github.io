@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills and workflows · Useless OS</title>
+  <meta name="description" content="Explore agent setup, image builds, file access and security evidence review. Search client skills from main and device skills from Useless OS @@release@@.">
+  <meta name="theme-color" content="#fff9ee">
+  <link rel="canonical" href="https://useless-os.github.io/skills/">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- styles -->
+</head>
+<body class="library">
+<a class="skip" href="#catalog">Skip to skills</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="book" viewBox="0 0 72 60"><path fill="#ffab66" d="M5 10h60v42H5z"/><path fill="#fffaf0" d="M9 5q15-4 26 4 10-8 26-4v40q-12-3-26 4-10-7-26-4Z"/><path d="M35 9v40M16 16l12 2m-12 7 12 2m15-8 12-2m-12 10 9-2"/></symbol>
+  <symbol id="device" viewBox="0 0 72 60"><rect fill="#ffcf92" x="8" y="5" width="55" height="38" rx="5"/><rect fill="#251c17" x="14" y="10" width="43" height="27" rx="4"/><path d="m23 18 8 6-8 6m14 0h10" stroke="#8af9aa" stroke-width="3"/><path fill="#ff8740" d="M8 43h55l6 9H3Z"/></symbol>
+  <symbol id="shield" viewBox="0 0 72 60"><path fill="#ffd8a4" d="M36 4Q25 11 11 11q0 34 25 45 25-11 25-45Q48 11 36 4Z"/><path fill="#93e7a5" d="M36 11q-10 6-18 6 0 23 18 32 18-10 18-32-9 0-18-6Z"/><path stroke-width="4" d="m27 30 7 6 12-15"/></symbol>
+  <symbol id="report" viewBox="0 0 72 60"><path fill="#ffbe77" d="M13 9h37v46H13Z"/><path fill="#fff9ee" d="M18 4h28l9 10v36H18Z"/><path d="M25 16h17M25 24h23M25 32h12"/><circle cx="52" cy="41" r="13" fill="#92ebab"/><path stroke-width="3" d="m46 41 4 4 8-9"/></symbol>
+</svg>
+<header class="wrap head">
+  <a class="brand" href="../"><img src="../assets/logo-banner.svg" alt="Useless OS home" width="188" height="50"></a>
+  <nav aria-label="Skills"><a href="#flow">Workflows</a><a href="#builds">Builds</a><a href="#catalog">All skills</a><a href="../#docs">Docs</a></nav>
+  <a class="github" href="@@skill:useless-os@@">SKILL.md <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+</header>
+<main class="wrap">
+  <section class="shelf-head">
+    <div>
+      <div class="eyebrow"><span class="marker"></span> Field guide · Useless OS</div>
+      <h1>The skills library.</h1>
+      <p>What does your agent do before it gets the keys? Follow a task from request to result, or <a href="#catalog">search all @@total@@ skills</a>.</p>
+    </div>
+    <svg viewBox="0 0 340 205" class="shelf-art" aria-hidden="true">
+      <ellipse fill="#efd2a2" cx="174" cy="184" rx="143" ry="10"/>
+      <g stroke="#211a17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path fill="#ffb76c" d="m24 66 2-15q1-8 11-8h65l20 16h144l-8 120H32Z"/>
+        <g transform="rotate(-9 131 79)"><rect fill="#9de3ac" x="59" y="29" width="152" height="96" rx="10"/><path d="M76 46h37m-37 10h56"/></g>
+        <g transform="rotate(8 210 80)"><rect fill="#ffe5ae" x="130" y="18" width="148" height="103" rx="10"/><path d="M151 34h81m-81 10h63"/></g>
+        <path fill="#fffdf6" d="M67 57h198v95H67Z"/><path d="M85 72h105M85 84h91"/>
+        <path fill="#ff843f" d="M32 182 49 98q1-7 11-7h91l14-16h128q10 0 8 10l-19 88q-2 9-12 9Z"/>
+        <g transform="rotate(4 174 130)"><rect x="106" y="107" width="111" height="51" rx="7" fill="#251c19"/>
+          <path d="m123 121 11 11-12 10m20 0h14m17-15v6m23-6v6m-14 3q3 4 7 0" stroke="#90f3ac" stroke-width="5"/>
+        </g>
+        <path d="m13 78 12 7m-4 10H9m281-51 8-17m2 25 14-8M61 13l-4-7M46 22l-11-7"/>
+        <path fill="#ff9149" d="M312 109q2 16 17 19-15 1-17 20-3-18-17-20 14-3 17-19Z"/>
+      </g>
+    </svg>
+  </section>
+
+  <section id="flow" class="map" aria-labelledby="flow-title">
+    <div class="map-head">
+      <h2 id="flow-title">Follow a task.</h2>
+      <div class="switch" role="group" aria-label="Choose a workflow">
+        <button type="button" aria-pressed="true" aria-controls="setup">Set up</button>
+        <button type="button" aria-pressed="false" aria-controls="prepare">Get an image</button>
+        <button type="button" aria-pressed="false" aria-controls="read">Read a file</button>
+        <button type="button" aria-pressed="false" aria-controls="review">Review an alert</button>
+      </div>
+    </div>
+    <div class="panels" aria-live="polite">
+      <article id="setup">
+        <ol>
+          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Plan</strong>Give the agent a reviewed checkout. It reads the top-level skill and checks its host.<a href="@@skill:useless-os@@">SKILL.md ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Connect</strong>Use an existing device URL or authorize a local Core Docker build.<a href="@@skill:installation@@">installation ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>You approve</strong>The agent requests its own workspace. Review the pairing on the device.<a href="@@skill:authentication@@">authentication ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Verify</strong>The agent reconnects. With <code>--probe</code> it writes a test file and checks the contents.<a href="@@skill:connection@@">connection ↗</a></li>
+        </ol>
+        <p>Approval stays with the operator. Keep passphrases and credentials out of chat.</p>
+      </article>
+      <article id="prepare" hidden>
+        <ol>
+          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Choose the file</strong>Ask for a Core live ISO. Specify the release, commit and CPU architecture.<a href="@@client@@docs/AGENT_SETUP.md#prepare-an-image">Example prompt ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Get the parts</strong>The agent finds the matching release manifest and compressed parts on GitHub.<a href="@@skill:download-release@@">download-release ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Check every byte</strong>The helper checks the manifest digest, revision, target, parts and assembled SHA-256.<a href="@@client@@scripts/assemble_core.py">Offline verifier ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Hand it back</strong>You get the file path, size and digest. You decide whether to boot it.<a href="../#platforms">Image formats →</a></li>
+        </ol>
+        <p><strong>Added on main after @@release@@.</strong> Use the newer client checkout to prepare an older release. A checksum match leaves hardware support untested.</p>
+      </article>
+      <article id="read" hidden>
+        <ol>
+          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Choose a file</strong>Pick a known report in the paired caller’s workspace. The device guide names the action.<a href="@@skill:read-file@@">read-file ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Request a read</strong>The paired caller requests <code>file.read</code> directly through A2C.<a href="@@repo@@docs/LEARN.md#6-call-the-device-as-an-external-agent">Caller guide ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Check access</strong>The runtime checks the action, caller, channel and workspace path.<a href="@@repo@@docs/POLICY.md#caller-routes">Policy ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Inspect the result</strong>Check the returned status and contents. A refused action needs review.<a href="@@skill:denied@@">denied ↗</a></li>
+        </ol>
+        <p>Core can run a permitted direct file read without a model. Seeing a skill here grants no permissions.</p>
+      </article>
+      <article id="review" hidden>
+        <ol>
+          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Start with text</strong>Use a fictional alert or a sanitized plain-text export from an approved security tool.<a href="@@repo@@docs/LIMITS.md#restricted-bench-profile">Bench limits ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Read the timeline</strong>In a fresh workspace, ask the agent to quote both denials in the sample, at 09:12 and 09:14.<a href="@@skill:read-file@@">read-file ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Flag the gap</strong>The log ends at 09:15. It tells us nothing about a later successful login.<a href="../#alert-review">Sample log →</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Check the note</strong>Ask the agent to save its findings. A human checks each claim against the export.<a href="@@skill:write-file@@">write-file ↗</a></li>
+        </ol>
+        <p><strong>Text review only.</strong> Useless OS has no general malware sandbox. Never open or execute suspicious files here. <a href="@@client@@docs/LIMITS.md#review-a-security-alert">Try the fictional example ↗</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="builds" aria-labelledby="build-title">
+    <div class="eyebrow"><span class="marker"></span> Setup coverage</div>
+    <h2 id="build-title">Start with a download or a build.</h2>
+    <p class="lead">These four client skills landed on <a href="@@client@@SKILL.md">main · @@short@@</a> after @@release@@. Use that checkout to prepare an image. <a href="@@repo@@SKILL.md">The release skill</a> can connect or provision a local Core container.</p>
+    <div class="coverage">
+      <div><span class="stamp">Prebuilt · Core</span><h3>Get a published image</h3>
+        <p>Choose an ISO, VM disk, Pi disk or Docker archive from GitHub Releases. For a container, the agent can also pull by digest from GHCR.</p>
+        <div class="skill-links"><a href="@@skill:download-release@@">download-release ↗</a><a href="@@skill:pull-core@@">pull-core ↗</a></div>
+      </div>
+      <div><span class="stamp manual">From source</span><h3>Build your own</h3>
+        <p>Build Core, Local or bench in Docker. Packaging Core or Local as an ISO, VM or Pi disk needs an approved, isolated host with privileged Docker.</p>
+        <div class="skill-links"><a href="@@skill:build-docker@@">build-docker ↗</a><a href="@@skill:build-images@@">build-images ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" aria-labelledby="catalog-title">
+    <div class="eyebrow"><span class="marker"></span> Source catalog</div>
+    <h2 id="catalog-title">Find a skill.</h2>
+    <p class="lead">Browse @@clients@@ client skills from <a href="@@skill:useless-os@@">main · @@short@@</a>, including the top-level guide, and @@device@@ device skills from <a href="@@repo@@docs/SKILLS.md">@@release@@</a>. Skills give instructions. The device checks permissions for each request.</p>
+    <div class="filters">
+      <div class="switch" role="group" aria-label="Filter by location">
+        <button data-kind="all" aria-pressed="true" type="button">All @@total@@</button>
+        <button data-kind="client" aria-pressed="false" type="button">Client @@clients@@</button>
+        <button data-kind="device" aria-pressed="false" type="button">Device @@device@@</button>
+      </div>
+      <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="Search skills" id="find" placeholder="Search names or tasks" autocomplete="off"><kbd>/</kbd></label>
+      <select id="category" aria-label="Filter by topic"><option value="">All topics</option><!-- categories --></select>
+    </div>
+    <div class="result-bar"><span role="status" id="count">@@total@@ skills</span><button type="button" id="clear" hidden>Clear filters</button></div>
+    <ul class="recipes"><!-- entries --></ul>
+    <button id="more" class="button" type="button" hidden>Show more skills</button>
+  </section>
+</main>
+<footer class="wrap foot"><a class="brand" href="../"><img src="../assets/logo-banner.svg" alt="Useless OS home" width="180" height="48"></a>
+  <div><a href="../#demo">Try the console</a><a href="@@repo@@docs/SKILLS.md">Skills guide</a><a href="@@repo@@docs/POLICY.md">Permissions</a><a href="../LICENSE.txt">Non-commercial license</a></div>
+</footer>
+<!-- script -->
+</body>
+</html>

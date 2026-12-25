@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { buildSkills } from './skills.mjs';
 
 const source = process.argv[2];
 assert(source, 'Run node build.mjs /path/to/useless_os');
@@ -125,6 +126,8 @@ home = home.replace('      <!-- search-catalog -->', () => extras.join('\n'))
   .replace('console/index.html?case=27', 'console/index.html?case=27&amp;v=' + version)
   .replace('</body>', () => inline('script', app) + '\n</body>');
 write('index.html', home);
+mkdirSync('dist/skills', { recursive:true });
+buildSkills({source, client:process.argv[3], releaseTag, read, write, escape, inline, styles});
 // Before bundling, two published versions shared app.js. Give old cached HTML a
 // single reload on a new URL, preserving the visitor's section and query string.
 write('app.js', `if (document.querySelector('#demo') && !document.querySelector('#journey')) {

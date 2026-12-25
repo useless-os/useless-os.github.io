@@ -4,7 +4,9 @@
 
 The site lives in `public/`. The guided preview uses the device's Talk and Files markup, stylesheet, logo and rendering functions with the two public benchmark logs and reference files. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
 
-Use Node 20+ and a reviewed checkout of [Useless OS v0.1.2](https://github.com/rpgeeganage/useless_os/tree/v0.1.2). Run `node build.mjs /path/to/useless_os` and then `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist`. Visit [localhost](http://127.0.0.1:8080/). A push to `main` deploys only `dist/` via GitHub Pages.
+Use Node 20+ and the two clean Git checkouts pinned by [the Pages workflow](.github/workflows/pages.yml). Run `node build.mjs /path/to/release /path/to/client` and then `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist`. Visit [localhost](http://127.0.0.1:8080/). A push to `main` deploys only `dist/` via GitHub Pages.
+
+The [skills library](https://useless-os.github.io/skills/) uses the [v0.1.2 release](https://github.com/rpgeeganage/useless_os/tree/v0.1.2) for the console, guide search and device skills. Client skills come from [a reviewed main commit](https://github.com/rpgeeganage/useless_os/tree/894a07baa8c00a4002abe403925ddd33774174ee) that includes the four image guides. The build checks each catalog against the skill directories and escapes the descriptions. When updating either revision, review the workflow links, counts and release labels. The fictional alert is a plain-text review exercise. Keep suspicious files out of the demo.
 
 Run `npm ci --ignore-scripts` and `npm test` after building. For a new release, review the public source changes before updating the pinned revision in [the Pages workflow](.github/workflows/pages.yml). Check all three demo cases and the version-specific setup instructions. The build indexes the Markdown guide headings and fails if required console sections have moved.
 

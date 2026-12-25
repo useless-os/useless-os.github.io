@@ -29,11 +29,24 @@ jobs:
             web
             docs
             examples/bench
+            skills
+            trusted/skills
+      - name: Get reviewed client skills added after the release
+        uses: actions/checkout@v4
+        with:
+          repository: rpgeeganage/useless_os
+          ref: 894a07baa8c00a4002abe403925ddd33774174ee
+          path: client
+          persist-credentials: false
+          sparse-checkout: |
+            skills
+            docs
+            scripts
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm ci --ignore-scripts --no-audit
-      - run: node build.mjs source
+      - run: node build.mjs source client
       - run: node --check dist/app.js && node --check dist/console/demo.js
       - run: npm test
       - name: Test the built demo and diagram on desktop and mobile

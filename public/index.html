@@ -30,7 +30,7 @@
   <div class="wrap head">
     <a class="brand" href="#" aria-label="Useless OS home"><img width="188" height="50" src="assets/logo-banner.svg" alt="Useless OS"></a>
     <nav aria-label="Main">
-      <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#uses">Use cases</a><a href="#platforms">Setup</a><a href="#testing">Help test</a><a href="#docs">Docs</a>
+      <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#uses">Use cases</a><a href="skills/">Skills</a><a href="#platforms">Setup</a><a href="#testing">Help test</a><a href="#docs">Docs</a>
     </nav>
     <a class="github" href="https://github.com/rpgeeganage/useless_os"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
   </div>
@@ -194,6 +194,7 @@
         <button type="button" aria-pressed="false" aria-controls="resume"><small>02</small> Pick up yesterday’s work <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button type="button" aria-pressed="false" aria-controls="space"><small>03</small> Check a lab machine <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button type="button" aria-pressed="false" aria-controls="audit"><small>04</small> Verify an agent’s work <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="alert-review"><small>05</small> Review a security alert <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
     <div class="folder">
@@ -237,6 +238,15 @@
           </div>
           <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/ONLINE_EVAL.md">Review evaluation evidence <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </article>
+        <article id="alert-review" hidden>
+          <div class="eyebrow">05 / Security review</div>
+          <h3>Did anyone get in?</h3>
+          <p>Ask an agent to review a sanitized text export. Two denied sign-ins tell you about those attempts. They leave other sessions unaccounted for. Keep suspicious files out of Useless OS.</p>
+          <div class="sample" aria-label="Fictional sign-in log">
+            <div><time>09:12</time> sign-in denied</div><div><time>09:14</time> sign-in denied</div><div><time>09:15</time> <mark>export ends</mark></div>
+          </div>
+          <a class="inline" href="skills/#review">See the evidence review flow <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
       </div>
     </div>
   </section>
@@ -248,7 +258,8 @@
         <h2>Your agent can set it up.</h2>
         <p>Useless OS is agent-native. The setup skill guides your agent through a local Docker build or a connection to an existing device. It requests its own workspace and verifies file access after you approve.</p>
         <p class="release-note"><strong>Start from <a href="https://github.com/rpgeeganage/useless_os/tree/v0.1.2">v0.1.2 source</a>.</strong> Give the agent a reviewed checkout and Python 3.12+ on Linux or macOS. Pairing needs a compatible device. On v0.1.1, use <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.1/docs/LEARN.md#2-initial-passphrases">local enrollment</a>.</p>
-        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/AGENT_SETUP.md">Read the setup guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        <div class="setup-links"><a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/AGENT_SETUP.md">Setup guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="inline" href="skills/">Explore skills <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       </div>
       <div class="prompt">
         <div class="prompt-top"><span class="eyebrow">Agent prompt</span><a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/SKILL.md">SKILL.md ↗</a></div>
@@ -325,6 +336,7 @@
     <div class="platform-links">
       <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/tag/v0.1.2">Download Core v0.1.2 <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/IMAGE.md#verify-what-was-packaged">Verify checksums and assemble the parts ↗</a>
+      <a class="inline" href="skills/#prepare">Have an agent prepare an image · main <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <p class="caption">Core ships without model weights. For reasoning, <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/LLM.md#configure-remote">configure a provider</a> or <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md#build">build the Local image</a>.</p>
   </section>

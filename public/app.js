@@ -59,6 +59,13 @@ for (const group of document.querySelectorAll('[data-picker]')) {
     }
   });
 }
+function openAlert() {
+  if (location.hash !== '#alert-review') return;
+  document.querySelector('[aria-controls="alert-review"]').click();
+  byId('uses').scrollIntoView?.({block:'start'});
+}
+openAlert();
+window.addEventListener('hashchange', openAlert);
 for (const link of document.querySelectorAll('[data-example]')) {
   link.addEventListener('click', () => document.querySelector('[data-task="' + link.dataset.example + '"]').click());
 }

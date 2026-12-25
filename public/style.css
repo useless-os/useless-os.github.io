@@ -95,6 +95,9 @@ article p,.foot p{color:var(--muted)}
 .start{background:#ffe6bd;border-block:1px solid #ebc993}
 .setup{display:grid;grid-template-columns:.94fr 1.06fr;gap:8%;align-items:center}
 .setup p{margin:24px 0}
+.setup-links{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
+@media(max-width:1110px){nav a[href="#how"]{display:none}}
+@media(max-width:365px){.head nav{font-size:12px}}
 .setup>div>p.release-note:not(#prompt-text){border-left:3px solid #ae4611;padding-left:16px;font-size:16px;color:var(--ink)}
 .inline{gap:10px;width:fit-content;font-weight:700;line-height:1.3}
 .prompt{background:var(--paper);padding:clamp(24px,3.3vw,45px);border:2px solid var(--ink);border-radius:17px;box-shadow:5px 6px var(--ink)}

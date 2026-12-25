@@ -106,7 +106,7 @@ test('case files select the right demo and setup even after changing examples', 
   for (const section of ['uses', 'platforms']) {
     const group = find('#' + section);
     const buttons = Array.from(group.querySelectorAll('button[aria-controls]'));
-    assert.equal(buttons.length, 4);
+    assert.equal(buttons.length, section === 'uses' ? 5 : 4);
     for (const button of buttons) {
       button.click();
       assert.equal(group.querySelectorAll('article:not([hidden])').length, 1);

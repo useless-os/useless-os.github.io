@@ -65,7 +65,7 @@ try {
         assert.ok(await page.locator('#paths').evaluate(node => node.scrollWidth <= node.clientWidth + 1),
           'Diagram content clipped at ' + width);
       }
-      for (const id of ['investigate','resume','space','audit','container','vm','iso','pi']) {
+      for (const id of ['investigate','resume','space','audit','alert-review','container','vm','iso','pi']) {
         await page.locator('[aria-controls="' + id + '"]').click();
         await page.locator('#' + id).waitFor();
         assert.ok(await fits(), id + ' causes horizontal scroll at ' + width);
@@ -85,6 +85,37 @@ try {
       assert.ok(issue.searchParams.get('body').includes('What happened'));
       assert.ok(issue.searchParams.get('body').includes('read a saved note'));
       assert.ok(!issue.searchParams.get('body').includes('Boot the live ISO'));
+      await page.locator('[aria-controls="alert-review"]').click();
+      await page.locator('#alert-review a').click();
+      await page.locator('#review').waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await capture('.shelf-head','skills');
+      await capture('#flow','review');
+      await capture('#builds','coverage');
+      for (const flow of ['prepare','setup','read','review']) {
+        await page.locator('[aria-controls="' + flow + '"]').click();
+        await page.locator('#' + flow).waitFor();
+        assert.ok(await fits(),'Skill workflow overflows at ' + width);
+        assert.equal(await page.locator('#' + flow + ' .sketch').count(),4);
+        assert.ok(await page.locator('#' + flow + ' .sketch use').evaluateAll(
+          drawings => drawings.every(item => item.getBBox().width > 0)), 'Missing workflow drawing');
+      }
+      await page.locator('#more').click();
+      assert.equal(await page.locator('.recipes li:visible').count(),24);
+      await page.locator('[data-kind="client"]').click();
+      await page.locator('#category').selectOption({label:'Images'});
+      assert.equal(await page.locator('.recipes li:visible').count(),4);
+      await capture('#catalog','catalog');
+      await page.locator('[data-kind="device"]').click();
+      await page.locator('#find').fill('read-file');
+      await page.locator('.recipe strong').filter({hasText:'read-file'}).first().waitFor();
+      await page.locator('#clear').click();
+      assert.equal(await page.locator('.recipes li:visible').count(),12);
+      assert.ok(await fits(),'Skill results overflow at ' + width);
+      await page.locator('#review a[href="../#alert-review"]').click();
+      await page.locator('#alert-review').waitFor();
+      await page.locator('a[href="skills/#prepare"]').click();
+      await page.locator('#prepare').waitFor();
       assert.deepEqual(errors, []);
       console.log('Passed', width, 'px');
     } catch (error) {
