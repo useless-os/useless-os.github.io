@@ -34,6 +34,7 @@
       <a href="skills/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#toolbox"/></svg><span>Skills</span></a>
       <a href="#demo"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#terminal"/></svg><span>Demo</span></a>
       <a href="#how"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#gears"/></svg><span>How it works</span></a>
+      <a href="#deploy"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#path"/></svg><span>Deploy</span></a>
       <a href="#openclaw"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#path"/></svg><span>OpenClaw</span></a>
       <a href="#uses"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#idea"/></svg><span>Use cases</span></a>
       <a href="#platforms"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#disk"/></svg><span>Images</span></a>
@@ -344,6 +345,29 @@
         </article>
       </div>
       <a class="button light" href="https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/OPENCLAW.md">Read the OpenClaw guide <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section id="deploy" class="deploy-section" aria-labelledby="deploy-title">
+    <div class="wrap deploy-inner">
+      <div class="deploy-head">
+        <div>
+          <div class="eyebrow"><span class="marker"></span> Agent deployment · experimental</div>
+          <h2 id="deploy-title">Give a runtime<br><span>a place to run.</span></h2>
+        </div>
+        <p>Useless OS keeps the computer-specific work behind one typed control plane. An agent can deploy, inspect, stop and collect logs from a reviewed runtime without learning systemd, Docker or host commands.</p>
+      </div>
+      <div class="deploy-flow" aria-label="Agent runtime deployment flow">
+        <article class="deploy-card"><span class="node-mark">01 · Stage</span><strong>Reviewed artifact</strong><small>Place the executable under the deployment root.</small></article>
+        <div class="deploy-arrow" aria-hidden="true">→</div>
+        <article class="deploy-card accent"><span class="node-mark">02 · Ask</span><strong>Typed manifest</strong><small>Request <code>agent.deploy</code> through policy.</small></article>
+        <div class="deploy-arrow" aria-hidden="true">→</div>
+        <article class="deploy-card green"><span class="node-mark">03 · Operate</span><strong>One lifecycle</strong><small>Read status, logs, stop or restart the runtime.</small></article>
+      </div>
+      <div class="deploy-foot">
+        <p><strong>What this means today</strong> The executable is staged by an operator and launched directly without a shell. Artifact verification, resource limits and sandboxing remain future work.</p>
+        <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/5d8f799/docs/AGENT_DEPLOYMENT.md">Read the deployment guide <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </div>
   </section>
 
