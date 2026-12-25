@@ -33,8 +33,8 @@ function mount(t, example) {
 test('public page points to a real source checkout and a sandboxed preview', t => {
   const find = mount(t);
   assert.match(find('main').textContent, /agent-native/i);
-  assert.match(find('.debian-note').textContent, /Debian-first appliance/);
-  assert.match(find('.debian-note').textContent, /typed capabilities/i);
+  assert.match(find('.debian-note').textContent, /Debian-first/);
+  assert.match(find('.debian-note').textContent, /runs on Debian 13/i);
   assert.equal(find('.debian-note a').href,
     'https://github.com/rpgeeganage/useless_os/blob/feat/debian-agent-capabilities/docs/DEBIAN_AGENT_API.md');
   assert.match(find('a[href$="SKILL.md"]').href, /\/v0\.1\.2\/SKILL.md$/);
