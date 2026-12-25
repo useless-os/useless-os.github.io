@@ -34,6 +34,7 @@ test('public page points to a real source checkout and a sandboxed preview', t =
   const find = mount(t);
   assert.match(find('main').textContent, /agent-native/i);
   assert.match(find('a[href$="SKILL.md"]').href, /\/v0\.1\.2\/SKILL.md$/);
+  assert.equal(find('a[href*="/pkgs/container/"]').href, 'https://github.com/rpgeeganage/useless_os/pkgs/container/useless_os');
   assert.equal(find('#demo iframe').getAttribute('sandbox'), 'allow-scripts');
   const version = createHash('sha256').update(read('console/index.html')).digest('hex').slice(0,16);
   const frameURL = id => app + 'console/index.html?case=' + id + '&v=' + version;
