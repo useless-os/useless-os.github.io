@@ -28,7 +28,8 @@
       return;
     }
     const center = link.offsetLeft + link.offsetWidth / 2;
-    const x = Math.min(center + paw.offsetWidth * .84, menu.offsetWidth - paw.offsetWidth);
+    const width = paw.getBoundingClientRect().width;
+    const x = Math.min(center + width * .68, menu.offsetWidth - width);
     paw.style.setProperty('--paw-x', x + 'px');
     paw.classList.add('visible');
   }

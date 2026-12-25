@@ -28,7 +28,8 @@ try {
       const pawFollows = href => page.waitForFunction(target => {
         const link = document.querySelector('.menu a[href="' + target + '"]').getBoundingClientRect();
         const paw = document.querySelector('.menu-paw.visible')?.getBoundingClientRect();
-        return paw && Math.abs(paw.left - (link.left + link.width / 2)) < paw.width;
+        const offset = paw && paw.left - (link.left + link.width / 2);
+        return paw && offset >= 0 && offset < paw.width;
       }, href);
       await capture('.hero', 'hero');
       assert.ok(await fits(), 'Homepage overflows at ' + width);
