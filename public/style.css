@@ -186,13 +186,16 @@ code{font-family:var(--mono);font-size:.91em}
 .pad-head{padding-bottom:10px;border-bottom:1.5px solid}
 .pad-head .eyebrow{color:var(--ink)}
 .pad-head svg{width:49px;height:44px;fill:#d75214}
-.test-pad>a:not(.inline){position:relative;display:block;text-decoration:none;line-height:1.3;padding:17px 24px 17px 36px;border-bottom:1px solid #ccbcaa}
-.test-pad>a:not(.inline):before{content:"";position:absolute;top:20px;left:0;width:16px;height:16px;border-radius:4px;transform:rotate(-4deg);border:2px solid var(--ink)}
-.test-pad>a:not(.inline):after{content:"↗";position:absolute;right:0;top:19px}
-.test-pad>a:hover strong{text-decoration:underline;text-decoration-color:#d75214}
-.test-pad>a:hover:before{background:#95eda4}
+.test-row{display:flex;align-items:center;line-height:1.3;border-bottom:1px solid #ccbcaa}
+.test-row label{cursor:pointer;display:flex;align-items:flex-start;flex:1;gap:14px;padding:17px 0}
+.test-row input{cursor:pointer;flex:none;appearance:none;width:20px;height:20px;border:2px solid;border-radius:4px;transform:rotate(-4deg);margin:3px 0 0}
+.test-row input:checked{background:#95eda4}
+.test-row input:checked:after{content:"";display:block;width:6px;height:11px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translate(4px,-1px) rotate(45deg)}
+.test-row a{display:grid;place-items:center;width:41px;height:41px;border-radius:50%;margin-right:-10px}
+.test-row a:hover,.test-row label:hover input:not(:checked){background:#ffe2ae}
+@media(forced-colors:active){.test-row input{appearance:auto}.test-row input:checked:after{display:none}}
 .test-pad strong{font-size:19px;letter-spacing:-.025em}
-.test-pad>a span{display:block;color:var(--muted);font-size:16px;margin-top:4px}
+.test-row small{display:block;color:var(--muted);font-size:16px;margin-top:4px}
 .test-pad .inline{margin-top:22px}
 .test-pad .inline:focus-visible,.testing .button:focus-visible{outline-color:#53aefc}
 .platforms .caption a,.docs .caption a{display:inline}
@@ -245,10 +248,9 @@ code{font-family:var(--mono);font-size:.91em}
   .testing p{font-size:17px}
   .test-grid{gap:52px}
   .test-pad{padding:23px 20px 26px}
-  .test-pad>a:not(.inline){padding:14px 18px 14px 29px}
+  .test-row label{padding:14px 0;gap:10px}
   .test-pad strong{font-size:17px}
-  .test-pad>a span{font-size:14px}
-  .test-pad>a:not(.inline):before{top:16px;left:0;width:13px;height:13px}
+  .test-row small{font-size:14px}
   .pad-head svg{width:39px}
   .test-pad .inline{font-size:16px}
   .route{margin-top:35px}

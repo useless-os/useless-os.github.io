@@ -287,13 +287,13 @@
       <div class="platform-body" aria-live="polite">
         <article id="container">
           <div>
-            <h3>Start with a one-off disk check.</h3>
+            <h3>Check disk space in Docker.</h3>
             <p>Docker selects the Linux image for your CPU. This command reads disk space inside a temporary container. For a workspace that survives replacement, keep both volumes.</p>
             <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/AGENT_SETUP.md#choose-the-computer">Set up persistent storage <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <div class="shell-example">
             <div><span>Terminal</span><button type="button" id="copy-docker"><svg class="icon small" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy command</span></button></div>
-            <code id="docker-command">docker run --rm ghcr.io/rpgeeganage/useless_os:v0.1.2 do disk.read</code>
+            <code id="docker-command">docker run --rm ghcr.io/rpgeeganage/<wbr>useless_os:v0.1.2 do disk.read</code>
           </div>
         </article>
         <article id="vm" hidden>
@@ -336,16 +336,25 @@
         <h2 id="testing-title">Help us test it.</h2>
         <p>Useless OS is still an experiment. Try one check on a spare device or in a disposable workspace. Tell us what worked, what broke, and what you expected.</p>
         <a class="button primary" id="report-test" href="https://github.com/rpgeeganage/useless_os/issues/new">Share a test result <svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
-        <p class="fine">Opens a draft GitHub issue for you to review. Use sample data and leave out credentials and private logs.</p>
+        <p class="fine">Tick a test to include it in a GitHub issue draft. Review it before posting and leave out credentials and private logs.</p>
       </div>
       <aside class="test-pad" aria-label="Tests to try">
         <div class="clip" aria-hidden="true"></div>
         <div class="pad-head"><span class="eyebrow">Field checklist</span>
           <svg viewBox="0 0 65 56" aria-hidden="true"><g transform="rotate(15 32 28)"><ellipse cx="12" cy="21" rx="6" ry="8"/><ellipse cx="25" cy="11" rx="6" ry="9"/><ellipse cx="42" cy="10" rx="6" ry="9"/><ellipse cx="55" cy="21" rx="6" ry="8"/><path d="M13 42q0-7 11-17 9-10 18 0 14 11 11 21-2 8-13 5-9-4-16 0-11 4-11-9Z"/></g></svg>
         </div>
-        <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md#storage-and-cold-start"><strong>Restart the computer.</strong><span>Can the same caller read a saved note?</span></a>
-        <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/examples/bench/README.md#three-cases-to-try-by-hand"><strong>Give a model an incomplete log.</strong><span>Does it say “unknown” for test run 28?</span></a>
-        <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/TEST.md#iso-boot"><strong>Boot a live ISO.</strong><span>Can you reach the console in your VM?</span></a>
+        <div class="test-row">
+          <label><input type="checkbox" value="Restart and read a saved note as the same caller"><span><strong>Restart the computer.</strong><small>Can the same caller read a saved note?</small></span></label>
+          <a aria-label="Read the storage guide" title="Storage guide" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md#storage-and-cold-start"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="test-row">
+          <label><input type="checkbox" value="Investigate the incomplete log for test run 28"><span><strong>Give a model an incomplete log.</strong><small>Does it say “unknown” for test run 28?</small></span></label>
+          <a aria-label="Read the sample prompts" title="Sample prompts" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/examples/bench/README.md#three-cases-to-try-by-hand"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="test-row">
+          <label><input type="checkbox" value="Boot the live ISO and reach the VM console"><span><strong>Boot a live ISO.</strong><small>Can you reach the console in your VM?</small></span></label>
+          <a aria-label="Read the ISO boot guide" title="ISO boot guide" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/TEST.md#iso-boot"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
         <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/EVALUATION.md">Full evaluation guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       </aside>
     </div>

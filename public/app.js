@@ -66,18 +66,24 @@ for (const link of document.querySelectorAll('[data-platform]')) {
   link.addEventListener('click', () => document.querySelector('[aria-controls="' + link.dataset.platform + '"]').click());
 }
 
-// This link only opens a draft. No user data, browser details or logs are collected.
+// Only include the selected, fixed test names. Keep the draft local until the user opens GitHub.
 const reportLink = byId('report-test');
 const reportURL = new URL(reportLink.href);
-reportURL.searchParams.set('title', 'Test report · Useless OS v0.1.2 · ');
-reportURL.searchParams.set('body', [
-  'Please remove secrets, private logs and identifying details before posting.',
-  '', '## Setup', '- Version or commit', '- Docker, live ISO, VM disk or Pi',
-  '- Host OS and CPU architecture', '- Model or provider, if used',
-  '', '## What I tested', '1. ', '', '## What I expected', '', '## What happened',
-  '', '## Can I repeat it?', ''
-].join('\n'));
-reportLink.href = reportURL.href;
+const checks = Array.from(document.querySelectorAll('.test-row input'));
+function updateReport() {
+  const selected = checks.filter(check => check.checked).map(check => '- ' + check.value);
+  reportURL.searchParams.set('title', 'Test report · Useless OS v0.1.2');
+  reportURL.searchParams.set('body', [
+    'Please remove secrets, private logs and identifying details before posting.',
+    '', '## Setup', '- Version or commit', '- Docker, live ISO, VM disk or Pi',
+    '- Host OS and CPU architecture', '- Model or provider, if used',
+    '', '## What I tested', ...(selected.length ? selected : ['1. ']),
+    '', '## What I expected', '', '## What happened', '', '## Can I repeat it?', ''
+  ].join('\n'));
+  reportLink.href = reportURL.href;
+}
+for (const check of checks) check.addEventListener('change', updateReport);
+updateReport();
 
 const routes = document.querySelectorAll('[data-path]');
 const pathCopy = {

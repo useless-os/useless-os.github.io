@@ -147,7 +147,16 @@ test('the feedback link opens a reviewable issue template without user data', t 
   for (const term of ['remove secrets','Setup','What I tested','What I expected','What happened']) {
     assert.ok(url.searchParams.get('body').includes(term));
   }
-  assert.equal(find('#testing').querySelectorAll('form,input').length,0);
+  assert.equal(find('#testing').querySelectorAll('form,input:not([type="checkbox"])').length,0);
+  const checks = Array.from(find('#testing').querySelectorAll('input[type="checkbox"]'));
+  assert.equal(checks.length, 3);
+  for (const check of checks) {
+    check.click();
+    const body = new URL(find('#report-test').href).searchParams.get('body');
+    for (const item of checks) assert.equal(body.includes(item.value), item.checked);
+  }
+  for (const check of checks) check.click();
+  assert.equal(find('#report-test').href, url.href);
 });
 
 test('guide index is searchable and resets to six starting points', t => {

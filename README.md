@@ -16,4 +16,4 @@ The [project license](LICENSE) applies to the site and dog artwork. [Bricolage G
 
 The Apple, Debian, Docker, Linux and Raspberry Pi marks in `public/assets/platforms` come from [Simple Icons 14.15.0](https://github.com/simple-icons/simple-icons/tree/14.15.0/icons). These marks identify the systems described here. They belong to their respective owners. See [Simple Icons’ usage guidance](https://github.com/simple-icons/simple-icons/blob/14.15.0/DISCLAIMER.md).
 
-Before updating the setup selector, compare its unpacked filenames with the public manifests, run the Docker example and review the boot limitations for the new release. The feedback button opens GitHub’s new issue form with a blank test report. The visitor decides whether to submit it.
+Before updating the setup selector, compare its unpacked filenames with the public manifests, run the Docker example and review the boot limitations for the new release. The feedback button opens GitHub’s new issue form with a report template and the selected test names. The visitor writes the results and decides whether to submit them.

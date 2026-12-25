@@ -79,9 +79,12 @@ try {
       await page.locator('#docker-command').waitFor();
       assert.ok(await page.locator('#platforms img').evaluateAll(
         logos => logos.length === 5 && logos.every(item => item.complete && item.naturalWidth > 0)));
+      await page.getByRole('checkbox', {name:/Restart the computer/}).check();
       await capture('#testing', 'testing');
       const issue = new URL(await page.locator('#report-test').getAttribute('href'));
       assert.ok(issue.searchParams.get('body').includes('What happened'));
+      assert.ok(issue.searchParams.get('body').includes('read a saved note'));
+      assert.ok(!issue.searchParams.get('body').includes('Boot the live ISO'));
       assert.deepEqual(errors, []);
       console.log('Passed', width, 'px');
     } catch (error) {
