@@ -106,7 +106,27 @@ try {
       await pawFollows('#start');
       assert.ok(await page.evaluate(() => document.getElementById('start').getBoundingClientRect().top >=
         document.querySelector('.topbar').getBoundingClientRect().bottom), 'Menu covers section at ' + width);
-      await capture('.menu','nav-active');
+      if (width === 1440 || width === 390) {
+        // A locator screenshot can scroll a sticky menu back to its original
+        // position. Capture the visible viewport without changing the section.
+        const bar = await page.locator('.topbar').boundingBox();
+        const y = await page.evaluate(() => scrollY);
+        await page.screenshot({path:'checks/nav-active-' + width + '.png',
+          clip:{x:0,y:0,width,height:Math.ceil(bar.y + bar.height)}});
+        assert.equal(await page.evaluate(() => scrollY),y);
+        assert.ok(await page.locator('.menu a[href="#start"]').evaluate(link =>
+          link.getAttribute('aria-current') === 'location' &&
+          new DOMMatrix(getComputedStyle(link.querySelector('span'),'::before').transform).a === 1 &&
+          getComputedStyle(document.querySelector('.menu-paw')).opacity === '1'));
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.locator('.menu a[href="#demo"]').click();
+        await page.mouse.move(0,0);
+        await page.locator('.menu a[href="#demo"][aria-current="location"]').waitFor();
+        await pawFollows('#demo');
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await page.locator('.menu a[href="#start"]').click();
+        await page.locator('.menu a[href="#start"][aria-current="location"]').waitFor();
+      }
       for (const id of ['image-task','log-task','eval-task','pair-task']) {
         await page.locator('[aria-controls="' + id + '"]').click();
         await page.locator('#' + id + ' .starter-text').waitFor();
