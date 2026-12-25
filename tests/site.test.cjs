@@ -37,8 +37,8 @@ test('public page points to a real source checkout and a sandboxed preview', t =
   assert.match(find('.debian-note').textContent, /runs on Debian 13/i);
   assert.equal(find('.debian-note a').href,
     'https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/DEBIAN_AGENT_API.md');
-  assert.match(find('#thesis-title').textContent, /dependable capability/i);
-  assert.match(find('.thesis').textContent, /Debian-first experimental infrastructure/i);
+  assert.match(find('#thesis-title').textContent, /One computer/i);
+  assert.match(find('.thesis').textContent, /Ask by capability/i);
   assert.match(find('#openclaw-title').textContent, /computer it can explain/i);
   assert.equal(find('#openclaw a').href,
     'https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/OPENCLAW.md');
