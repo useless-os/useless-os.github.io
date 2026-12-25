@@ -36,7 +36,7 @@ test('public page points to a real source checkout and a sandboxed preview', t =
   assert.match(find('.debian-note').textContent, /Debian-first appliance/);
   assert.match(find('.debian-note').textContent, /typed capabilities/i);
   assert.equal(find('.debian-note a').href,
-    'https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DEBIAN_AGENT_API.md');
+    'https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/HOW_IT_WORKS.md#6-policy-gate');
   assert.match(find('a[href$="SKILL.md"]').href, /\/v0\.1\.2\/SKILL.md$/);
   assert.equal(find('a[href*="/pkgs/container/"]').href, 'https://github.com/rpgeeganage/useless_os/pkgs/container/useless_os');
   assert.equal(find('#demo iframe').getAttribute('sandbox'), 'allow-scripts');
