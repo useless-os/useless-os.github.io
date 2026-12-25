@@ -47,7 +47,7 @@ test('every catalog link identifies its source and client and device versions st
   assert.match(doc.querySelector('style').textContent,/url\("\.\.\/assets\/bricolage\.woff2"\)/);
 });
 
-test('four workflow tabs are shareable with a working return link to the alert', t => {
+test('five workflow tabs are shareable with a working return link to the alert', t => {
   const doc = openPage(t,'skills/','#review');
   assert.equal(doc.querySelector('#review').hidden,false);
   assert.match(doc.querySelector('#review').textContent,/no general malware sandbox/);
@@ -57,7 +57,7 @@ test('four workflow tabs are shareable with a working return link to the alert',
   assert.equal(home.querySelector('#alert-review').hidden,false);
   assert.equal(home.querySelector('#investigate').hidden,true);
   assert.equal(home.querySelector('#alert-review a').href,doc.URL);
-  for (const id of ['setup','prepare','read','review']) {
+  for (const id of ['setup','prepare','read','evaluate','review']) {
     doc.querySelector('[aria-controls="' + id + '"]').click();
     assert.equal(doc.querySelector('.panels article:not([hidden])').id,id);
     assert.equal(doc.querySelectorAll('.panels article:not([hidden]) li').length,4);

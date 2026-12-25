@@ -36,6 +36,22 @@ try {
         return img.naturalWidth > 0 && Math.abs(dog.height - dog.width) < 1 &&
           dog.bottom <= area.bottom + 2 && getComputedStyle(img).objectFit === 'contain';
       }), 'Incomplete dog at ' + width);
+      assert.ok(await page.locator('.pitch .button').evaluateAll(
+        choices => choices.length === 2 && Math.abs(choices[0].offsetTop - choices[1].offsetTop) < 5),
+        'Hero actions wrap at ' + width);
+      assert.ok(await page.locator('.head nav').evaluate(nav =>
+        Array.from(nav.querySelectorAll('a')).every(a => a.offsetHeight <= 32)), 'Navigation wraps at ' + width);
+      await page.locator('.head a[href="#start"]').click();
+      for (const id of ['image-task','log-task','eval-task','pair-task']) {
+        await page.locator('[aria-controls="' + id + '"]').click();
+        await page.locator('#' + id + ' .starter-text').waitFor();
+        assert.equal(await page.locator('[data-copy-task]:visible').count(),1);
+        assert.ok(await fits(),'Starter task overflows at ' + width);
+        if (id === 'pair-task') await capture('#start','start');
+      }
+      await page.locator('.pitch a[href="skills/"]').click();
+      await page.locator('#flow').waitFor();
+      await page.goto('http://127.0.0.1:8080/');
       await page.getByRole('link', {name:'Try a sample task'}).click();
       assert.equal(new URL(page.url()).hash, '#demo');
       const frame = page.frameLocator('#demo iframe');
@@ -92,7 +108,7 @@ try {
       await capture('.shelf-head','skills');
       await capture('#flow','review');
       await capture('#builds','coverage');
-      for (const flow of ['prepare','setup','read','review']) {
+      for (const flow of ['prepare','setup','read','evaluate','review']) {
         await page.locator('[aria-controls="' + flow + '"]').click();
         await page.locator('#' + flow).waitFor();
         assert.ok(await fits(),'Skill workflow overflows at ' + width);
@@ -114,7 +130,7 @@ try {
       assert.ok(await fits(),'Skill results overflow at ' + width);
       await page.locator('#review a[href="../#alert-review"]').click();
       await page.locator('#alert-review').waitFor();
-      await page.locator('a[href="skills/#prepare"]').click();
+      await page.locator('#platforms a[href="skills/#prepare"]').click();
       await page.locator('#prepare').waitFor();
       assert.deepEqual(errors, []);
       console.log('Passed', width, 'px');

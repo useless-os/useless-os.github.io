@@ -179,6 +179,41 @@ test('guide index is searchable and resets to six starting points', t => {
   assert.equal(search('').length, 6);
 });
 
+test('homepage leads to the skills library and copies only the selected starter', async t => {
+  const find = mount(t);
+  const hero = find('.pitch .primary');
+  assert.equal(hero.href, app + 'skills/');
+  assert.match(hero.textContent,/Explore 105 skills/);
+  assert.match(find('.skill-key').textContent,/12 client skills on main.*93 device skills in v0.1.2/);
+  const doc = hero.ownerDocument;
+  const catalog = new JSDOM(read('skills/index.html')).window.document;
+  assert.equal(catalog.querySelectorAll('.recipe').length,105);
+  const pin = catalog.querySelector('.head .github').href.split('/').at(-2);
+  let copied = '';
+  doc.defaultView.navigator.clipboard = {writeText:async text => {copied = text;}};
+  for (const [name,match,hash] of [
+    ['image',/manifest, parts and final SHA-256/,'prepare'],
+    ['eval',/last 24 hours/,'evaluate'],
+    ['log',/run-27\.log/,'demo'],
+    ['pair',/wait for my approval/,'setup']
+  ]) {
+    find('[aria-controls="' + name + '-task"]').click();
+    const article = find('#start article:not([hidden])');
+    assert.equal(article.id,name + '-task');
+    assert.equal(doc.querySelectorAll('#start article:not([hidden])').length,1);
+    assert.equal(article.querySelector('.prompt-top a').href,
+      'https://github.com/rpgeeganage/useless_os/tree/' + (name === 'image' ? pin : 'v0.1.2'));
+    assert.equal(article.querySelector('.inline').hash,'#' + hash);
+    if (hash !== 'demo') assert.ok(catalog.getElementById(hash));
+    article.querySelector('[data-copy-task]').click();
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(copied,article.querySelector('.starter-text').textContent);
+    assert.match(copied,match);
+    assert.match(article.querySelector('[data-copy-task]').textContent,/Copied/);
+  }
+  catalog.defaultView.close();
+});
+
 test('copy prompt includes approval and readback', async t => {
   const find = mount(t);
   const button = find('#copy-prompt');

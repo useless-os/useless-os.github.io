@@ -90,4 +90,5 @@ export function buildSkills({source, client, releaseTag, read, write, escape, in
   assert(!page.includes('@@'), 'Unknown skill page placeholder');
   write('skills/index.html', page);
   console.log('Indexed',clientCount,'client skills at',revision,'and',indexed.length,'device skills in',releaseTag);
+  return {total:catalog.length,clients:clientCount,devices:indexed.length,revision};
 }

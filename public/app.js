@@ -47,7 +47,9 @@ function enableCopy(button, source) {
     restore = setTimeout(() => { label.textContent = initial; }, 3000);
   });
 }
-enableCopy(byId('copy-prompt'), byId('prompt-text'));
+for (const button of document.querySelectorAll('[data-copy-task]')) {
+  enableCopy(button,button.closest('article').querySelector('.starter-text'));
+}
 enableCopy(byId('copy-docker'), byId('docker-command'));
 
 for (const group of document.querySelectorAll('[data-picker]')) {

@@ -89,7 +89,15 @@ write('console/index.html', frame);
 // from Markdown into the page.
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-let home = readFileSync('public/index.html', 'utf8');
+const styles = readFileSync('public/style.css', 'utf8');
+mkdirSync('dist/skills', { recursive:true });
+const catalog = buildSkills({source, client:process.argv[3], releaseTag, read, write, escape, inline, styles});
+let home = readFileSync('public/index.html', 'utf8')
+  .replaceAll('@@total@@', String(catalog.total))
+  .replaceAll('@@clients@@', String(catalog.clients))
+  .replaceAll('@@devices@@', String(catalog.devices))
+  .replaceAll('@@imageRevision@@',catalog.revision);
+assert(!home.includes('@@'), 'Missing homepage data');
 const extras = [];
 const aliases = {
   'AGENT_SETUP.md': 'agent-native installation pairing setup approval',
@@ -118,7 +126,6 @@ for (const link of home.matchAll(/useless_os\/(?:blob|tree)\/([^/"]+)\/(?:docs|e
   assert.equal(link[1], releaseTag, 'Guide or example refers to a different release');
 }
 const app = readFileSync('public/app.js', 'utf8');
-const styles = readFileSync('public/style.css', 'utf8');
 const version = digest(frame).slice(0, 16);
 home = home.replace('      <!-- search-catalog -->', () => extras.join('\n'))
   .replace('<link rel="stylesheet" href="style.css">', () => inline('style', styles))
@@ -126,8 +133,6 @@ home = home.replace('      <!-- search-catalog -->', () => extras.join('\n'))
   .replace('console/index.html?case=27', 'console/index.html?case=27&amp;v=' + version)
   .replace('</body>', () => inline('script', app) + '\n</body>');
 write('index.html', home);
-mkdirSync('dist/skills', { recursive:true });
-buildSkills({source, client:process.argv[3], releaseTag, read, write, escape, inline, styles});
 // Before bundling, two published versions shared app.js. Give old cached HTML a
 // single reload on a new URL, preserving the visitor's section and query string.
 write('app.js', `if (document.querySelector('#demo') && !document.querySelector('#journey')) {

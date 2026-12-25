@@ -32,7 +32,7 @@
     <div>
       <div class="eyebrow"><span class="marker"></span> Field guide · Useless OS</div>
       <h1>The skills library.</h1>
-      <p>What does your agent do before it gets the keys? Follow a task from request to result, or <a href="#catalog">search all @@total@@ skills</a>.</p>
+      <p>From setting up a workspace to checking yesterday’s results, follow an agent through a task or <a href="#catalog">search all @@total@@ skills</a>.</p>
     </div>
     <svg viewBox="0 0 340 205" class="shelf-art" aria-hidden="true">
       <ellipse fill="#efd2a2" cx="174" cy="184" rx="143" ry="10"/>
@@ -58,6 +58,7 @@
         <button type="button" aria-pressed="true" aria-controls="setup">Set up</button>
         <button type="button" aria-pressed="false" aria-controls="prepare">Get an image</button>
         <button type="button" aria-pressed="false" aria-controls="read">Read a file</button>
+        <button type="button" aria-pressed="false" aria-controls="evaluate">Check outcomes</button>
         <button type="button" aria-pressed="false" aria-controls="review">Review an alert</button>
       </div>
     </div>
@@ -88,6 +89,15 @@
           <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Inspect the result</strong>Check the returned status and contents. A refused action needs review.<a href="@@skill:denied@@">denied ↗</a></li>
         </ol>
         <p>Core can run a permitted direct file read without a model. Seeing a skill here grants no permissions.</p>
+      </article>
+      <article id="evaluate" hidden>
+        <ol>
+          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Check consent</strong>The operator chooses whether to collect events and grants the caller access to its own report.<a href="@@repo@@docs/AGENT_SETUP.md#approve-on-the-device">Approval guide ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Read the report</strong>Check permission and collection status. Ask for the last 24 hours within the caller’s scope.<a href="@@skill:evaluation@@">evaluation ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Check the outcome</strong>Did the job finish? Was a file expected? Did the file pass the available checks?<a href="@@repo@@docs/ONLINE_EVAL.md#read-a-report">Report fields ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Show the gaps</strong>Give counts, sampling and the time window. Keep private event data out of public reports.<a href="@@repo@@docs/ONLINE_EVAL.md#export-and-privacy">Privacy guide ↗</a></li>
+        </ol>
+        <p>Collection is off by default. Zero recorded events say nothing about the quality of the work.</p>
       </article>
       <article id="review" hidden>
         <ol>

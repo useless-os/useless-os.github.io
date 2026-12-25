@@ -12,6 +12,8 @@ Run `npm ci --ignore-scripts` and `npm test` after building. For a new release, 
 
 Each built page includes its matching styles and scripts. The preview URL includes the content hash so the site can change without mixing files from different deployments. The build also checks the preview's script and style hashes against its content security policy.
 
+The homepage takes its skill counts from the same catalog. Each starter prompt links to the checkout that supports it. Keep the image prompt on the newer client snapshot while setup, log review and self-evaluation use the release. Copying a prompt never contacts a device or runs a command.
+
 Before publishing, CI runs `tests/layout.mjs` against a temporary local server. It checks the logo, both diagram paths and all three console examples across screen sizes. The run keeps screenshots for three days. To reproduce it, serve `dist/` on port 8080 as above and run `CHROME_BIN=/path/to/chrome node tests/layout.mjs`.
 
 The [project license](LICENSE) applies to the site and dog artwork. [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) is bundled under the [SIL Open Font License](public/assets/OFL.txt).
