@@ -30,7 +30,7 @@
   <div class="wrap head">
     <a class="brand" href="#" aria-label="Useless OS home"><img width="188" height="50" src="assets/logo-banner.svg" alt="Useless OS"></a>
     <nav aria-label="Main">
-      <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#start">Get started</a><a href="#docs">Docs</a>
+      <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#uses">Use cases</a><a href="#platforms">Setup</a><a href="#testing">Help test</a><a href="#docs">Docs</a>
     </nav>
     <a class="github" href="https://github.com/rpgeeganage/useless_os"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
   </div>
@@ -38,7 +38,7 @@
 <main id="main">
   <section class="wrap hero" aria-labelledby="intro">
     <div class="pitch">
-      <a class="eyebrow version" href="#start"><i></i> Agent-native · Experimental <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="eyebrow version" href="#testing"><i></i> Agent-native · Experimental <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       <h1 id="intro">Every AI agent<br>deserves its<br><span>own computer.<svg viewBox="0 0 500 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7b31" d="M3 16Q142 -3 373 6Q474 10 496 19Q501 22 492 23Q310 5 21 24Q9 25 3 16Z"/></svg></span></h1>
       <p>Give your agent a Debian computer on your hardware. It can use the setup skill to get started. You approve access and choose its tools.</p>
       <div class="actions">
@@ -185,6 +185,62 @@
     </figure>
   </section>
 
+  <section id="uses" class="wrap section uses" aria-labelledby="uses-title" data-picker>
+    <div class="case-list">
+      <div class="eyebrow"><span class="marker"></span> Use cases</div>
+      <h2 id="uses-title">Put it to work.</h2>
+      <div role="group" aria-label="Choose a use case" class="case-options">
+        <button type="button" aria-pressed="true" aria-controls="investigate"><small>01</small> Investigate a failed test <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="resume"><small>02</small> Pick up yesterday’s work <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="space"><small>03</small> Check a lab machine <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-pressed="false" aria-controls="audit"><small>04</small> Verify an agent’s work <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="folder">
+      <div class="folder-tab" aria-hidden="true">FIELD NOTES</div>
+      <div class="case-sheet" aria-live="polite">
+        <svg class="paperclip" viewBox="0 0 40 80" aria-hidden="true"><path d="M8 31V17C8-2 35-2 35 17v41C35 81 3 81 3 58V21m22 3v32c0 10-12 10-12 0V27"/></svg>
+        <article id="investigate">
+          <div class="eyebrow">01 / Test engineering</div>
+          <h3>Was it really the camera?</h3>
+          <p>Give the resident agent a test log. Ask it to distinguish the fault that stopped the run from warnings that cleared on their own. A real investigation needs a configured model.</p>
+          <div class="sample" aria-label="Excerpt from test run 27">
+            <div><time>02:12</time> camera disconnected</div><div><time>02:13</time> camera restored</div><div><time>02:16</time> <mark>disk full while saving</mark></div>
+          </div>
+          <a class="inline" href="#demo" data-example="27">Try the scripted investigation <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+        <article id="resume" hidden>
+          <div class="eyebrow">02 / Project handoff</div>
+          <h3>Where did we leave off?</h3>
+          <p>Have your agent save the open task before you sign off. Tomorrow, reconnect with the same account and read the file. In Docker, keep both storage volumes.</p>
+          <div class="sample checklist" aria-label="Example shift handover">
+            <div><span>✓</span> Calibration complete</div><div><span>✓</span> Backup complete</div><div><span>□</span> <mark>Replace the blue USB cable</mark></div>
+          </div>
+          <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/examples/bench/README.md#three-cases-to-try-by-hand">Try the shift handover <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        </article>
+        <article id="space" hidden>
+          <div class="eyebrow">03 / Lab operations</div>
+          <h3>Will the next recording fit?</h3>
+          <p>Before a long capture, have your agent call <code>disk.read</code> on the device. Compare the free space it reports with the size you expect to record. Core can do this without a model.</p>
+          <div class="sample capacity" aria-label="Illustrative storage calculation">
+            <div>Example <span>6 GiB free / 8 GiB needed</span></div>
+            <div class="gauge" aria-hidden="true"></div><div><mark>2 GiB short</mark></div>
+          </div>
+          <a class="inline" href="#platforms" data-platform="container">Try a disk check in Docker <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+        <article id="audit" hidden>
+          <div class="eyebrow">04 / Agent evaluation</div>
+          <h3>Did “done” leave a file?</h3>
+          <p>Ask an agent to write a report. Read it back as the same caller and compare its claims with the source. If you opt in to evaluation, an authorized reviewer can inspect the recorded events.</p>
+          <div class="sample checklist" aria-label="Example review checklist">
+            <div><span>01</span> Retrieve the new report</div><div><span>02</span> Compare it with the log</div><div><span>03</span> <mark>Flag unsupported claims</mark></div>
+          </div>
+          <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/ONLINE_EVAL.md">Review evaluation evidence <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="start" class="start">
     <div class="wrap section setup">
       <div>
@@ -199,6 +255,99 @@
         <p id="prompt-text">Read SKILL.md in this checkout. Plan a Useless OS computer for me. Use my existing device if I give you a URL. Ask before building a local Docker container. Request a workspace as scout and wait for my approval. Then write a test file, read it back and tell me what you verified.</p>
         <button class="button primary" type="button" id="copy-prompt"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy prompt</span></button>
       </div>
+    </div>
+  </section>
+
+  <section id="platforms" class="wrap section platforms" aria-labelledby="platform-title" data-picker>
+    <div class="eyebrow"><span class="marker"></span> OS &amp; images · Core v0.1.2</div>
+    <h2 id="platform-title">Where will it run?</h2>
+    <div class="os-info">
+      <span><img src="assets/platforms/debian.svg" alt="" width="26" height="26"> The appliance runs Debian 13.</span>
+      <span><img src="assets/platforms/linux.svg" alt="" width="27" height="27"><img src="assets/platforms/apple.svg" alt="" width="23" height="23"> The setup helper runs on Linux or macOS with Python 3.12+.</span>
+    </div>
+    <div class="platform-picker">
+      <div role="group" aria-label="Select an image format" class="image-options">
+        <button type="button" aria-pressed="true" aria-controls="container">
+          <img src="assets/platforms/docker.svg" alt="" width="48" height="48">
+          <span>Docker<small>x86-64 · ARM64</small></span>
+        </button>
+        <button type="button" aria-pressed="false" aria-controls="vm">
+          <svg class="sketch" viewBox="0 0 54 54" aria-hidden="true"><path fill="#ffce8b" d="m4 15 23-12 23 12v25L27 52 4 40Z"/><path fill="#fff9ee" d="M4 15 27 3l23 12-23 12Z"/><path fill="#ff843f" d="M27 27 4 15v25l23 12Z"/><path d="M15 9 38 21v8M10 26l4 6-4 2m7 3 5 3"/></svg>
+          <span>VM disk<small>x86-64 · ARM64</small></span>
+        </button>
+        <button type="button" aria-pressed="false" aria-controls="iso">
+          <svg class="sketch" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="#ffe0ad"/><path fill="#fff9ee" d="M6 16Q12 4 25 3l2 24Zm42 22Q42 50 29 51l-2-24Z"/><circle cx="27" cy="27" r="10" fill="#94e5ac"/><circle cx="27" cy="27" r="4" fill="#fff9ee"/><path d="M35 10q7 3 9 10M10 35q3 6 9 9"/></svg>
+          <span>Live ISO<small>x86-64 · ARM64</small></span>
+        </button>
+        <button type="button" aria-pressed="false" aria-controls="pi">
+          <img src="assets/platforms/raspberrypi.svg" alt="" width="43" height="43">
+          <span>Raspberry Pi<small>ARM64 · Unverified</small></span>
+        </button>
+      </div>
+      <div class="platform-body" aria-live="polite">
+        <article id="container">
+          <div>
+            <h3>Start with a one-off disk check.</h3>
+            <p>Docker selects the Linux image for your CPU. This command reads disk space inside a temporary container. For a workspace that survives replacement, keep both volumes.</p>
+            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/AGENT_SETUP.md#choose-the-computer">Set up persistent storage <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+          <div class="shell-example">
+            <div><span>Terminal</span><button type="button" id="copy-docker"><svg class="icon small" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy command</span></button></div>
+            <code id="docker-command">docker run --rm ghcr.io/rpgeeganage/useless_os:v0.1.2 do disk.read</code>
+          </div>
+        </article>
+        <article id="vm" hidden>
+          <div>
+            <h3>Give a virtual machine its own disk.</h3>
+            <p>Match the image to the guest CPU. Verify and unpack the download, then attach a writable copy of the raw disk as a virtio drive. The guest expects its root partition at <code>/dev/vda2</code>.</p>
+            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/IMAGE.md#3-build-the-bootable-iso-and-vm-disk">Read the VM guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+          <div class="image-names"><small>After unpacking</small><code>useless-os-core-amd64.img</code><code>useless-os-core-arm64.img</code></div>
+        </article>
+        <article id="iso" hidden>
+          <div>
+            <h3>Try a fresh boot.</h3>
+            <p>Mount the matching ISO as an optical drive in an EFI virtual machine. Each live session starts fresh. Save anything you want to keep elsewhere before restarting.</p>
+            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/TEST.md#iso-boot">See the QEMU boot test <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+          <div class="image-names"><small>After unpacking</small><code>useless-os-core-amd64.iso</code><code>useless-os-core-arm64.iso</code></div>
+        </article>
+        <article id="pi" hidden>
+          <div>
+            <h3>Help test the Pi image.</h3>
+            <p>The ARM64 image is available. Physical Raspberry Pi boot is still unverified. Use a spare SD card since writing an image replaces its contents. Record the board model and what reaches the console.</p>
+            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/TEST.md#pi-boot">Read the Pi test steps <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+          <div class="image-names"><small>After unpacking</small><code>useless-os-core-pi-arm64.img</code></div>
+        </article>
+      </div>
+    </div>
+    <div class="platform-links">
+      <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/tag/v0.1.2">Download Core v0.1.2 <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/IMAGE.md#verify-what-was-packaged">Verify checksums and assemble the parts ↗</a>
+    </div>
+    <p class="caption">Core ships without model weights. For reasoning, <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/LLM.md#configure-remote">configure a provider</a> or <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md#build">build the Local image</a>.</p>
+  </section>
+
+  <section id="testing" class="testing" aria-labelledby="testing-title">
+    <div class="wrap section test-grid">
+      <div>
+        <div class="eyebrow"><span class="marker"></span> Experimental · Testers wanted</div>
+        <h2 id="testing-title">Help us test it.</h2>
+        <p>Useless OS is still an experiment. Try one check on a spare device or in a disposable workspace. Tell us what worked, what broke, and what you expected.</p>
+        <a class="button primary" id="report-test" href="https://github.com/rpgeeganage/useless_os/issues/new">Share a test result <svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+        <p class="fine">Opens a draft GitHub issue for you to review. Use sample data and leave out credentials and private logs.</p>
+      </div>
+      <aside class="test-pad" aria-label="Tests to try">
+        <div class="clip" aria-hidden="true"></div>
+        <div class="pad-head"><span class="eyebrow">Field checklist</span>
+          <svg viewBox="0 0 65 56" aria-hidden="true"><g transform="rotate(15 32 28)"><ellipse cx="12" cy="21" rx="6" ry="8"/><ellipse cx="25" cy="11" rx="6" ry="9"/><ellipse cx="42" cy="10" rx="6" ry="9"/><ellipse cx="55" cy="21" rx="6" ry="8"/><path d="M13 42q0-7 11-17 9-10 18 0 14 11 11 21-2 8-13 5-9-4-16 0-11 4-11-9Z"/></g></svg>
+        </div>
+        <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md#storage-and-cold-start"><strong>Restart the computer.</strong><span>Can the same caller read a saved note?</span></a>
+        <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/examples/bench/README.md#three-cases-to-try-by-hand"><strong>Give a model an incomplete log.</strong><span>Does it say “unknown” for test run 28?</span></a>
+        <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/TEST.md#iso-boot"><strong>Boot a live ISO.</strong><span>Can you reach the console in your VM?</span></a>
+        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/EVALUATION.md">Full evaluation guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      </aside>
     </div>
   </section>
 
@@ -217,7 +366,7 @@
       <!-- search-catalog -->
     </div>
     <p id="no-results" hidden role="status">No matching guide. Try “Docker”, “caller” or “model”.</p>
-    <p class="caption">Core downloads contain no model weights. The live ISO starts fresh on reboot. Keep both Docker volumes for persistence. Physical Raspberry Pi boot remains unverified. <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/RELEASE_READINESS.md">See test evidence ↗</a></p>
+    <p class="caption">The v0.1.2 helper can time out after 15 seconds while a delegated job continues. Check for a fresh result before retrying. <a href="https://github.com/rpgeeganage/useless_os/releases/tag/v0.1.2">Read the release notes ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/RELEASE_READINESS.md">See test evidence ↗</a></p>
     <div class="doclinks">
       <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/INDEX.md">All documentation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/latest">Core downloads &amp; checksums <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>

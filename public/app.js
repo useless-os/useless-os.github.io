@@ -27,24 +27,57 @@ byId('pet').addEventListener('click', () => {
   nap = setTimeout(() => { reaction.replaceChildren(...restingLine); }, 2450);
 });
 
-let copied;
-byId('copy-prompt').addEventListener('click', async () => {
-  const prompt = byId('prompt-text');
-  const label = byId('copy-prompt').querySelector('span');
-  clearTimeout(copied);
-  try {
-    await navigator.clipboard.writeText(prompt.textContent);
-    label.textContent = 'Copied!';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(prompt);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    label.textContent = 'Text selected · copy manually';
-  }
-  copied = setTimeout(() => { label.textContent = 'Copy prompt'; }, 3000);
-});
+function enableCopy(button, source) {
+  const label = button.querySelector('span');
+  const initial = label.textContent;
+  let restore;
+  button.addEventListener('click', async () => {
+    clearTimeout(restore);
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      label.textContent = 'Copied!';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = 'Text selected · copy manually';
+    }
+    restore = setTimeout(() => { label.textContent = initial; }, 3000);
+  });
+}
+enableCopy(byId('copy-prompt'), byId('prompt-text'));
+enableCopy(byId('copy-docker'), byId('docker-command'));
+
+for (const group of document.querySelectorAll('[data-picker]')) {
+  const buttons = group.querySelectorAll('button[aria-controls]');
+  for (const button of buttons) button.addEventListener('click', () => {
+    for (const item of buttons) {
+      item.setAttribute('aria-pressed', String(item === button));
+      byId(item.getAttribute('aria-controls')).hidden = item !== button;
+    }
+  });
+}
+for (const link of document.querySelectorAll('[data-example]')) {
+  link.addEventListener('click', () => document.querySelector('[data-task="' + link.dataset.example + '"]').click());
+}
+for (const link of document.querySelectorAll('[data-platform]')) {
+  link.addEventListener('click', () => document.querySelector('[aria-controls="' + link.dataset.platform + '"]').click());
+}
+
+// This link only opens a draft. No user data, browser details or logs are collected.
+const reportLink = byId('report-test');
+const reportURL = new URL(reportLink.href);
+reportURL.searchParams.set('title', 'Test report · Useless OS v0.1.2 · ');
+reportURL.searchParams.set('body', [
+  'Please remove secrets, private logs and identifying details before posting.',
+  '', '## Setup', '- Version or commit', '- Docker, live ISO, VM disk or Pi',
+  '- Host OS and CPU architecture', '- Model or provider, if used',
+  '', '## What I tested', '1. ', '', '## What I expected', '', '## What happened',
+  '', '## Can I repeat it?', ''
+].join('\n'));
+reportLink.href = reportURL.href;
 
 const routes = document.querySelectorAll('[data-path]');
 const pathCopy = {

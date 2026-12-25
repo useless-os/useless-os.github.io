@@ -65,6 +65,23 @@ try {
         assert.ok(await page.locator('#paths').evaluate(node => node.scrollWidth <= node.clientWidth + 1),
           'Diagram content clipped at ' + width);
       }
+      for (const id of ['investigate','resume','space','audit','container','vm','iso','pi']) {
+        await page.locator('[aria-controls="' + id + '"]').click();
+        await page.locator('#' + id).waitFor();
+        assert.ok(await fits(), id + ' causes horizontal scroll at ' + width);
+        if (['investigate','container','pi'].includes(id)) {
+          await capture(id === 'investigate' ? '#uses' : '#platforms', id);
+        }
+      }
+      assert.ok(await page.locator('#container').isHidden());
+      await page.locator('[aria-controls="space"]').click();
+      await page.locator('[data-platform="container"]').click();
+      await page.locator('#docker-command').waitFor();
+      assert.ok(await page.locator('#platforms img').evaluateAll(
+        logos => logos.length === 5 && logos.every(item => item.complete && item.naturalWidth > 0)));
+      await capture('#testing', 'testing');
+      const issue = new URL(await page.locator('#report-test').getAttribute('href'));
+      assert.ok(issue.searchParams.get('body').includes('What happened'));
       assert.deepEqual(errors, []);
       console.log('Passed', width, 'px');
     } catch (error) {

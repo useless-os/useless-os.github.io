@@ -101,6 +101,55 @@ test('the diagram switches the caller, protocol, result, artwork and model requi
   }
 });
 
+test('case files select the right demo and setup even after changing examples', t => {
+  const find = mount(t);
+  for (const section of ['uses', 'platforms']) {
+    const group = find('#' + section);
+    const buttons = Array.from(group.querySelectorAll('button[aria-controls]'));
+    assert.equal(buttons.length, 4);
+    for (const button of buttons) {
+      button.click();
+      assert.equal(group.querySelectorAll('article:not([hidden])').length, 1);
+      assert.equal(group.querySelector('article:not([hidden])').id, button.getAttribute('aria-controls'));
+      assert.equal(group.querySelectorAll('button[aria-pressed=true]').length, 1);
+    }
+  }
+  find('[aria-controls="space"]').click();
+  find('[data-platform="container"]').click();
+  assert.equal(find('#container').hidden, false);
+  find('[data-task="28"]').click();
+  find('[aria-controls="investigate"]').click();
+  find('[data-example="27"]').click();
+  assert.equal(new URL(find('#demo iframe').src).searchParams.get('case'),'27');
+});
+
+test('the setup options match the release and copy the one-off Core command', async t => {
+  const find = mount(t);
+  assert.deepEqual(Array.from(find('#platforms').querySelectorAll('.image-names code'), n => n.textContent).sort(),
+    ['amd64.img','amd64.iso','arm64.img','arm64.iso','pi-arm64.img'].map(name => 'useless-os-core-' + name));
+  assert.match(find('#pi').textContent, /unverified/);
+  assert.match(find('#iso').textContent, /starts fresh/);
+  const button = find('#copy-docker');
+  let copied = '';
+  button.ownerDocument.defaultView.navigator.clipboard = {writeText: async text => { copied = text; }};
+  button.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(copied,'docker run --rm ghcr.io/rpgeeganage/useless_os:v0.1.2 do disk.read');
+  assert.match(button.textContent, /Copied/);
+  assert.match(find('#copy-prompt').textContent, /Copy prompt/);
+});
+
+test('the feedback link opens a reviewable issue template without user data', t => {
+  const find = mount(t);
+  const url = new URL(find('#report-test').href);
+  assert.equal(url.origin + url.pathname,'https://github.com/rpgeeganage/useless_os/issues/new');
+  assert.match(url.searchParams.get('title'),/v0\.1\.2/);
+  for (const term of ['remove secrets','Setup','What I tested','What I expected','What happened']) {
+    assert.ok(url.searchParams.get('body').includes(term));
+  }
+  assert.equal(find('#testing').querySelectorAll('form,input').length,0);
+});
+
 test('guide index is searchable and resets to six starting points', t => {
   const find = mount(t);
   const box = find('#query');
