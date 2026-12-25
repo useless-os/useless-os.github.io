@@ -95,6 +95,13 @@ h1 svg{width:100%;height:.3em;position:absolute;left:0;bottom:-.115em;z-index:-1
 .caption{font-size:15px;margin-top:18px;color:var(--muted)}
 .caption a{display:inline-block;font-weight:650}
 .section{padding-block:clamp(78px,8vw,120px)}
+.thesis{display:grid;grid-template-columns:1fr 1.35fr;gap:7%;padding-block:30px 72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.thesis h2{font-size:clamp(33px,3.4vw,49px);line-height:1.04;margin:16px 0 0;max-width:12ch}
+.thesis-copy>p{color:var(--muted);max-width:62ch;margin:0 0 25px}
+.thesis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.thesis-grid article{display:grid;gap:6px;align-content:start;border-top:2px solid var(--ink);padding-top:10px}
+.thesis-grid strong{font-size:18px}
+.thesis-grid span{color:var(--muted);font-size:14px;line-height:1.4}
 .marker{width:25px;height:3px;transform:rotate(-7deg);background:#f4782e;border-radius:5px}
 .section h2{font-size:clamp(42px,4.65vw,66px);line-height:1.02;margin:20px 0 0}
 .columns{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin-top:56px}
@@ -358,8 +365,11 @@ code{font-family:var(--mono);font-size:.91em}
   nav{order:3;width:100%;justify-content:space-between;gap:4px;font-size:15px}
   .github{font-size:14px;padding:7px 11px}
   .github .small{display:none}
-  .hero,.setup,.columns,.guides{grid-template-columns:1fr;gap:0}
+  .hero,.setup,.columns,.guides,.thesis{grid-template-columns:1fr;gap:0}
   .hero{padding-block:44px 36px}
+  .thesis{padding-block:36px 54px}
+  .thesis h2{max-width:16ch;margin-bottom:24px}
+  .thesis-grid{margin-top:25px}
   h1{font-size:clamp(38px,11.4vw,72px);margin:18px 0 27px;line-height:1.02}
   .pitch>p{font-size:18px}
   .actions{margin-top:26px}

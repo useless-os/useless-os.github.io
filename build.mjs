@@ -133,8 +133,8 @@ for (const file of docs) {
 assert(home.includes('<!-- search-catalog -->'));
 assert(home.includes('/tree/' + releaseTag + '"'), 'Setup and preview releases differ');
 for (const link of home.matchAll(/useless_os\/(?:blob|tree)\/([^/"]+)\/(?:docs|examples|SKILL.md)[^"]*/g)) {
-  if (link[0] === 'useless_os/blob/v0.1.1/docs/LEARN.md#2-initial-passphrases') continue;
-  if (link[1] === 'feat/debian-agent-capabilities' && link[0].endsWith('/docs/DEBIAN_AGENT_API.md')) continue;
+  if (link[0] === 'useless_os/blob/34464ff/docs/DEBIAN_AGENT_API.md') continue;
+  if (link[0] === 'useless_os/blob/34464ff/docs/OPENCLAW.md') continue;
   assert.equal(link[1], releaseTag, 'Guide or example refers to a different release');
 }
 const app = readFileSync('public/app.js', 'utf8') + '\n' + navigation;

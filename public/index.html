@@ -48,7 +48,7 @@
   <div class="wrap debian-note-inner">
     <img src="assets/platforms/debian.svg" alt="" width="16" height="16">
     <span><strong>Debian-first</strong> · runs on Debian 13</span>
-    <a href="https://github.com/rpgeeganage/useless_os/blob/feat/debian-agent-capabilities/docs/DEBIAN_AGENT_API.md">Capability API ↗</a>
+    <a href="https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/DEBIAN_AGENT_API.md">Capability API · main ↗</a>
   </div>
 </aside>
 <main id="main">
@@ -61,7 +61,7 @@
         <a class="button primary" href="skills/">Explore @@total@@ skills <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try a sample task</a>
       </div>
-      <div class="skill-key"><span>@@clients@@ client skills on main</span><span>@@devices@@ device skills in v0.1.2</span></div>
+      <div class="skill-key"><span>@@clients@@ client skills in a reviewed setup snapshot</span><span>@@devices@@ device skills in v0.1.2</span></div>
     </div>
     <div class="art">
       <div class="dots"></div>
@@ -76,6 +76,21 @@
         </svg>
         <span id="reaction" data-nosnippet aria-live="polite">might be AI slop <svg class="smile" viewBox="0 0 24 24" role="img" aria-label="smiling face"><title>😄</title><circle cx="12" cy="12" r="10.6" fill="#ffbe42"/><path d="M6.4 10q1.9-4.2 3.8 0m3.6 0q1.9-4.2 3.8 0"/><path fill="#fff9ee" d="M6.6 13.5q5.4 1 10.8 0Q16 19 12 19t-5.4-5.5Z"/></svg></span>
       </button>
+    </div>
+  </section>
+
+  <section class="wrap thesis" aria-labelledby="thesis-title">
+    <div>
+      <div class="eyebrow"><span class="marker"></span> The product thesis</div>
+      <h2 id="thesis-title">Make the computer a dependable capability.</h2>
+    </div>
+    <div class="thesis-copy">
+      <p>Useless OS gives agents a consistent way to request useful work from a Debian machine. Files, health checks, jobs and other approved actions are described before an agent uses them, so the agent can work with capabilities instead of memorising a host's commands.</p>
+      <div class="thesis-grid">
+        <article><strong>For agents</strong><span>Discover typed operations and read the result through one contract.</span></article>
+        <article><strong>For operators</strong><span>Keep approval, caller identity, policy and storage on the machine you control.</span></article>
+        <article><strong>Current scope</strong><span>Debian-first experimental infrastructure. Universal OS support, cloud hosting and malware isolation are future work.</span></article>
+      </div>
     </div>
   </section>
 
@@ -134,9 +149,9 @@
           </div>
         </article>
         <article id="image-task" hidden>
-          <div class="prompt-top"><span class="eyebrow">Verified download</span><a href="https://github.com/rpgeeganage/useless_os/tree/@@imageRevision@@">main source ↗</a></div>
+          <div class="prompt-top"><span class="eyebrow">Verified download</span><a href="https://github.com/rpgeeganage/useless_os/tree/@@imageRevision@@">reviewed setup source ↗</a></div>
           <h3>Get the right image for your machine.</h3>
-          <p class="task-needs">This skill arrived after v0.1.2. Use the linked main checkout, Python 3.12+ and the GitHub CLI.</p>
+            <p class="task-needs">This skill arrived after v0.1.2. Use the linked reviewed checkout, Python 3.12+ and the GitHub CLI.</p>
           <p class="starter-text">Read SKILL.md. Ask which CPU and image format I need. Show the v0.1.2 Core release commit and size. Wait for approval, then download one artifact and verify its manifest, parts and final SHA-256. Report its path. Stop before booting or flashing.</p>
           <div class="setup-links">
             <button class="button primary" type="button" data-copy-task><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy prompt</span></button>
@@ -169,7 +184,7 @@
       <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/SKILL.md">SKILL.md ↗</a>
       <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/AGENT_SETUP.md">Setup guide ↗</a>
       <a href="#platforms">Docker, ISO, VM &amp; Pi ↓</a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.1/docs/LEARN.md#2-initial-passphrases">v0.1.1 local enrollment ↗</a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/LEARN.md#2-initial-passphrases">v0.1.2 local enrollment ↗</a>
     </div>
   </section>
 
@@ -204,7 +219,7 @@
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><rect x="6" y="7" width="62" height="41" rx="6" fill="#ffd8a4"/><rect x="12" y="13" width="50" height="28" rx="4" fill="#231c19"/><path stroke="#8cf4aa" d="m20 21 7 6-7 5m13 0h12"/><path fill="#ff8740" d="m6 46 61 1 9 9H14Z"/></svg>
         <h3>Tools or a whole job</h3>
         <p>Read a file directly with A2C or delegate a task through A2A. Core runs tools without a model. OpenClaw can use the same approved Debian tools through the MCP bridge.</p>
-        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/feat/debian-agent-capabilities/docs/OPENCLAW.md">Run OpenClaw on Debian <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/OPENCLAW.md">Run OpenClaw on Debian · experimental <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </article>
       <article>
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><path fill="#ffd8a4" d="M37 4Q25 12 11 12q-1 34 26 46 25-11 26-46Q49 12 37 4Z"/><path fill="#93e7a5" d="M37 11q-11 6-19 6 0 23 19 33 18-11 19-33-13-2-19-6Z"/><path stroke-width="4" d="m27 30 7 6 12-15"/></svg>
@@ -430,7 +445,7 @@
     <div class="platform-links">
       <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/tag/v0.1.2">Download Core v0.1.2 <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/IMAGE.md#verify-what-was-packaged">Verify checksums and assemble the parts ↗</a>
-      <a class="inline" href="skills/#prepare">Have an agent prepare an image · main <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="inline" href="skills/#prepare">Have an agent prepare an image · reviewed setup <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <p class="caption">Core ships without model weights. For reasoning, <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/LLM.md#configure-remote">configure a provider</a> or <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md#build">build the Local image</a>.</p>
   </section>

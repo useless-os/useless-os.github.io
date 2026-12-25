@@ -36,7 +36,9 @@ test('public page points to a real source checkout and a sandboxed preview', t =
   assert.match(find('.debian-note').textContent, /Debian-first/);
   assert.match(find('.debian-note').textContent, /runs on Debian 13/i);
   assert.equal(find('.debian-note a').href,
-    'https://github.com/rpgeeganage/useless_os/blob/feat/debian-agent-capabilities/docs/DEBIAN_AGENT_API.md');
+    'https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/DEBIAN_AGENT_API.md');
+  assert.match(find('#thesis-title').textContent, /dependable capability/i);
+  assert.match(find('.thesis').textContent, /Debian-first experimental infrastructure/i);
   assert.match(find('a[href$="SKILL.md"]').href, /\/v0\.1\.2\/SKILL.md$/);
   assert.equal(find('a[href*="/pkgs/container/"]').href, 'https://github.com/rpgeeganage/useless_os/pkgs/container/useless_os');
   assert.equal(find('#demo iframe').getAttribute('sandbox'), 'allow-scripts');
@@ -212,7 +214,7 @@ test('homepage leads to the skills library and copies only the selected starter'
   const hero = find('.pitch .primary');
   assert.equal(hero.href, app + 'skills/');
   assert.match(hero.textContent,/Explore 105 skills/);
-  assert.match(find('.skill-key').textContent,/12 client skills on main.*93 device skills in v0.1.2/);
+  assert.match(find('.skill-key').textContent,/12 client skills in a reviewed setup snapshot.*93 device skills in v0.1.2/);
   const doc = hero.ownerDocument;
   const catalog = new JSDOM(read('skills/index.html')).window.document;
   assert.equal(catalog.querySelectorAll('.recipe').length,105);
