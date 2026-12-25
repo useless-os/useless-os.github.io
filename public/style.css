@@ -59,12 +59,12 @@ h1{font-size:clamp(49px,6.04vw,82px);line-height:.99;margin:23px 0 32px;letter-s
 h1 span{white-space:nowrap;position:relative}
 h1 svg{width:100%;height:.3em;position:absolute;left:0;bottom:-.115em;z-index:-1}
 .pitch>p,.setup>div>p{color:var(--muted);font-size:clamp(18px,1.45vw,21px);letter-spacing:-.015em;line-height:1.5;max-width:485px}
-.debian-note{display:flex;align-items:flex-start;gap:12px;max-width:485px;margin-top:22px;padding:12px 14px;border:1.5px solid #d2af7c;border-radius:12px;background:#fff0cf;box-shadow:2px 3px #e2c28f;line-height:1.35}
-.debian-note img{flex:none;margin-top:2px}
-.debian-note div{display:grid;gap:4px}
-.debian-note strong{font-size:14px;letter-spacing:-.01em}
-.debian-note span{color:#665646;font-size:14px}
-.debian-note a{width:fit-content;color:#8e390d;font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:#f4782e;text-decoration-thickness:2px;text-underline-offset:3px}
+.debian-note{border-bottom:1px solid #e6c997;background:#fff0cf;color:#665646;line-height:1.25}
+.debian-note-inner{display:flex;align-items:center;gap:10px;min-height:42px;padding-block:8px;font-size:13px}
+.debian-note img{flex:none}
+.debian-note strong{color:var(--ink);font-size:13px;letter-spacing:-.01em}
+.debian-note span{white-space:nowrap}
+.debian-note a{margin-left:auto;color:#8e390d;font-size:12px;font-weight:700;text-decoration:underline;text-decoration-color:#f4782e;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
 .skill-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:21px;font-size:14px;line-height:1.35;color:var(--muted);font-weight:550}
 .skill-key span{display:inline-flex;align-items:center;gap:7px}
 .skill-key span:before{content:"";width:9px;height:9px;background:#ff9759;border:1.4px solid var(--ink);border-radius:2px;transform:rotate(5deg);box-sizing:border-box}
@@ -306,6 +306,9 @@ code{font-family:var(--mono);font-size:.91em}
   .foot>div:last-child{gap:14px}
 }
 @media(max-width:760px){
+  .debian-note-inner{align-items:flex-start;flex-wrap:wrap;gap:5px 8px;padding-block:7px}
+  .debian-note img{margin-top:2px}
+  .debian-note a{margin-left:28px}
   .uses,.test-grid,.platform-body article{grid-template-columns:1fr;gap:28px}
   .case-options{margin-top:26px;gap:3px}
   .case-options button{padding:11px 12px}
