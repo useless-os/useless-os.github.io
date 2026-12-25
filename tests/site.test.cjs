@@ -47,8 +47,14 @@ test('public page points to a real source checkout and a sandboxed preview', t =
     assert.equal(find('#demo iframe').src, frameURL(id));
     assert.equal(find('[data-task][aria-pressed="true"]').dataset.task, id);
   }
+  const line = find('#reaction');
+  assert.equal(line.textContent, 'might be AI slop :D');
+  let settle;
+  line.ownerDocument.defaultView.setTimeout = fn => { settle = fn; };
   find('#pet').click();
-  assert.ok(find('#reaction').textContent.length);
+  assert.equal(line.textContent, 'Five more minutes…');
+  settle();
+  assert.equal(line.textContent, 'might be AI slop :D');
 });
 
 test('both documents carry matching styles and scripts and preserve the complete square logo', t => {

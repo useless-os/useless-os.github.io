@@ -23,6 +23,13 @@ try {
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
       await capture('.hero', 'hero');
       assert.ok(await fits(), 'Homepage overflows at ' + width);
+      assert.ok(await page.locator('#reaction').evaluate(tag => {
+        const line = tag.getBoundingClientRect();
+        const hero = tag.closest('.hero').getBoundingClientRect();
+        const actions = document.querySelector('.actions').getBoundingClientRect();
+        return line.top >= hero.top && line.right <= hero.right &&
+          (line.left > actions.right || line.top > actions.bottom);
+      }), 'Dog sticker overlaps the buttons or header at ' + width);
       assert.ok(await page.locator('#pet img').evaluate(img => {
         const dog = img.getBoundingClientRect();
         const area = img.closest('.art').getBoundingClientRect();

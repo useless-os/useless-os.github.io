@@ -18,11 +18,13 @@ for (const button of taskButtons) button.addEventListener('click', () => {
 });
 let pets = 0;
 let nap;
+const reaction = byId('reaction');
+const restingLine = reaction.textContent;
 byId('pet').addEventListener('click', () => {
   clearTimeout(nap);
   const thoughts = ['Five more minutes…', 'Still on duty.', 'Did you say treats?', 'Zzz…'];
-  byId('reaction').textContent = thoughts[pets++ % thoughts.length];
-  nap = setTimeout(() => { byId('reaction').textContent = ''; }, 2450);
+  reaction.textContent = thoughts[pets++ % thoughts.length];
+  nap = setTimeout(() => { reaction.textContent = restingLine; }, 2450);
 });
 
 let copied;
