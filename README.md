@@ -8,6 +8,8 @@ Use Node 20+ and the two clean Git checkouts pinned by [the Pages workflow](.git
 
 The [skills library](https://useless-os.github.io/skills/) uses the [v0.1.2 release](https://github.com/rpgeeganage/useless_os/tree/v0.1.2) for the console, guide search and device skills. Client skills come from [a reviewed main commit](https://github.com/rpgeeganage/useless_os/tree/894a07baa8c00a4002abe403925ddd33774174ee) that includes the four image guides. The build checks each catalog against the skill directories and escapes the descriptions. When updating either revision, review the workflow links, counts and release labels. The fictional alert is a plain-text review exercise. Keep suspicious files out of the demo.
 
+The homepage Debian notice intentionally links to the `feat/debian-agent-capabilities` branch while that capability contract is being reviewed. The Pages build allows this single preview documentation link. Other guides remain pinned to the published release.
+
 Run `npm ci --ignore-scripts` and `npm test` after building. For a new release, review the public source changes before updating the pinned revision in [the Pages workflow](.github/workflows/pages.yml). Check all three demo cases and the version-specific setup instructions. The build indexes the Markdown guide headings and fails if required console sections have moved.
 
 Each built page includes its matching styles and scripts. The preview URL includes the content hash so the site can change without mixing files from different deployments. The build also checks the preview's script and style hashes against its content security policy.
