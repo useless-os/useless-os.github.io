@@ -312,6 +312,40 @@
     </figure>
   </section>
 
+  <section id="openclaw" class="openclaw" aria-labelledby="openclaw-title">
+    <div class="wrap openclaw-inner">
+      <div class="openclaw-head">
+        <div>
+          <div class="eyebrow"><span class="marker"></span> OpenClaw integration · experimental</div>
+          <h2 id="openclaw-title">Give OpenClaw a<br><span>computer it can explain.</span></h2>
+        </div>
+        <p>OpenClaw stays the agent runtime. Useless OS supplies the Debian computer and policy boundary through an MCP bridge. The Gateway discovers only the approved capabilities for its named caller.</p>
+      </div>
+      <div class="openclaw-flow" aria-label="OpenClaw integration flow">
+        <div class="openclaw-node"><span class="node-mark">01</span><strong>OpenClaw Gateway</strong><small>Your agent runtime</small></div>
+        <div class="openclaw-arrow" aria-hidden="true">→</div>
+        <div class="openclaw-node bridge"><span class="node-mark">02</span><strong>MCP stdio bridge</strong><small>Maps approved tools</small></div>
+        <div class="openclaw-arrow" aria-hidden="true">→</div>
+        <div class="openclaw-node device"><span class="node-mark">03</span><strong>Useless OS</strong><small>Debian + policy + state</small></div>
+      </div>
+      <div class="openclaw-proof">
+        <article>
+          <span class="proof-label">A useful first run</span>
+          <p>Read <code>run-27.log</code>, explain the stopping cause, write <code>openclaw-report.txt</code>, then read it back.</p>
+        </article>
+        <article>
+          <span class="proof-label">Evidence to keep</span>
+          <p>Show the <code>file.read</code> and <code>file.write</code> calls, the successful readback and a trace with no shell call.</p>
+        </article>
+        <article>
+          <span class="proof-label">Boundary</span>
+          <p>The bridge does not bundle OpenClaw, grant host access or certify arbitrary skills. A live Gateway run is still an evaluation.</p>
+        </article>
+      </div>
+      <a class="button light" href="https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/OPENCLAW.md">Read the OpenClaw guide <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+
   <section id="uses" class="wrap section uses" aria-labelledby="uses-title" data-picker>
     <div class="case-list">
       <div class="eyebrow"><span class="marker"></span> Use cases</div>

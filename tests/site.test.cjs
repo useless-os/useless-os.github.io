@@ -39,6 +39,10 @@ test('public page points to a real source checkout and a sandboxed preview', t =
     'https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/DEBIAN_AGENT_API.md');
   assert.match(find('#thesis-title').textContent, /dependable capability/i);
   assert.match(find('.thesis').textContent, /Debian-first experimental infrastructure/i);
+  assert.match(find('#openclaw-title').textContent, /computer it can explain/i);
+  assert.equal(find('#openclaw a').href,
+    'https://github.com/rpgeeganage/useless_os/blob/34464ff/docs/OPENCLAW.md');
+  assert.match(find('#openclaw').textContent, /MCP stdio bridge/i);
   assert.match(find('a[href$="SKILL.md"]').href, /\/v0\.1\.2\/SKILL.md$/);
   assert.equal(find('a[href*="/pkgs/container/"]').href, 'https://github.com/rpgeeganage/useless_os/pkgs/container/useless_os');
   assert.equal(find('#demo iframe').getAttribute('sandbox'), 'allow-scripts');
