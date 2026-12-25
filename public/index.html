@@ -364,9 +364,14 @@
         <div class="deploy-arrow" aria-hidden="true">→</div>
         <article class="deploy-card green"><span class="node-mark">03 · Operate</span><strong>One lifecycle</strong><small>Read status, logs, stop or restart the runtime.</small></article>
       </div>
+      <div class="deploy-targets" aria-label="Deployment targets">
+        <article><span class="target-kicker">Small device</span><strong>Raspberry Pi</strong><p>Run a matching arm64 or armv7 artifact on a Debian-based Pi image.</p></article>
+        <article><span class="target-kicker">Cloud VM</span><strong>Debian compute</strong><p>Use the same handoff on a Debian VM without learning its host process tools.</p></article>
+        <article><span class="target-kicker">Agent handoff</span><strong>Agent or service</strong><p>Another skill can pass a typed request. A service is a local SaaS component, not remote provisioning.</p></article>
+      </div>
       <div class="deploy-foot">
-        <p><strong>What this means today</strong> The executable is staged by an operator and launched directly without a shell. Artifact verification, resource limits and sandboxing remain future work.</p>
-        <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/c1ef717/docs/AGENT_DEPLOYMENT.md">Read the deployment guide <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p><strong>What this means today</strong> The executable is staged by an operator and launched directly without a shell. Architecture is checked when requested. Managed cloud deployment, artifact verification, resource limits and sandboxing remain future work.</p>
+        <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/8f7c6d8/docs/AGENT_DEPLOYMENT.md">Read the deployment guide <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
