@@ -20,9 +20,11 @@ test('story is an edited, attributed conversation, readable without scripts', t 
   assert.match(doc.querySelector('.story-cover p').textContent,/edited for length and clarity/);
   assert.deepEqual(Array.from(doc.querySelectorAll('.speaker small'),item=>item.textContent),
     ['How it started','AI model · CTO perspective','AI model · Entrepreneur perspective','What I wanted to learn']);
-  assert.equal(doc.querySelector('.last-word .signature').textContent, '— Ruwan');
-  assert.equal(doc.documentElement.outerHTML.match(/\bruwan\b/gi)?.length,1);
-  assert.doesNotMatch(doc.body.textContent,/\bgeeganage\b/i);
+  const profile = doc.querySelector('.creator.last-word .signature a');
+  assert.equal(profile.textContent,'@rpgeeganage');
+  assert.equal(profile.href,'https://github.com/rpgeeganage');
+  assert.equal(doc.body.textContent.match(/@rpgeeganage/g)?.length,1);
+  assert.doesNotMatch(doc.documentElement.outerHTML,/\b(?:ruwan|geeganage)\b/i);
   assert.doesNotMatch(page(t,'/').documentElement.outerHTML,/\bruwan\b/i);
   assert.equal(doc.querySelectorAll('.bets li').length,3);
   assert.equal(doc.querySelectorAll('.other-ideas li').length,7);
@@ -40,11 +42,15 @@ test('both public pages lead to the story and all local return links resolve', t
   const routes = new Map(['/','/skills/','/story/'].map(route=>[route,page(t,route)]));
   const link = origin + '/story/';
   assert.equal(routes.get('/').querySelector('nav a[href="story/"]').href,link);
-  assert.equal(routes.get('/').querySelector('.story-note>a').href,link);
+  assert.equal(routes.get('/').querySelector('main > #docs + .story-note:last-child > a').href,link);
   assert.equal(routes.get('/skills/').querySelector('.foot a[href="../story/"]').href,link);
   const story = routes.get('/story/');
   for (const anchor of story.querySelectorAll('a[href]')) {
     const url = new URL(anchor.href);
+    if (anchor.matches('.creator .signature a')) {
+      assert.equal(url.href,'https://github.com/rpgeeganage');
+      continue;
+    }
     if (url.origin !== origin) {
       assert.match(url.href,/^https:\/\/github\.com\/rpgeeganage\/useless_os(?:$|\/blob\/v0\.1\.2\/|\/releases\/tag\/v0\.1\.2$)/);
     } else if (url.pathname !== '/LICENSE.txt') {
