@@ -135,7 +135,7 @@ assert(home.includes('/tree/' + releaseTag + '"'), 'Setup and preview releases d
 for (const link of home.matchAll(/useless_os\/(?:blob|tree)\/([^/"]+)\/(?:docs|examples|SKILL.md)[^"]*/g)) {
   if (link[0] === 'useless_os/blob/34464ff/docs/DEBIAN_AGENT_API.md') continue;
   if (link[0] === 'useless_os/blob/34464ff/docs/OPENCLAW.md') continue;
-  if (link[0] === 'useless_os/blob/5d8f799/docs/AGENT_DEPLOYMENT.md') continue;
+  if (link[0] === 'useless_os/blob/c1ef717/docs/AGENT_DEPLOYMENT.md') continue;
   assert.equal(link[1], releaseTag, 'Guide or example refers to a different release');
 }
 const app = readFileSync('public/app.js', 'utf8') + '\n' + navigation;
