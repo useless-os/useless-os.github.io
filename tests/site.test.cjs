@@ -206,7 +206,7 @@ test('guide index is searchable and resets to six starting points', t => {
   assert.ok(index.children.length >= 27);
   for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/'));
   assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/main/docs/'));
-  for (const [term, guide] of [['factory.solve','SOFTWARE_FACTORY'],['sandbox.run','OPENSHELL'],['factory.submit','SOFTWARE_FACTORY'],['sandbox.create','OPENSHELL'],['factory.run','SOFTWARE_FACTORY'],['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
+  for (const [term, guide] of [['factory.execute','FACTORY_WORKFLOWS'],['OTLP','FACTORY_WORKFLOWS'],['capacity.read','FEATURES'],['factory.solve','SOFTWARE_FACTORY'],['sandbox.run','OPENSHELL'],['factory.submit','SOFTWARE_FACTORY'],['sandbox.create','OPENSHELL'],['factory.run','SOFTWARE_FACTORY'],['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
     ['GET /a2c/tools','DEBIAN_AGENT_API'],['web console','GUIDE']]) {
     assert.ok(search(term).some(href => href.endsWith(guide + '.md')),term);
   }
@@ -222,14 +222,14 @@ test('homepage leads to the skills library and copies only the selected starter'
   const find = mount(t);
   const hero = find('.pitch .primary');
   assert.equal(hero.href, app + 'skills/');
-  assert.match(hero.textContent,/Explore 111 skills/);
+  assert.match(hero.textContent,/Explore 112 skills/);
   assert.doesNotMatch(find('.pitch p').textContent,/Docker|OpenShell|Python/);
   assert.match(find('#openshell').textContent,/Docker or OpenShell/);
   assert.ok(find('a[href$="GUIDE.md#monitor-the-factory"]'));
-  assert.match(find('.skill-key').textContent,/14 client skills on main.*97 device skills on main/);
+  assert.match(find('.skill-key').textContent,/14 client skills on main.*98 device skills on main/);
   const doc = hero.ownerDocument;
   const catalog = new JSDOM(read('skills/index.html')).window.document;
-  assert.equal(catalog.querySelectorAll('.recipe').length,111);
+  assert.equal(catalog.querySelectorAll('.recipe').length,112);
   let copied = '';
   doc.defaultView.navigator.clipboard = {writeText:async text => {copied = text;}};
   for (const [name,match,hash] of [
@@ -303,6 +303,10 @@ for (const [id, file, answer] of [
     assert.ok(find('#panel-factory').classList.contains('is-on'));
     assert.equal(body.querySelectorAll('#engine-check, #job-action, #job-confirm, #factory-refresh').length,0);
     assert.match(find('#job-report').textContent,/Matched/);
+    assert.match(find('#factory-budget').textContent,/2 parallel jobs/);
+    [...body.querySelectorAll('#factory-jobs button')].find(button=>button.textContent.includes('fix-refunds')).click();
+    assert.match(find('#job-report').textContent,/Independent checkspassed/);
+    assert.match(find('#job-report').textContent,/2 of 2/);
     find('[data-jobs=attention]').click();
     assert.match(find('#job-report').textContent,/broken-suite/);
     assert.match(find('#job-report').textContent,/factory.testfailed/);
@@ -340,6 +344,7 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
     ['openclaw', {'claw-read':'run-27.log','claw-save':'file.write','claw-check':'shell call'}],
     ['factory-request', {'resident-job':'do sandbox.run','external-job':'POST /a2c'}],
     ['openshell', {'tests-pass':'test_total','tests-fail':'Blocked'}],
+    ['workflow', {'first-fix':'58.00',repaired:'42.00'}],
     ['deploy', {board:'Physical boot',server:'existing Debian VM'}]
   ]) {
     for (const [id, copy] of Object.entries(choices)) {
@@ -364,7 +369,12 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
 test('agent software factory requests match across callers and copy only the example', async t => {
   const find = mount(t);
   assert.match(find('#deploy').textContent, /Agent software factory · Experimental on main/);
-  assert.match(find('#deploy').textContent, /factory\.solve.*one fix/s);
+  assert.match(find('#factory-request').textContent, /factory\.solve.*one fix/s);
+  assert.match(find('#deploy').textContent,/factory\.discover.*four jobs/s);
+  assert.match(find('#workflow').textContent,/factory\.execute.*factory\.artifacts.*factory\.event.*factory\.publish/s);
+  assert.match(find('#workflow').textContent,/Incident jobs cannot publish/);
+  assert.match(find('#workflow').textContent,/scripted agents/);
+  assert.match(find('#deploy').textContent,/Live microVM testing is pending/);
   assert.match(find('#openshell').textContent, /factory\.submit/);
   assert.match(find('#tests-pass').textContent, /sandbox\.remove/);
   assert.match(find('#factory-request').textContent, /inline_python/);

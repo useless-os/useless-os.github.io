@@ -30,7 +30,7 @@ test('catalog links point to current guides and distinguish client and device sk
   const pin = doc.querySelector('.github').href.slice(base.length).split('/')[0];
   assert.equal(pin,'main');
   assert.equal(doc.querySelectorAll('.recipes [data-group=client]').length,14);
-  assert.equal(doc.querySelectorAll('.recipes [data-group=device]').length,97);
+  assert.equal(doc.querySelectorAll('.recipes [data-group=device]').length,98);
   const names = new Set();
   for (const row of doc.querySelectorAll('.recipes li')) {
     const name = row.querySelector('strong').textContent;
@@ -40,12 +40,12 @@ test('catalog links point to current guides and distinguish client and device sk
     assert.equal(url,base + path);
     names.add(name);
   }
-  assert.equal(names.size,111);
-  assert.equal(doc.querySelectorAll('[data-category=Factory]').length,5);
+  assert.equal(names.size,112);
+  assert.equal(doc.querySelectorAll('[data-category=Factory]').length,6);
   const added = Array.from(doc.querySelectorAll('.recipes [data-group=device]'))
     .filter(row=>row.querySelector('.recipe-meta').textContent.includes('Main only'))
     .map(row=>row.querySelector('strong').textContent);
-  assert.deepEqual(added.sort(),['build-worker','check-factory-job','run-sandbox','solve-python']);
+  assert.deepEqual(added.sort(),['build-worker','check-factory-job','repair-project','run-sandbox','solve-python']);
   assert.match(doc.querySelector('#catalog .lead').textContent,/latest release includes 93 device skills/);
   assert.equal(doc.querySelectorAll('[data-category=Images]').length,4);
   assert.equal(doc.querySelectorAll('#builds .skill-links a').length,4);
@@ -107,8 +107,8 @@ test('location, topic, multiword search, pagination and reset agree', t => {
   assert.equal(visible().length,0);
   assert.match(byId('count').textContent,/No matches/);
   byId('clear').click();
-  assert.equal(byId('count').textContent,'12 of 111 skills');
-  while (!byId('more').hidden && visible().length < 111) byId('more').click();
-  assert.equal(visible().length,111);
+  assert.equal(byId('count').textContent,'12 of 112 skills');
+  while (!byId('more').hidden && visible().length < 112) byId('more').click();
+  assert.equal(visible().length,112);
   assert.equal(byId('more').hidden,true);
 });

@@ -121,9 +121,15 @@ const jobExample = (id, name, state, tool, offset, steps) => {
 const start = ['sandbox.create','created',800];
 const build = ['factory.build','built',400];
 const cleanup = ['sandbox.remove','removed',400];
-factoryData = {total:3, observed_ms:sampleTime, jobs:[
+factoryData = {total:4, observed_ms:sampleTime, jobs:[
   jobExample('sample-run','answer-demo','completed','sandbox.run',3000,
     [start,['upload','passed',120],['run','passed',100],cleanup]),
+  {...jobExample('sample-fix','fix-refunds','completed','factory.execute',55000,
+    [start,['inspect','completed',200],['reproduce','confirmed',300],cleanup,
+      ['implement','completed',600],start,['test','passed',900],cleanup,start,['holdout','failed',450],cleanup,
+      ['implement','completed',800],start,['test','passed',880],cleanup,start,['holdout','passed',420],cleanup,
+      ['review','completed',500],['attest','signed',30]]),
+    verification:'passed', attempt:2, max_attempts:2, stage:'attest', telemetry:'exported'},
   jobExample('sample-build','log-reviewer','running','factory.submit',5000,[start,build]),
   jobExample('sample-test','broken-suite','failed','factory.submit',30000,
     [start,build,['factory.test','failed',920],cleanup])

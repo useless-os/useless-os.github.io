@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: rpgeeganage/useless_os
-          ref: a181192b5d5d1617c6dc5db4800b2cd87647fe70
+          ref: 770f0c19f1dc9a41d94c75d197d47d8fd2235fb7
           path: client
           persist-credentials: false
           sparse-checkout: |
@@ -46,6 +46,7 @@ jobs:
             trusted
             web
             examples/bench
+            examples/factory
       - uses: actions/setup-node@v4
         with:
           node-version: 22

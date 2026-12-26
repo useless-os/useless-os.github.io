@@ -14,7 +14,7 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
   const deviceSkills = list('trusted/skills', client);
   assert(released.every(name => deviceSkills.includes(name)), 'Review the removed device skills');
   assert.deepEqual(deviceSkills.filter(name => !released.includes(name)),
-    ['build-worker','check-factory-job','run-sandbox','solve-python'], 'Review device skills added on main');
+    ['build-worker','check-factory-job','repair-project','run-sandbox','solve-python'], 'Review device skills added on main');
   const catalog = [];
   const paths = new Map();
   function add(path, group, kind, category) {

@@ -60,6 +60,7 @@ const factoryPanel = section(markup, '<div class="panel" data-panel="factory"', 
   .replace(/<button type="button" id="job-action"[\s\S]*?<\/div>/, '')
   .replace('Checking device jobs…', 'Sample jobs · Read only')
   .replace('Checking…', 'Docker')
+  .replace('<p id="factory-budget"></p>', '<p id="factory-budget">Large · 2 parallel jobs · 8 total including queued</p>')
   .replace('Connection unchecked', 'Simulated connection')
   .replace('Check the runtime to see its capabilities.', 'Python input enabled · Generation off')
   .replace('A maintainer can connect dashboard links in factory/interfaces.json.',
@@ -137,10 +138,10 @@ let home = readFileSync('public/index.html', 'utf8')
 assert(!home.includes('@@'), 'Missing homepage data');
 // Keep the interactive example tied to actions actually exercised by the live check.
 const project = section(home, 'id="deploy"', 'id="uses"');
-const smoke = current('scripts/factory_smoke.py');
+const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py');
 const factory = current('src/factory.rs');
 const policies = ['trusted', 'image'].map(dir => JSON.parse(current(dir + '/policy.json')).actions);
-const guide = current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md');
+const guide = current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md') + current('docs/FACTORY_WORKFLOWS.md');
 for (const [, action] of project.matchAll(/<code>((?:sandbox|factory)\.[a-z]+)<\/code>/g)) {
   assert(factory.includes('"' + action + '"') && smoke.includes('"' + action + '"')
     && policies.every(actions => actions.includes(action)) && guide.includes(action),
@@ -152,8 +153,16 @@ for (const runtime of ['docker','openshell']) {
     && smoke.includes('"' + runtime + '"') && current('src/factory/' + runtime + '.rs').includes('Engine for '),
     'Recheck runtime support for ' + runtime);
 }
+const refund = current('examples/factory/factory.yaml');
+assert(refund.includes('input: "50 -8"') && refund.includes('expect: "42"') &&
+  smoke.includes('sum(abs(x)') && project.includes('58.00') && project.includes('42.00'),
+  'Recheck the scripted refund repair and independent acceptance case');
+assert(current('src/factory/docker.rs').includes('--runtime=kata') && guide.includes('kata_runtime_unavailable')
+  && current('src/capacity.rs').includes('factory-kata'), 'Recheck Kata and device requirements');
 const extras = [];
 const aliases = {
+  'FACTORY_WORKFLOWS.md': 'factory.discover factory.execute factory.event factory.artifacts factory.publish factory.yaml pipeline verified patch repair incident regression private checks signed evidence CycloneDX SBOM GitHub draft PR A2A OpenTelemetry OTLP',
+  'FEATURES.md': 'features.json hardware flags limitations CPU RAM container quota cgroup capacity.read queue parallel jobs Debian microVM Kata',
   'OPENSHELL.md': 'agent.sandbox sandbox.run inline_python generate_python sandbox.create sandbox.status sandbox.remove factory.build factory.test OpenShell Docker runtime Python Make test suite repository GitHub',
   'SOFTWARE_FACTORY.md': 'agent software factory agent.factory factory.solve factory.submit factory.status factory.jobs factory.cancel factory.plan factory.install factory.run factory.list factory.remove SKILL.md repository worker OpenShell Docker sandbox',
   'LIMITS.md': 'caller isolation named workspace execution boundaries',
@@ -203,7 +212,7 @@ ${app}
 }
 `);
 // Check every generated page including metadata, copied text and hidden search entries.
-for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','app.js']) {
+for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','console/demo.js','app.js']) {
   const page = readFileSync(join('dist', path), 'utf8');
   const pinned = page.replace(/\sd="[^"]+"/g, '').match(/\bv\d+\.\d+\b|(?<![\w.])\d+\.\d+\.\d+(?![\w.])|\b[a-f0-9]{40}\b|\/releases\/tag\/|\/commit\//i);
   assert(!/useless_os\/(?:blob|tree)\/(?!main[\/"#])|useless_os\/releases\/(?!latest")/.test(page),
