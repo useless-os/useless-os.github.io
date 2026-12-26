@@ -562,3 +562,30 @@ code{font-family:var(--mono);font-size:.91em}
   .build-answer{margin:12px -11px 0;padding:13px;font-size:15px;min-height:9.4em}
   .build-answer strong{font-size:17px}
 }
+
+/* One sample job, two supported ways to submit it. */
+#factory-request{border-bottom:1px solid var(--line);grid-template-columns:1.08fr 1fr}
+#factory-request .feature-copy{grid-column:2;grid-row:1}
+.job-window{min-width:0;border:2px solid var(--ink);border-radius:17px;background:#fffdf6;box-shadow:5px 6px var(--ink)}
+.job-body{padding:clamp(14px,2vw,26px)}
+.job-body .switch button{flex:1;min-height:44px;line-height:1.25;padding-inline:6px}
+.job-body p{color:var(--muted);font-size:16px;line-height:1.4;margin-top:16px;overflow-wrap:anywhere}
+.job-body p code{font:600 .86em var(--mono);color:#873305}
+.job-body pre{background:#251e1b;border-radius:11px 11px 0 0;color:#9becaf;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.job-body pre code{font:14px/1.6 var(--mono);color:inherit;background:none;padding:0}
+.job-body p+pre{margin-top:12px}
+.job-body [data-copy-source]{display:flex;align-items:center;justify-content:flex-end;gap:9px;width:100%;background:#251e1b;color:var(--paper);font-size:14px;font-weight:650;min-height:44px;border-top:1px dashed #887969;border-radius:0 0 11px 11px;padding-inline:18px}
+.job-body [data-copy-source]:hover{color:#ffab73}
+.job-answer{display:flex;align-items:center;gap:18px;padding:18px 24px;background:#dff8d9;border-radius:0 0 15px 15px;border-top:2px solid;font-size:15px;line-height:1.4}
+.job-answer b{display:block;font-size:17px}
+.job-answer strong{font-size:42px;letter-spacing:-.055em;line-height:1;transform:rotate(-6deg)}
+@media(max-width:800px){
+  #factory-request{grid-template-columns:1fr}
+  #factory-request .feature-copy{grid-column:auto}
+}
+@media(max-width:490px){
+  .job-window{box-shadow:3px 4px var(--ink)}
+  .job-body pre{padding:12px}
+  .job-body pre code{font-size:12px}
+  .job-answer{padding:14px;gap:12px}
+}

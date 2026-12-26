@@ -8,6 +8,7 @@ Keep the headline **Every AI agent deserves its own computer.** The next sentenc
 
 - Give each section one question, a concrete example and one obvious next action. “Can I add a reviewer?” leads to `factory.plan` and a request for a skill file or repository.
 - Use everyday verbs. Say what the agent sends, what the device does and what evidence comes back. Reserve the console for inspecting the work and debugging.
+- Use **Agent software factory** with **Experimental on main**. Show what an agent can bring. A Python goal needs tests, expected output, explicit generation opt-in and a model. A repository needs approval. Supplied Python needs its own opt-in. Mention the single repair limit and distinguish the scripted model test from a live model evaluation.
 - Keep the personality in the dog, the drawings and the headings. Write errors, approvals and experimental limits plainly. Place the limit beside the relevant action.
 - Write **Useless OS**, **OpenClaw**, **OpenShell**, **Raspberry Pi**, **A2A** and **A2C** consistently. Use monospace for exact files, endpoints, commands and action names. Use descriptive link text such as “Try the factory” or “Check the report”.
 
@@ -24,13 +25,14 @@ Keep the headline **Every AI agent deserves its own computer.** The next sentenc
 
 ### Compose one illustrated example
 
-Reuse `.feature-pair`. Pair a short `.feature-copy` introduction with one working example. The small orange stroke belongs beside the eyebrow. Let the emphasized phrase wrap naturally. Keep supporting text around 45 characters per line. Use the three homepage sections as references.
+Reuse `.feature-pair`. Pair a short `.feature-copy` introduction with one working example. The small orange stroke belongs beside the eyebrow. Let the emphasized phrase wrap naturally. Keep supporting text around 45 characters per line. Use these homepage sections as references.
 
 | Example | Pattern to reuse |
 | --- | --- |
 | [The idea](https://useless-os.github.io/#idea) | A question, an actual tool name and one sentence of explanation inside a playful window. |
 | [OpenClaw](https://useless-os.github.io/#openclaw) | One continuous illustration and selectable steps. Show how to verify the result in the trace. |
 | [Software factory](https://useless-os.github.io/#deploy) | Swap the picture and caption when the target changes. Keep the main action and limits visible. |
+| [Agent requests](https://useless-os.github.io/#factory-request) | Pair the resident command and A2C body for the same example. Copy exactly what is shown. Mark expected output and link to opt-in settings. |
 | [OpenShell](https://useless-os.github.io/#openshell) | Use a short example run with two selectable outcomes. Emphasize the worker’s own tests separately from failures observed in an input log. Pair color with a text status and a concrete result. |
 
 Draw original SVGs with round joins, round caps and a dark outline. Start with a 480 × 270 viewBox and a 4-unit stroke for a large machine, or a 144 × 132 viewBox and a 3.4-unit stroke for a small object. Use one readable silhouette, a slight tilt, cream highlights, orange or green fills and just enough expression to make the object feel alive. See [board.svg](public/assets/board.svg), [server.svg](public/assets/server.svg) and [bridge.svg](public/assets/bridge.svg). Navigation symbols share [menu.svg](public/assets/menu.svg). Keep accompanying labels visible.

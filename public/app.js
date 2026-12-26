@@ -51,6 +51,9 @@ for (const button of document.querySelectorAll('[data-copy-task]')) {
   enableCopy(button,button.closest('article').querySelector('.starter-text'));
 }
 enableCopy(byId('copy-docker'), byId('docker-command'));
+for (const button of document.querySelectorAll('[data-copy-source]')) {
+  enableCopy(button, byId(button.dataset.copySource));
+}
 
 for (const group of document.querySelectorAll('[data-picker]')) {
   const buttons = group.querySelectorAll('button[aria-controls]');

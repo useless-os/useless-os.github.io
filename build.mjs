@@ -117,17 +117,21 @@ let home = readFileSync('public/index.html', 'utf8')
   .replaceAll('@@devices@@', String(catalog.devices));
 assert(!home.includes('@@'), 'Missing homepage data');
 // Keep the interactive example tied to actions actually exercised by the live check.
-const project = section(home, 'id="openshell"', 'id="uses"');
+const project = section(home, 'id="deploy"', 'id="uses"');
 const smoke = current('scripts/factory_smoke.py');
 const factory = current('src/factory.rs');
+const policies = ['trusted', 'image'].map(dir => JSON.parse(current(dir + '/policy.json')).actions);
+const guide = current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md');
 for (const [, action] of project.matchAll(/<code>((?:sandbox|factory)\.[a-z]+)<\/code>/g)) {
-  assert(factory.includes('"' + action + '"') && smoke.includes('"' + action + '"'), 'Recheck OpenShell example ' + action);
+  assert(factory.includes('"' + action + '"') && smoke.includes('"' + action + '"')
+    && policies.every(actions => actions.includes(action)) && guide.includes(action),
+    'Recheck OpenShell example ' + action);
 }
 assert(smoke.includes('test_total') && project.includes('test_total'), 'Update the example log result');
 const extras = [];
 const aliases = {
-  'OPENSHELL.md': 'agent.sandbox sandbox.create sandbox.status sandbox.remove factory.build factory.test OpenShell Python Make test suite repository GitHub',
-  'SOFTWARE_FACTORY.md': 'agent.factory factory.plan factory.install factory.run factory.list factory.remove SKILL.md repository worker OpenShell sandbox',
+  'OPENSHELL.md': 'agent.sandbox sandbox.run inline_python generate_python sandbox.create sandbox.status sandbox.remove factory.build factory.test OpenShell Python Make test suite repository GitHub',
+  'SOFTWARE_FACTORY.md': 'agent software factory agent.factory factory.solve factory.submit factory.status factory.jobs factory.cancel factory.plan factory.install factory.run factory.list factory.remove SKILL.md repository worker OpenShell sandbox',
   'LIMITS.md': 'caller isolation named workspace execution boundaries',
   'AGENT_DEPLOYMENT.md': 'agent.deployments agent.deploy service runtime operator handoff',
   'DEBIAN_AGENT_API.md': 'GET /a2c/tools discovery contract capabilities scope',

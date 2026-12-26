@@ -206,7 +206,7 @@ test('guide index is searchable and resets to six starting points', t => {
   assert.ok(index.children.length >= 27);
   for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/'));
   assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/main/docs/'));
-  for (const [term, guide] of [['sandbox.create','OPENSHELL'],['factory.run','SOFTWARE_FACTORY'],['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
+  for (const [term, guide] of [['factory.solve','SOFTWARE_FACTORY'],['sandbox.run','OPENSHELL'],['factory.submit','SOFTWARE_FACTORY'],['sandbox.create','OPENSHELL'],['factory.run','SOFTWARE_FACTORY'],['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
     ['GET /a2c/tools','DEBIAN_AGENT_API'],['web console','GUIDE']]) {
     assert.ok(search(term).some(href => href.endsWith(guide + '.md')),term);
   }
@@ -325,6 +325,7 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
   for (const [group, choices] of [
     ['idea', {'ask-agent':'factory.plan','ask-files':'file.read', 'ask-health':'disk.read', 'ask-jobs':'job.preview'}],
     ['openclaw', {'claw-read':'run-27.log','claw-save':'file.write','claw-check':'shell call'}],
+    ['factory-request', {'resident-job':'do sandbox.run','external-job':'POST /a2c'}],
     ['openshell', {'tests-pass':'test_total','tests-fail':'Blocked'}],
     ['deploy', {board:'Physical boot',server:'existing Debian VM'}]
   ]) {
@@ -345,4 +346,29 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
   assert.ok(find('#deploy .button').href.endsWith('/docs/SOFTWARE_FACTORY.md'));
   assert.match(find('#openclaw').textContent,/live Gateway run is still unverified/);
   assert.equal(find('#deploy .inline').href,app + 'skills/#handoff');
+});
+
+test('agent software factory requests match across callers and copy only the example', async t => {
+  const find = mount(t);
+  assert.match(find('#deploy').textContent, /Agent software factory · Experimental on main/);
+  assert.match(find('#deploy').textContent, /factory\.solve.*one fix/s);
+  assert.match(find('#openshell').textContent, /factory\.submit/);
+  assert.match(find('#tests-pass').textContent, /sandbox\.remove/);
+  assert.match(find('#factory-request').textContent, /inline_python/);
+  const request = JSON.parse(find('#external-source').textContent);
+  assert.equal(request.tool, 'sandbox.run');
+  assert.equal(request.type, 'ACTION');
+  assert.ok(request.session_id && request.tool_call_id);
+  assert.deepEqual(JSON.parse(request.args.text), {python:'print(6 * 7)', expect:'42'});
+  assert.equal(find('#resident-source').textContent,
+    ['do', request.tool, request.args.target, request.args.text].join(' '));
+  let copied;
+  const {navigator} = find('body').ownerDocument.defaultView;
+  Object.defineProperty(navigator, 'clipboard', {value:{writeText:async value => {copied = value;}}});
+  for (const id of ['resident', 'external']) {
+    find('[aria-controls="' + id + '-job"]').click();
+    find('[data-copy-source="' + id + '-source"]').click();
+    await Promise.resolve();
+    assert.equal(copied,find('#' + id + '-source').textContent);
+  }
 });

@@ -181,7 +181,8 @@ try {
         ['idea', ['ask-agent', 'ask-files', 'ask-health', 'ask-jobs']],
         ['openclaw', ['claw-read','claw-save','claw-check']],
         ['deploy', ['board', 'server']],
-        ['openshell', ['tests-pass', 'tests-fail']]
+        ['openshell', ['tests-pass', 'tests-fail']],
+        ['factory-request', ['resident-job', 'external-job']]
       ]) {
         for (const id of choices) {
           const control = page.locator('[aria-controls="' + id + '"]');
@@ -192,7 +193,7 @@ try {
           assert.ok(await fits(), id + ' causes overflow at ' + width);
           const node = page.locator('#' + section);
           await node.locator('img:visible').evaluateAll(images => Promise.all(images.map(img => img.decode())));
-          if (choices[0] === id || id === 'server' || id === 'tests-fail') await capture(
+          if (choices[0] === id || id === 'server' || id === 'tests-fail' || id === 'external-job') await capture(
             section === 'openshell' && width < 800 ? '.build-example' : '#' + section,
             choices[0] === id ? section : id);
         }

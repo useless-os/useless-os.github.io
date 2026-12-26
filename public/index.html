@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Useless OS — A computer for AI agents</title>
-  <meta name="description" content="Turn a Debian computer into an agent. Explore @@total@@ skills and see how an agent can build, test and run a worker in OpenShell.">
+  <meta name="description" content="Turn a Debian computer into an agent. Explore @@total@@ skills and an experimental agent software factory that tests Python and runs approved projects in OpenShell.">
   <meta name="theme-color" content="#fff9ee">
   <meta property="og:title" content="Useless OS — Every AI agent deserves its own computer.">
-  <meta property="og:description" content="Give an agent its own Debian computer. Try a sample task and explore sandboxed Python and Make builds on main.">
+  <meta property="og:description" content="Give an agent its own Debian computer. Try a sample task and explore the experimental agent software factory on main.">
   <meta property="og:image" content="https://raw.githubusercontent.com/rpgeeganage/useless_os/main/docs/logo-banner.png">
   <meta property="og:url" content="https://useless-os.github.io/">
   <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
       <a href="#demo"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#terminal"/></svg><span>Demo</span></a>
       <a href="#how"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#gears"/></svg><span>How it works</span></a>
       <a href="#openclaw"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#claw"/></svg><span>OpenClaw</span></a>
-      <a href="#deploy"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#chip"/></svg><span>Deploy</span></a>
+      <a href="#deploy"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#chip"/></svg><span>Factory</span></a>
       <a href="#uses"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#idea"/></svg><span>Use cases</span></a>
       <a href="#platforms"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#disk"/></svg><span>Images</span></a>
       <a href="#testing"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#lens"/></svg><span>Help test</span></a>
@@ -58,7 +58,7 @@
     <div class="pitch">
       <a class="eyebrow version" href="#testing"><i></i> Agent-native · Experimental <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       <h1 id="intro">Every AI agent<br>deserves its<br><span>own computer.<svg viewBox="0 0 500 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7b31" d="M3 16Q142 -3 373 6Q474 10 496 19Q501 22 492 23Q310 5 21 24Q9 25 3 16Z"/></svg></span></h1>
-      <p>Useless OS turns a Debian computer into an agent. Other agents can give it a job, call its tools or <a href="#openshell">build a worker in OpenShell</a> on main.</p>
+      <p>Useless OS turns a Debian computer into an agent. On main, its <a href="#deploy">agent software factory</a> can write a Python worker or <a href="#openshell">build and test a project in OpenShell</a>.</p>
       <div class="actions">
         <a class="button primary" href="skills/">Explore @@total@@ skills <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try a sample task</a>
@@ -285,13 +285,13 @@
       <article>
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><rect x="6" y="7" width="62" height="41" rx="6" fill="#ffd8a4"/><rect x="12" y="13" width="50" height="28" rx="4" fill="#231c19"/><path stroke="#8cf4aa" d="m20 21 7 6-7 5m13 0h12"/><path fill="#ff8740" d="m6 46 61 1 9 9H14Z"/></svg>
         <h3>Tools or a whole job</h3>
-        <p>Read a file directly with A2C or delegate a task through A2A. Core runs tools without a model. Delegated work needs a configured model.</p>
+        <p>Read a file directly with A2C or delegate a task through A2A. Core runs tools without a model. Reasoning and code generation need a configured model.</p>
         <a class="inline" href="#openclaw">Connect OpenClaw <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </article>
       <article>
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><path fill="#ffd8a4" d="M37 4Q25 12 11 12q-1 34 26 46 25-11 26-46Q49 12 37 4Z"/><path fill="#93e7a5" d="M37 11q-11 6-19 6 0 23 19 33 18-11 19-33-13-2-19-6Z"/><path stroke-width="4" d="m27 30 7 6 12-15"/></svg>
         <h3>You set the rules</h3>
-        <p>Each named caller gets its own workspace. A signed policy limits its tools. Only reviewed workers in the device catalog can run through the factory.</p>
+        <p>Each named caller gets its own workspace. A signed policy limits its tools. The device controls which projects can run and whether agents can submit or generate Python.</p>
         <a class="inline" href="#deploy">Explore the factory <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </article>
     </div>
@@ -410,14 +410,15 @@
 
   <section id="deploy" class="wrap feature-pair deploy" aria-labelledby="deploy-title" data-picker>
     <div class="feature-copy">
-      <div class="eyebrow"><span class="marker"></span>Software factory · Experimental on main</div>
-      <h2 id="deploy-title">Bring in<br><span>another agent.</span></h2>
-      <p>Give Useless OS a <code>SKILL.md</code> to define a role, or point it to a repository. Your agent can build a worker in OpenShell, check its tests and give it a job.</p>
+      <div class="eyebrow"><span class="marker"></span>Agent software factory · Experimental on main</div>
+      <h2 id="deploy-title">Give it a goal.<br><span>Get tested code.</span></h2>
+      <p>Give <code>factory.solve</code> a small Python task, tests and an expected answer. The device asks its model to write the code, runs the checks in OpenShell and can try one fix in a fresh sandbox. You get the source only if it passes.</p>
+      <p class="fine">Already have an agent? Ask <code>factory.plan</code> how to add a role from <code>SKILL.md</code> or run a reviewed worker.</p>
       <div class="feature-links">
         <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/SOFTWARE_FACTORY.md">Try the factory <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="inline" href="skills/#handoff">See the steps <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <p class="fine">Roles need a model. Workers need device approval. Prebuilt native workers share the service account. Managed builds need a configured OpenShell gateway.</p>
+      <p class="fine">Generation needs device opt-in, a model and a configured OpenShell gateway. Workers need device approval. Native workers share service permissions.</p>
     </div>
     <div class="machines">
       <div class="switch" role="group" aria-label="Choose a deployment example">
@@ -427,7 +428,7 @@
       <div class="targets" aria-live="polite">
         <div id="board">
           <img src="assets/board.svg" width="480" height="270" loading="lazy" alt="A green single-board computer with a smiling processor and gold pins.">
-          <p>Choose a native worker built for the board’s CPU. Physical boot of the Pi image still needs testing.</p>
+          <p>For a small board, plan for a remote OpenShell gateway or a native worker built for its CPU. Physical boot of the Pi image still needs testing.</p>
         </div>
         <div id="server" hidden>
           <img src="assets/server.svg" width="480" height="270" loading="lazy" alt="A virtual machine illustrated as stacked server trays under a cloud.">
@@ -442,12 +443,12 @@
       <div class="feature-copy">
         <div class="eyebrow"><span class="marker"></span>OpenShell · Experimental on main</div>
         <h2 id="openshell-title">Build. Test.<br><span>Then run.</span></h2>
-        <p>Ask for a worker that finds failures in test logs. Useless OS creates a fresh sandbox, builds a specific revision from an approved repository and runs the worker’s own tests before it can be installed.</p>
+        <p>Send an approved project and a test log with <code>factory.submit</code>. Useless OS builds the worker in a fresh sandbox. If its tests pass, it reads the log. The device then removes the temporary worker and sandbox.</p>
         <div class="feature-links">
           <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#agent-workflow">Build a worker <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#verify-a-live-deployment">Reproduce the test <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
-        <p class="fine">Use a Python or Make project from GitHub or a staged Git archive. The worker runs in the sandbox where it passed its tests.</p>
+        <p class="fine">Use Python or Make from GitHub or a staged Git archive. Check the result and cleanup with <code>factory.status</code>.</p>
       </div>
       <div class="build-example">
         <div class="build-head">
@@ -466,17 +467,67 @@
               <p><code>factory.test</code><span>Passed</span></p>
               <p><code>factory.install</code><span>Installed</span></p>
               <p><code>factory.run</code><span>Completed</span></p>
+              <p><code>factory.remove</code><span>Removed</span></p>
+              <p><code>sandbox.remove</code><span>Removed</span></p>
               <div class="build-answer"><strong>One failure in the sample log</strong>The worker read three test results and flagged <code>test_total</code>.</div>
             </div>
             <div id="tests-fail" hidden>
               <p><code>factory.test</code><span class="blocked">Failed</span></p>
               <p><code>factory.install</code><span class="blocked">Blocked</span></p>
+              <p><code>factory.run</code><span class="blocked">Skipped</span></p>
+              <p><code>factory.remove</code><span class="blocked">Skipped</span></p>
               <p><code>sandbox.remove</code><span>Removed</span></p>
               <div class="build-answer"><strong>The worker never ran</strong>Its own tests failed. The agent can fix the source and try again in a fresh sandbox.</div>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="factory-request" class="wrap feature-pair" aria-labelledby="request-title" data-picker>
+    <div class="feature-copy">
+      <div class="eyebrow"><span class="marker"></span>Python · Experimental on main</div>
+      <h2 id="request-title">Have code?<br><span>Give it a sandbox.</span></h2>
+      <p>A resident or paired agent can ask <code>sandbox.run</code> to start a fresh OpenShell sandbox, run Python, check the answer and clean up. No model needed.</p>
+      <div class="feature-links">
+        <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/SOFTWARE_FACTORY.md#delegate-one-job">Send a job <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#prepare-the-device">Set up OpenShell <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <p class="fine">Check <code>sandbox.status</code> first. The gateway must be connected and <code>inline_python</code> enabled. Use a new name for each job. This example runs only on your device.</p>
+    </div>
+    <div class="job-window">
+      <div class="window-bar"><i></i>answer-demo <span>Example</span></div>
+      <div class="job-body">
+        <div class="switch" role="group" aria-label="Choose how to request the sandbox">
+          <button type="button" aria-pressed="true" aria-controls="resident-job">Resident agent</button>
+          <button type="button" aria-pressed="false" aria-controls="external-job">External agent</button>
+        </div>
+        <div aria-live="polite">
+          <div id="resident-job">
+            <p>Send this as one turn in Talk or A2A.</p>
+            <pre><code id="resident-source">do sandbox.run answer-demo {"python":"print(6 * 7)","expect":"42"}</code></pre>
+            <button type="button" data-copy-source="resident-source"><svg class="icon small" aria-hidden="true"><use href="#copy"/></svg><span>Copy request</span></button>
+            <p>Then ask <code>do factory.status answer-demo</code>.</p>
+          </div>
+          <div id="external-job" hidden>
+            <p>Send this body to <code>POST /a2c</code> with your paired token.</p>
+            <pre><code id="external-source">{
+  "type":"ACTION", "seq":1,
+  "session_id":"demo",
+  "tool_call_id":"start-1",
+  "tool":"sandbox.run",
+  "args":{
+    "target":"answer-demo",
+    "text":"{\"python\":\"print(6 * 7)\",\"expect\":\"42\"}"
+  }
+}</code></pre>
+            <button type="button" data-copy-source="external-source"><svg class="icon small" aria-hidden="true"><use href="#copy"/></svg><span>Copy request</span></button>
+            <p>Poll <code>factory.status</code> with the same target and a fresh call ID each time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="job-answer"><strong>42</strong><div><b>Expected result</b>Completed · Verified · Sandbox removed</div></div>
     </div>
   </section>
 
