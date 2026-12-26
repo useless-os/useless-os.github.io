@@ -64,6 +64,8 @@ try {
         assert.ok(await fits(), 'Homepage overflows at ' + probe);
       }
       await capture('.head','navigation');
+      assert.ok(await page.locator('.topbar a[href="how-to/"]').isVisible());
+      await capture('.field-call','tasks');
       await page.locator('.menu a[href="#demo"]').hover();
       await pawFollows('#demo');
       await capture('.head','nav-hover');
@@ -259,7 +261,25 @@ try {
       await page.locator('#alert-review').waitFor();
       await page.locator('#platforms a[href="skills/#prepare"]').click();
       await page.locator('#prepare').waitFor();
-      await page.goto('http://127.0.0.1:8080/how-to/');
+      await page.goto('http://127.0.0.1:8080/validation/');
+      await page.evaluate(()=>document.fonts.ready);
+      assert.ok(await fits(),'Validation tracker overflow at '+width);
+      await capture('.field-intro','validation');
+      await capture('#runtime-coverage','coverage');
+      await page.locator('[data-scope="Open"]').click();
+      assert.equal(await page.locator('article[data-state="Passed"]:visible').count(),0);
+      assert.ok(await page.locator('#physical-hardware').isVisible());
+      await page.locator('.field-head a[href="../isolation/"]').click();
+      await page.evaluate(()=>document.fonts.ready);
+      for (const choice of ['managed','container','gateway','microvm']) {
+        await page.locator('[aria-controls="route-'+choice+'"]').click();
+        assert.equal(await page.locator('.boundary:visible').count(),1);
+        assert.ok(await page.locator('#route-'+choice).isVisible());
+        assert.ok(await fits(),'Isolation page overflow at '+width);
+      }
+      await capture('.field-intro','isolation');
+      await capture('#choose','route');
+      await page.locator('.field-head a[href="../how-to/"]').click();
       await page.evaluate(()=>document.fonts.ready);
       assert.ok(await fits(),'How-to index overflow at ' + width);
       await capture('.field-intro','field');

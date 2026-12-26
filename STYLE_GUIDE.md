@@ -52,6 +52,14 @@ Use a short task title and one paragraph describing the outcome. Give the reader
 
 Keep the field book illustration, paper background, warm accent and high-contrast code samples. Copy exactly what appears in a block. All content, numbered steps and links must work without JavaScript. Keep snippets readable at phone width with no page-level horizontal scrolling. Test the directory and every chapter using the README commands.
 
+## Surface the guides and evidence
+
+Keep **How-tos** in the primary menu at phone and desktop widths. Put the field book directly below the introduction. Show a first job, a project repair and an isolation check as separate links. Link to the full directory and its machine-readable index. Reserve secondary navigation for background and project links.
+
+Use [isolation](https://useless-os.github.io/isolation/) to show the boundary a caller requests, the selected backend and its limits. Keep the request identical from readiness to execution. Label illustrative commands as examples. A registered runtime does not prove a guest booted.
+
+Use [validation](https://useless-os.github.io/validation/) for the test scope, environment, UTC date and evidence. Pull status labels, counts and links from the product tables. Show partial trials clearly. Avoid progress percentages across unrelated checks. Keep all routes and results readable with scripts disabled. Follow the [refresh procedure](README.md#refresh-validation-results-and-isolation-guidance) after changes.
+
 ## Interaction and accessibility
 
 - Use links for destinations and buttons for changes on the page. Give icon-only controls accessible names. Supply alt text where a picture explains something. Mark redundant decorations `aria-hidden="true"`.

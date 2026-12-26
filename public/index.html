@@ -31,16 +31,13 @@
     <a class="brand" href="#" aria-label="Useless OS home"><img width="188" height="50" src="assets/logo-banner.svg" alt="Useless OS"></a>
     <nav aria-label="Main" class="menu">
       <a href="#start"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#rocket"/></svg><span>Get started</span></a>
+      <a href="how-to/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#path"/></svg><span>How-tos</span></a>
       <a href="skills/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#toolbox"/></svg><span>Skills</span></a>
       <a href="#demo"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#terminal"/></svg><span>Demo</span></a>
-      <a href="#how"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#gears"/></svg><span>How it works</span></a>
-      <a href="#openclaw"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#claw"/></svg><span>OpenClaw</span></a>
       <a href="#deploy"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#chip"/></svg><span>Factory</span></a>
-      <a href="#uses"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#idea"/></svg><span>Use cases</span></a>
-      <a href="#platforms"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#disk"/></svg><span>Images</span></a>
-      <a href="#testing"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#lens"/></svg><span>Help test</span></a>
+      <a href="isolation/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#home"/></svg><span>Isolation</span></a>
+      <a href="validation/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#lens"/></svg><span>Validation</span></a>
       <a href="#docs"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#book"/></svg><span>Docs</span></a>
-      <a href="story/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#paw"/></svg><span>Story</span></a>
       <svg class="menu-paw" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#paw"/></svg>
     </nav>
     <a class="github" href="https://github.com/rpgeeganage/useless_os"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
@@ -63,7 +60,7 @@
         <a class="button primary" href="skills/">Explore @@total@@ skills <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try a sample task</a>
       </div>
-      <div class="skill-key"><span>@@clients@@ client skills on main</span><span>@@devices@@ device skills on main</span><a href="how-to/">Factory how-tos →</a></div>
+      <div class="skill-key"><span>@@clients@@ client skills on main</span><span>@@devices@@ device skills on main</span><a href="how-to/">Browse how-tos →</a></div>
     </div>
     <div class="art">
       <div class="dots"></div>
@@ -78,6 +75,26 @@
         </svg>
         <span id="reaction" data-nosnippet aria-live="polite">Dreaming of treats… <svg class="smile" viewBox="0 0 24 24" role="img" aria-label="smiling face"><title>😄</title><circle cx="12" cy="12" r="10.6" fill="#ffbe42"/><path d="M6.4 10q1.9-4.2 3.8 0m3.6 0q1.9-4.2 3.8 0"/><path fill="#fff9ee" d="M6.6 13.5q5.4 1 10.8 0Q16 19 12 19t-5.4-5.5Z"/></svg></span>
       </button>
+    </div>
+  </section>
+
+  <section id="how-tos" class="wrap field-call" aria-labelledby="field-title">
+    <img src="assets/field-book.svg" width="480" height="284" alt="">
+    <div><div class="eyebrow"><span class="marker"></span>Software factory how-tos</div>
+      <h2 id="field-title">Hand the task to your agent.</h2>
+      <p>Copy a task with the skills, inputs and checks your agent needs. Agents can also read the <a href="how-to/tasks.json">JSON task index</a>.</p>
+    </div>
+    <a class="button primary" href="how-to/">All @@guideCount@@ how-tos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div class="task-cards">
+      <a href="how-to/first-run/"><svg aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#rocket"/></svg><span><strong>Verify your first job</strong>Run 6 × 7 and verify cleanup.</span><span aria-hidden="true">→</span></a>
+      <a href="how-to/repair/"><svg aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#toolbox"/></svg><span><strong>Fix a bug</strong>Run a regression test and get a signed patch.</span><span aria-hidden="true">→</span></a>
+      <a href="how-to/isolation/"><svg aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#lens"/></svg><span><strong>Check sandbox isolation</strong>Run two jobs and check what carries over.</span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="field-links">
+      <a href="how-to/model/">Try a local model</a>
+      <a href="how-to/observability/">Trace a job</a>
+      <a href="isolation/">Compare isolation options</a>
+      <a href="validation/">See validation results</a>
     </div>
   </section>
 
@@ -412,13 +429,13 @@
     <div class="feature-copy">
       <div class="eyebrow"><span class="marker"></span>Agent software factory · Experimental on main</div>
       <h2 id="deploy-title">One factory.<br><span>Your hardware.</span></h2>
-      <p>An agent asks <code>factory.discover</code> what this machine can do. Useless OS checks CPU, memory, storage and container limits. A small device can send work to a gateway. A larger host can run up to four jobs in parallel.</p>
+      <p>An agent checks one task with <code>factory.onboard</code> or lists approved workflows with <code>factory.discover</code>. Useless OS checks CPU, memory, storage and container limits. A small device can send work to a gateway. A larger host can run up to four jobs in parallel.</p>
       <p class="fine"><a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FEATURES.md">Set feature limits</a> on the device. Ask <code>factory.plan</code> how to <a href="how-to/roles/">add a role from <code>SKILL.md</code></a> or use a reviewed worker.</p>
       <div class="feature-links">
         <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/SOFTWARE_FACTORY.md">Try the factory <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="inline" href="skills/#handoff">See the steps <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <p class="fine">Projects need approval. Choose OpenShell or Docker for sandboxed jobs. The optional <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#kata-microvms">Kata adapter</a> needs a configured large host. Live microVM testing is pending. Native workers share service permissions.</p>
+      <p class="fine">Projects need approval. An agent can <a href="isolation/">require a container, gateway or microVM</a>. An unavailable route stops the job. The optional Kata adapter needs a configured large host. <a href="validation/#runtime-coverage">Live microVM testing is pending.</a> Native workers share service permissions.</p>
     </div>
     <div class="machines">
       <div class="switch" role="group" aria-label="Choose a deployment example">
@@ -490,10 +507,10 @@
       <div class="eyebrow"><span class="marker"></span>Python · Experimental on main</div>
       <h2 id="request-title">Have code?<br><span>Give it a sandbox.</span></h2>
       <p>A resident or paired agent can ask <code>sandbox.run</code> to run Python in a fresh sandbox, check the answer and clean up. No model needed.</p>
-      <p class="fine">Starting with a goal? Give <code>factory.solve</code> tests and an expected answer. With a model and device opt-in, it can write a Python worker and try one fix.</p>
+      <p class="fine">Starting with a goal? <a href="how-to/solve/">Give <code>factory.solve</code></a> tests and an expected answer. With a model and device opt-in, it can write a Python worker and try one fix.</p>
       <div class="feature-links">
         <a class="button primary" href="how-to/sandbox/">Send a job <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
-        <a class="inline" href="how-to/runtime/">Choose a runtime <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="inline" href="isolation/">Choose isolation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <p class="fine">Check <code>sandbox.status</code> first. The runtime must be connected and <code>inline_python</code> enabled. Use a new name for each job. This example runs only on your device.</p>
     </div>
@@ -588,15 +605,6 @@
       <div><h3><a href="how-to/recovery/">Recover a job →</a></h3><p>With recovery enabled, ask <code>factory.resume</code> to recheck an interrupted candidate. The original time and call limits still apply.</p></div>
       <div><h3><a href="how-to/github/">Send it for review →</a></h3><p>For an approved change, <code>factory.publish</code> can create a Git branch or draft GitHub pull request. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FACTORY_WORKFLOWS.md#publish-for-review">Publication needs permission</a>. Nothing merges automatically.</p></div>
     </div>
-  </section>
-
-  <section class="wrap field-call" aria-labelledby="field-title">
-    <img src="assets/field-book.svg" width="480" height="284" alt="">
-    <div><div class="eyebrow"><span class="marker"></span>Software factory how-tos</div>
-    <h2 id="field-title">Hand the task to your agent.</h2>
-    <p>Every guide includes a task you can copy, the skills to use and the checks to run. Agents can read the <a href="how-to/tasks.json">JSON task index</a> and <a href="https://github.com/rpgeeganage/useless_os/blob/main/skills/factory-preflight/SKILL.md">check device access</a> first.</p>
-    <p><a href="how-to/model/">Fix a bug with a local model and A2A</a>, <a href="how-to/isolation/">check sandbox isolation</a> or <a href="how-to/observability/">follow logs, metrics and traces</a> in OpenTelemetry.</p></div>
-    <a class="button primary" href="how-to/">All how-tos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </section>
 
   <section id="uses" class="wrap section uses" aria-labelledby="uses-title" data-picker>
@@ -722,7 +730,7 @@
         <article id="pi" hidden>
           <div>
             <h3>Help test the Pi image.</h3>
-            <p>The ARM64 image is available. Physical Raspberry Pi boot is still unverified. Use a spare SD card since writing an image replaces its contents. Record the board model and what reaches the console.</p>
+            <p>The ARM64 image is available. <a href="validation/#physical-hardware">Physical Raspberry Pi boot</a> is still unverified. Use a spare SD card since writing an image replaces its contents. Record the board model and what reaches the console.</p>
             <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/TEST.md#pi-boot">Read the Pi test steps <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <div class="image-names"><small>After unpacking</small><code>useless-os-core-pi-arm64.img</code></div>
@@ -742,7 +750,7 @@
       <div>
         <div class="eyebrow"><span class="marker"></span> Experimental · Testers wanted</div>
         <h2 id="testing-title">Help us test it.</h2>
-        <p>Useless OS is still an experiment. Try one check on a spare device or in a disposable workspace. Tell us what worked, what broke, and what you expected.</p>
+        <p>Choose an <a href="validation/">open validation check</a> for a spare device or a disposable workspace. Tell us what worked, what broke, and what you expected.</p>
         <a class="button primary" id="report-test" href="https://github.com/rpgeeganage/useless_os/issues/new">Share a test result <svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
         <p class="fine">Tick a test to include it in a GitHub issue draft. Review it before posting and leave out credentials and private logs.</p>
       </div>
@@ -783,12 +791,20 @@
       <!-- search-catalog -->
     </div>
     <p id="no-results" hidden role="status">No matching guide. Try “Docker”, “caller” or “model”.</p>
-    <p class="caption"><a href="how-to/">Browse factory how-tos →</a> · These guides follow the main branch. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/CURRENT_STATUS.md">See what’s available ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/RELEASE_READINESS.md">See test evidence ↗</a></p>
+    <p class="caption"><a href="how-to/">Browse factory how-tos →</a> · These guides follow the main branch. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/CURRENT_STATUS.md">See what’s available ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a> · <a href="validation/">Live and physical checks →</a></p>
     <div class="doclinks">
       <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md">All documentation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/latest">Core downloads &amp; checksums <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       <a class="inline" href="https://github.com/rpgeeganage/useless_os/pkgs/container/useless_os">Docker image <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
+    <nav class="menu more-links" aria-label="More about Useless OS">
+      <a href="#how"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#gears"/></svg><span>How it works</span></a>
+      <a href="#uses"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#idea"/></svg><span>Use cases</span></a>
+      <a href="#openclaw"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#claw"/></svg><span>OpenClaw</span></a>
+      <a href="#platforms"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#disk"/></svg><span>Images</span></a>
+      <a href="#testing"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#lens"/></svg><span>Help test</span></a>
+      <a href="story/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#paw"/></svg><span>Story</span></a>
+    </nav>
   </section>
 
   <aside class="wrap story-note" aria-label="The story behind the name">

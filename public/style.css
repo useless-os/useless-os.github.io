@@ -635,10 +635,41 @@ code{font-family:var(--mono);font-size:.91em}
 /* The same field book marks the how-to directory and its homepage entry. */
 .skill-key a,.workflow-notes h3 a{color:#993c09;text-decoration:none;font-weight:700}
 .skill-key a:hover,.workflow-notes h3 a:hover{text-decoration:underline}
-.field-call{display:grid;grid-template-columns:18% 1fr auto;align-items:center;gap:4%;padding:36px 0;border-bottom:1px solid var(--line)}
+/* Keep the task directory one tap away at every width. */
+.topbar .menu a[href="how-to/"] span::before{transform:scaleX(1);background:#ffbd7a}
+.topbar .menu a[href="how-to/"] .menu-icon{opacity:1;filter:none}
+.topbar .menu a[href="how-to/"]:is(:hover,:focus-visible) span::before{background:var(--orange)}
+.more-links{display:flex;justify-content:space-around;flex-wrap:wrap;gap:18px 28px;margin-top:38px;padding:27px 0 0;border-top:1px solid var(--line)}
+.more-links a[href]{display:inline-block}
+.field-call{display:grid;grid-template-columns:18% minmax(0,1fr) auto;align-items:center;gap:26px 4%;padding:34px 0 28px;border-bottom:1px solid var(--line)}
 .field-call img{width:100%;height:auto}
-.field-call h2{font-size:clamp(28px,2.7vw,40px);margin:9px 0;line-height:1.08}
-.field-call p{max-width:57ch;font-size:17px;line-height:1.5;color:var(--muted)}
-.field-call p+p{margin-top:10px}.field-call p a{text-decoration-color:#d36a29}
-@media(max-width:840px){.field-call{grid-template-columns:20% 1fr;gap:20px}.field-call .button{grid-column:2;justify-self:start}}
-@media(max-width:535px){.field-call{grid-template-columns:1fr}.field-call img{width:140px}.field-call .button{grid-column:1}}
+.field-call h2{font-size:clamp(29px,3.1vw,46px);margin:9px 0;line-height:1.08}
+.field-call p{max-width:58ch;font-size:17px;line-height:1.5;color:var(--muted)}
+.field-call p a,.field-links a{text-decoration-color:#c85211}
+.task-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.task-cards a{display:flex;align-items:center;gap:15px;padding:18px;background:#ffe7bf;border:2px solid var(--ink);box-shadow:3px 4px var(--ink);border-radius:16px;text-decoration:none}
+.task-cards a:nth-child(2){background:#fff1d9}.task-cards a:nth-child(3){background:#e3f5db}
+.task-cards a:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:4px 6px var(--ink)}
+.task-cards svg{flex:none;width:46px;fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.task-cards span{font-size:15px;line-height:1.4;color:#504439}
+.task-cards strong{display:block;font-size:21px;line-height:1.12;margin-bottom:5px;letter-spacing:-.025em;color:var(--ink)}
+.task-cards span:last-child{font-size:23px;color:var(--ink);margin-left:auto}
+.field-links{grid-column:1/-1;display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:center;font-size:16px;font-weight:600}
+@media(max-width:1050px){
+  .task-cards a{gap:10px;padding:16px}.task-cards svg{width:34px}
+  .task-cards strong{font-size:19px}.task-cards span{font-size:14px}
+}
+@media(min-width:761px) and (max-width:980px),(max-width:520px){
+  .topbar .menu a:is([href="isolation/"],[href="validation/"]){display:none}
+}
+@media(max-width:880px){
+  .field-call{grid-template-columns:22% 1fr;gap:18px 24px}.field-call .button{grid-column:2;justify-self:start}
+  .task-cards{grid-template-columns:1fr;gap:13px;margin-top:8px}
+  .task-cards a{padding:14px 17px;gap:14px}.task-cards svg{width:40px}
+}
+@media(max-width:535px){
+  .field-call{grid-template-columns:1fr;gap:16px}.field-call img{width:128px}
+  .field-call .button{grid-column:1}.field-links{display:grid;gap:0;justify-content:start}
+  .field-links a{padding:10px 0}.more-links{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+  .task-cards svg{width:33px}.task-cards a{padding:14px 12px;gap:10px}
+}

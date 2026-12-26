@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { buildReferences } from './how-to/reference.mjs';
 import { buildHowTos } from './how-to/build.mjs';
 import { buildSkills } from './skills.mjs';
 
@@ -131,9 +132,11 @@ mkdirSync('dist/story', {recursive:true});
 write('story/index.html', story);
 mkdirSync('dist/skills', { recursive:true });
 const navigation = readFileSync('navigation.js', 'utf8');
+const referenceFiles = buildReferences({current, write, repo, escape, inline, styles});
 const howTos = buildHowTos({current, write, repo, escape, inline, styles});
 const catalog = buildSkills({source, client, repo, read, write, escape, inline, styles, navigation});
 let home = readFileSync('public/index.html', 'utf8')
+  .replaceAll('@@guideCount@@', String(howTos.count))
   .replaceAll('@@total@@', String(catalog.total))
   .replaceAll('@@clients@@', String(catalog.clients))
   .replaceAll('@@devices@@', String(catalog.devices));
@@ -163,6 +166,8 @@ assert(current('src/factory/docker.rs').includes('--runtime=kata') && guide.incl
   && current('src/capacity.rs').includes('factory-kata'), 'Recheck Kata and device requirements');
 const extras = [...howTos.links];
 const aliases = {
+  'ISOLATION.md': 'microVM Firecracker Kata microkernel sandbox gateway routing container factory.onboard',
+  'VALIDATION.md': 'validation tracker results live hardware physical Raspberry Pi conformance',
   'FACTORY_HOWTOS.md': 'how-to recipes sandbox recovery factory.resume --recover Go Node Rust issue draft observability collector isolation',
   'FACTORY_WORKFLOWS.md': 'factory.discover factory.execute factory.event factory.artifacts factory.publish factory.yaml pipeline verified patch repair incident regression private checks signed evidence CycloneDX SBOM GitHub draft PR A2A OpenTelemetry OTLP',
   'FEATURES.md': 'features.json hardware flags limitations CPU RAM container quota cgroup capacity.read queue parallel jobs Debian microVM Kata',
@@ -185,13 +190,14 @@ for (const file of docs) {
   const markdown = current('docs/' + file).replace(/^\x60{3}[\s\S]*?^\x60{3}/gm, '');
   const headers = Array.from(markdown.matchAll(/^#{1,4} (.+)$/gm), match => match[1]);
   assert(headers.length > 0, file + ' has no heading');
-  const url = repo + 'docs/' + file;
+  const reference = {'ISOLATION.md':'isolation/', 'VALIDATION.md':'validation/'}[file];
+  const url = reference || repo + 'docs/' + file;
   const attrs = 'data-search="' + escape([file, aliases[file], ...headers].join(' ')) + '"';
   const link = '<a href="' + url + '">';
   if (section(home, 'id="guides"', '<!-- search-catalog -->').includes(link))
     home = home.replace(/id="guides"[\s\S]*?<!-- search-catalog -->/, guides =>
       guides.replace(link, () => link.slice(0, -1) + ' ' + attrs + '>'));
-  else extras.push('      <a hidden data-extra ' + attrs + ' href="' + url + '">' + escape(headers[0]) + ' <span>↗</span></a>');
+  else extras.push('      <a hidden data-extra ' + attrs + ' href="' + url + '">' + escape(headers[0]) + ' <span>' + (reference?'→':'↗') + '</span></a>');
 }
 assert(home.includes('<!-- search-catalog -->'));
 const app = readFileSync('public/app.js', 'utf8') + '\n' + navigation;
@@ -215,7 +221,7 @@ ${app}
 }
 `);
 // Check every generated page including metadata, copied text and hidden search entries.
-for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','console/demo.js','app.js','how-to/tasks.json',...howTos.files]) {
+for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','console/demo.js','app.js','how-to/tasks.json',...howTos.files,...referenceFiles]) {
   const page = readFileSync(join('dist', path), 'utf8');
   const pinned = page.replace(/\sd="[^"]+"/g, '').match(/\bv\d+\.\d+\b|(?<![\w.])\d+\.\d+\.\d+(?![\w.])|\b[a-f0-9]{40}\b|\/releases\/tag\/|\/commit\//i);
   assert(!/useless_os\/(?:blob|tree)\/(?!main[\/"#])|useless_os\/releases\/(?!latest")/.test(page),

@@ -25,6 +25,17 @@ Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node
 
 The [factory how-tos](https://useless-os.github.io/how-to/) are generated from `docs/FACTORY_HOWTOS.md` in the reviewed main checkout. Use [the writing guide](STYLE_GUIDE.md#write-a-factory-how-to). The [agent task index](https://useless-os.github.io/how-to/tasks.json) and every handoff use `src/factory/tasks.json` from that same checkout. The build checks client and device skill names, both action policies, titles, destinations, task examples, action names and public version labels. The browser test visits each route, checks the drawings and records the directory, repair introduction and first step.
 
+## Refresh validation results and isolation guidance
+
+Edit [the validation tracker](https://github.com/rpgeeganage/useless_os/blob/main/docs/VALIDATION.md) or [the isolation guide](https://github.com/rpgeeganage/useless_os/blob/main/docs/ISOLATION.md) in the product repository first. Review the evidence and push the product change. Keep the five tracker columns and link only public, sanitized reports. Each release of the site builds the [validation page](https://useless-os.github.io/validation/), [checks for agents](https://useless-os.github.io/validation/checks.json) and [runtime selector](https://useless-os.github.io/isolation/) from the reviewed main checkout.
+
+Update the second source reference in the Pages workflow with the reviewed product checkout. The helper below only edits the local workflow. It checks the current branch and the remote tracking reference, so fetch product main first. Review the diff and run the [site checks](#build-and-check-the-site) before pushing the website. No results are submitted from a visitor’s browser.
+
+```sh
+node pin-main.mjs /path/to/main
+git diff -- .github/workflows/pages.yml
+```
+
 ## Keep the public pages current
 
 - The release supplies the reference logs and answers and a baseline for the device skill catalog. The build compares the logs and answers with their linked files on main and labels new and revised skills. Check the published filenames, image architectures, storage instructions and boot limitations when refreshing this input.

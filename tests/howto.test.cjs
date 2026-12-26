@@ -30,7 +30,7 @@ function load(t, route) {
 
 test('how-to directory is navigable with or without category filtering', t=>{
   const doc=load(t,'/how-to/');
-  for (const [label,count] of [['Run',4],['Automate',4],['Inspect',4],['All',12]]) {
+  for (const [label,count] of [['Run',6],['Automate',4],['Inspect',4],['All',14]]) {
     doc.querySelector('[data-filter="'+label+'"]').click();
     assert.equal(doc.querySelector('[aria-pressed=true]').textContent,label);
     assert.equal(doc.querySelectorAll('[data-category]:not([hidden])').length,count);
@@ -89,5 +89,45 @@ test('each guide has real steps, check and stop conditions, and copies only visi
       assert.match(doc.querySelector('#step-2').textContent,/HTTP 404/);
       assert.match(doc.querySelector('#step-3 pre').textContent,/ISSUE:\?Set ISSUE/);
     }
+  }
+});
+
+test('each isolation option carries the same boundary from readiness through execution', t=>{
+  const doc = load(t,'/isolation/');
+  const options = doc.querySelectorAll('.routes button');
+  assert.equal(options.length,4);
+  for (const option of options) {
+    option.click();
+    const route = doc.querySelector('.boundary:not([hidden])');
+    assert.equal(route.id,option.getAttribute('aria-controls'));
+    const key = route.id.slice('route-'.length);
+    const [inspect,job,status,probe,demo] = Array.from(route.querySelectorAll('pre code'),c=>c.textContent);
+    assert.equal(JSON.parse(inspect.split(' sandbox ')[1]).isolation,key);
+    assert.equal(JSON.parse(job.split(' check-box ')[1]).isolation,key);
+    assert.equal(status,'do factory.status check-box');
+    for(const command of [probe,demo]) assert.ok(command.includes('--isolation '+key));
+  }
+  assert.match(doc.querySelector('#route-microvm').textContent,/independently/);
+});
+
+test('validation filters and evidence match the machine-readable tracker',t=>{
+  const doc = load(t,'/validation/');
+  const checks = JSON.parse(readFileSync('dist/validation/checks.json','utf8'));
+  assert.equal(doc.querySelector('a[type="application/json"]').pathname,'/validation/checks.json');
+  assert.equal(doc.querySelectorAll('.ledger article').length,checks.length);
+  for(const [index,row] of doc.querySelectorAll('.ledger article').entries()) {
+    const check = checks[index];
+    assert.equal(row.querySelector('h3').textContent,check.name);
+    assert.equal(row.dataset.state,check.status);
+    assert.equal(row.querySelector('a')?.href ?? null, check.evidence?.url ?? null);
+    assert.equal(row.querySelector('time')?.dateTime ?? null,check.checked);
+    if(check.status==='Passed') assert.ok(check.checked && check.evidence);
+  }
+  for(const button of doc.querySelectorAll('.states button')) {
+    button.click();
+    const chosen=button.dataset.scope;
+    const expected = checks.filter(c=>chosen==='All' || c.status===chosen || (chosen==='Open' && c.status!=='Passed'));
+    assert.equal(doc.querySelectorAll('.ledger article:not([hidden])').length,expected.length);
+    assert.equal(doc.querySelectorAll('.jump a:not([hidden])').length,new Set(expected.map(c=>c.group)).size);
   }
 });

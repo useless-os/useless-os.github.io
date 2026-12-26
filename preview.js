@@ -111,7 +111,7 @@ const jobExample = (id, name, state, tool, offset, steps) => {
     action, status, duration_ms, at_ms: end += duration_ms
   }));
   return {
-    id, name, tool, backend: 'docker', caller: id === 'sample-run' ? 'analyst' : 'builder',
+    id, name, tool, backend: 'docker', isolation: 'container', caller: id === 'sample-run' ? 'analyst' : 'builder',
     status: state, submitted_ms, started_ms, steps: history,
     stage: state === 'running' ? 'factory.test' : state === 'failed' ? 'factory.test' : 'run',
     stage_started_ms: end, finished_ms: state === 'running' ? null : end,

@@ -204,7 +204,9 @@ test('guide index is searchable and resets to six starting points', t => {
     return Array.from(index.querySelectorAll('a:not([hidden])'), a => a.href);
   };
   assert.ok(index.children.length >= 27);
-  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/') || guide.href.startsWith(app+'how-to/'));
+  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/') || guide.href.startsWith(app+'how-to/') || ['/isolation/','/validation/'].includes(guide.pathname));
+  assert.ok(search('validation tracker').includes(app+'validation/'));
+  assert.ok(search('firecracker').includes(app+'isolation/'));
   assert.ok(search('factory.resume').includes(app+'how-to/recovery/'));
   assert.ok(search('rust').includes(app+'how-to/build/'));
   assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/main/docs/'));
@@ -359,7 +361,8 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
   }
   assert.match(find('#deploy').textContent,/Experimental on main/);
   assert.match(find('#deploy').textContent,/Projects need approval/);
-  assert.match(find('#deploy').textContent,/OpenShell or Docker/);
+  assert.match(find('#deploy').textContent,/require a container, gateway or microVM/);
+  assert.ok(find('#deploy a[href="isolation/"]') && find('#deploy a[href="validation/#runtime-coverage"]'));
   assert.match(find('#openshell').textContent,/Experimental on main/);
   assert.match(find('#openshell .button').href,/OPENSHELL\.md#agent-workflow$/);
   assert.match(find('#tests-fail').textContent,/sandbox.remove/);

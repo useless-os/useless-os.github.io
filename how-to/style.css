@@ -139,3 +139,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 52px;flex-wrap:wrap;color
  .field-intro p{font-size:17px}.guide-grid a{padding:17px 19px 22px}.verdict{padding:15px 17px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.guide-grid a{transition:none}}
+@media(max-width:760px){
+ .field-head{flex-direction:column;gap:0;padding:3px 0 10px}
+ .field-head .brand{width:150px;padding-bottom:3px}
+ .field-head nav{width:100%;gap:6px;justify-content:space-between;flex-wrap:wrap}
+ .field-head nav a{font-size:clamp(12px,3.9vw,16px)}
+}

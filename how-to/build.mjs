@@ -1,9 +1,12 @@
+import {fieldHead} from './reference.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync, readFileSync} from 'node:fs';
 
 // Keep URL slugs stable. All instructions and copyable examples live in the product docs.
 const routes = [
+  ['first-run', 'Verify your first job', 'Run', 'rocket', 'factory.onboard', 'New agent', '42'],
   ['sandbox', 'Run code in a sandbox', 'Run', 'terminal', 'sandbox.run', '6 × 7', '42'],
+  ['solve', 'Generate a tested worker', 'Run', 'idea', 'factory.solve', 'Goal + tests', 'Worker'],
   ['runtime', 'Connect a runtime', 'Run', 'chip', 'sandbox.status', 'Device', 'Runtime'],
   ['build', 'Build a project offline', 'Run', 'gears', 'factory.submit', '5 builders', 'Build + test'],
   ['repair', 'Repair a refund bug', 'Run', 'toolbox', 'factory.execute', '50 − 8', '42'],
@@ -26,7 +29,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
   assert.equal(chapters.length, routes.length, 'Review how-to routes');
   const actions = current('src/factory.rs');
   const tasks = JSON.parse(current('src/factory/tasks.json'));
-  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py']) {
+  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py','onboard.py']) {
     current('examples/factory/'+file);
   }
   current('examples/verify_factory.rs');
@@ -93,7 +96,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       assert(!source.includes('\x60\x60\x60') && !source.includes('\n'),source);
       return `<p>${words(source)}</p>`;
     }
-    const heading = guide ? title.replace(/(a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
+    const heading = guide ? title.replace(/(first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
     const art = guide ? `<div class="sample-card">
       <div><span>Example</span><code>${guide.method}</code></div>
       <div class="drawing">${icon(base,guide.icon)}<svg class="trail" aria-hidden="true" viewBox="0 0 92 45"><path d="M3 29C9 6 56 3 49 24S21 22 40 14Q63 4 87 30m-2-16 2 16-17 2"/></svg><img src="${base}assets/test-box.svg" alt=""></div>
@@ -102,7 +105,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
     const hero = `<section class="field-intro"><div>
       <div class="eyebrow"><i class="marker"></i>${guide?`<a href="../">How-tos</a> / ${number(guide.i+1)}`:'Agent software factory'} · Experimental on main</div>
       <h1>${heading}</h1><p>${escape(intro)}</p>
-      ${guide?'':`<div class="task-links"><a class="button primary" href="sandbox/">Run your first job ${arrow}</a><a href="tasks.json" type="application/json">Agent task index · JSON</a></div>`}
+      ${guide?'':`<div class="task-links"><a class="button primary" href="first-run/">Verify your first job ${arrow}</a><a href="tasks.json" type="application/json">Agent task index · JSON</a></div>`}
       </div>${art}</section>`;
     function listing() {
       const filters=['All','Run','Automate','Inspect'];
@@ -115,7 +118,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       const {client,device,inputs,actions,instruction}=task;
       const request = [task.client==='github-issue'?'Use Useless OS to verify a fix for the selected GitHub issue. Leave publication off unless separately authorized.':`Use Useless OS to ${title[0].toLowerCase()+title.slice(1)}.`,
         `Use the ${client} client skill in the reviewed checkout or load ${device} with skill.read for the device steps.`,
-        `Check access first. You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
+        `Check factory.onboard for ${guide.url} as the intended caller. ${task.actions.includes('sandbox.status')?'Preserve the requested isolation on submission. ':''}You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
         'Stop on missing inputs or authority. Report the result and evidence.'].join(' ');
       return `<section class="agent-brief" aria-labelledby="brief-title">
         <div class="brief-meta"><div class="eyebrow"><i class="marker"></i>Agent handoff</div>
@@ -136,7 +139,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       const next=guides[(g.i+1)%guides.length];
       return `${brief(g)}<div class="walk"><aside><h2>On this page</h2>
         <nav aria-label="Steps">${steps.map(([name],i)=>`<a href="#step-${i+1}"><span>${number(i+1)}</span>${escape(name)}</a>`).join('')}</nav>
-        <details open><summary>Before you start</summary><p>Run terminal commands from the <a href="${repo.replace('blob/main/','tree/main/')}">main checkout</a>. Use <code>USELESS_OS_PROFILE</code> for one paired identity or a private <code>USELESS_OS_TOKEN_FILE</code> with an HTTPS or loopback <code>USELESS_OS_URL</code>. Run <a href="${repo}skills/factory-preflight/SKILL.md">preflight</a> first. Local trials are optional on a prepared device. Only an authorized maintainer can change device settings.</p></details>
+        <details open><summary>Before you start</summary><p>Run terminal commands from the <a href="${repo.replace('blob/main/','tree/main/')}">main checkout</a>. Use <code>USELESS_OS_PROFILE</code> for one paired identity or a private <code>USELESS_OS_TOKEN_FILE</code> with an HTTPS or loopback <code>USELESS_OS_URL</code>. ${g.url==='first-run'?'If you have no profile, start with the pairing request in step one.':`Run <a href="${repo}skills/factory-preflight/SKILL.md">preflight</a> first.`} Local trials are optional on a prepared device. Only an authorized maintainer can change device settings.</p></details>
         <a class="source" href="${repo}${path}#${slug(g.title)}">Read on GitHub ↗</a></aside>
         <article>${steps.map(([name,...blocks],i)=>`<section id="step-${i+1}"><h2><span>${number(i+1)}</span>${escape(name)}</h2>${blocks.map(block).join('')}</section>`).join('')}</article></div>
         <div class="next-guide"><a href="../">← All how-tos</a><a href="../${next.url}/"><small>Next guide</small>${next.title} ${arrow}</a></div>`;
@@ -154,8 +157,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
 <link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/bricolage.woff2">
 ${inline('style',(styles.slice(0,sharedEnd) + css).replaceAll('url("assets/',`url("${base}assets/`))}</head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="wrap field-head"><a href="${base}" class="brand"><img src="${base}assets/logo-banner.svg" width="188" height="50" alt="Useless OS home"></a>
-<nav aria-label="Main"><a href="${base}how-to/" aria-current="${guide?'true':'page'}">How-tos</a><a href="${base}skills/">Skills</a><a href="${base}#docs">Docs</a></nav></header>
+${fieldHead(base,where)}
 <main id="main" class="wrap">${hero}${guide?article(guide):listing()}</main>
 <footer class="wrap"><span>Useless OS · <a href="${base}LICENSE.txt">Non-commercial use</a></span><a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a></footer>
 ${inline('script',script)}</body></html>`;
@@ -172,5 +174,5 @@ ${inline('script',script)}</body></html>`;
   }]));
   write('how-to/tasks.json',JSON.stringify(index,null,2)+'\n');
   const links = guides.map(g => `      <a hidden data-extra data-search="how-to ${g.method} ${g.task.client} ${g.task.device} ${escape(g.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'').replace(/\s+/g,' '))}" href="how-to/${g.url}/">${g.title} <span>→</span></a>`);
-  return {files,links};
+  return {files,links,count:guides.length};
 }
