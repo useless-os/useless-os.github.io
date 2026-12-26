@@ -119,12 +119,12 @@
       </article>
       <article id="handoff" hidden>
         <ol>
-          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Ask the OS</strong>Check <code>GET /a2c/tools</code>. Call <code>factory.plan</code> with no arguments to ask how to add an agent.<a href="@@repo@@docs/DEBIAN_AGENT_API.md">Capability guide ↗</a></li>
-          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Choose a source</strong>Send a <code>SKILL.md</code> for a role or a repository URL to find a reviewed worker. Check the revision and backend.<a href="@@skill:agent-deployment@@">agent-deployment ↗</a></li>
-          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Install</strong>Plan with the full source. On <code>ready</code>, call <code>factory.install</code>. Stop if approval is missing.<a href="@@repo@@docs/SOFTWARE_FACTORY.md">Factory guide ↗</a></li>
-          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Check the work</strong>Use <code>factory.run</code>. For a role, send the returned message over A2A. Inspect the result and verify the deliverable.<a href="@@repo@@docs/SOFTWARE_FACTORY.md#define-a-role">Example request ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Ask the OS</strong>Check <code>GET /a2c/tools</code>. Call <code>factory.plan</code> with no arguments. Choose a role, a prebuilt worker or a source build.<a href="@@skill:agent-deployment@@">Agent instructions ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Choose a source</strong>For a build, check <code>sandbox.status</code>. Plan with the approved repository, revision and Python or Make builder.<a href="@@repo@@docs/OPENSHELL.md#worker-contract">Worker contract ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Build and test</strong>Call <code>sandbox.create</code>, <code>factory.build</code> and <code>factory.test</code>. Only install a passing worker.<a href="@@repo@@docs/OPENSHELL.md#agent-workflow">Agent workflow ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Check the work</strong>Send a task with <code>factory.run</code>. Verify the output. Remove temporary workers and their sandboxes.<a href="../#openshell">Compare outcomes ↗</a></li>
         </ol>
-        <p><strong>Experimental on main.</strong> Roles use a configured model. Native workers run with service permissions. OpenShell needs a separate sandbox. For a long-running service, use the <a href="@@repo@@docs/AGENT_DEPLOYMENT.md">local deployment guide ↗</a></p>
+        <p><strong>Experimental on main.</strong> Managed builds require an authenticated OpenShell gateway. <a href="@@repo@@docs/SOFTWARE_FACTORY.md#define-a-role">Roles</a> use the configured model. Native workers share service permissions. For a long-running service, use the <a href="@@repo@@docs/AGENT_DEPLOYMENT.md">local deployment guide ↗</a></p>
       </article>
     </div>
   </section>

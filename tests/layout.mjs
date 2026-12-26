@@ -173,10 +173,15 @@ try {
         assert.ok(await page.locator('#paths').evaluate(node => node.scrollWidth <= node.clientWidth + 1),
           'Diagram content clipped at ' + width);
       }
+      await page.locator('.pitch a[href="#openshell"]').click();
+      assert.ok(await page.locator('#openshell-title').evaluate(node =>
+        node.getBoundingClientRect().top >= document.querySelector('.topbar').getBoundingClientRect().bottom - 1
+      ), 'Sticky header covers OpenShell heading at ' + width);
       for (const [section, choices] of [
         ['idea', ['ask-agent', 'ask-files', 'ask-health', 'ask-jobs']],
         ['openclaw', ['claw-read','claw-save','claw-check']],
-        ['deploy', ['board', 'server']]
+        ['deploy', ['board', 'server']],
+        ['openshell', ['tests-pass', 'tests-fail']]
       ]) {
         for (const id of choices) {
           const control = page.locator('[aria-controls="' + id + '"]');
@@ -187,7 +192,9 @@ try {
           assert.ok(await fits(), id + ' causes overflow at ' + width);
           const node = page.locator('#' + section);
           await node.locator('img:visible').evaluateAll(images => Promise.all(images.map(img => img.decode())));
-          if (choices[0] === id || id === 'server') await capture('#' + section, id === 'server' ? id : section);
+          if (choices[0] === id || id === 'server' || id === 'tests-fail') await capture(
+            section === 'openshell' && width < 800 ? '.build-example' : '#' + section,
+            choices[0] === id ? section : id);
         }
       }
       for (const id of ['investigate','resume','space','audit','alert-review','container','vm','iso','pi']) {

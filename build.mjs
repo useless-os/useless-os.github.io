@@ -116,8 +116,17 @@ let home = readFileSync('public/index.html', 'utf8')
   .replaceAll('@@clients@@', String(catalog.clients))
   .replaceAll('@@devices@@', String(catalog.devices));
 assert(!home.includes('@@'), 'Missing homepage data');
+// Keep the interactive example tied to actions actually exercised by the live check.
+const project = section(home, 'id="openshell"', 'id="uses"');
+const smoke = current('scripts/factory_smoke.py');
+const factory = current('src/factory.rs');
+for (const [, action] of project.matchAll(/<code>((?:sandbox|factory)\.[a-z]+)<\/code>/g)) {
+  assert(factory.includes('"' + action + '"') && smoke.includes('"' + action + '"'), 'Recheck OpenShell example ' + action);
+}
+assert(smoke.includes('test_total') && project.includes('test_total'), 'Update the example log result');
 const extras = [];
 const aliases = {
+  'OPENSHELL.md': 'agent.sandbox sandbox.create sandbox.status sandbox.remove factory.build factory.test OpenShell Python Make test suite repository GitHub',
   'SOFTWARE_FACTORY.md': 'agent.factory factory.plan factory.install factory.run factory.list factory.remove SKILL.md repository worker OpenShell sandbox',
   'LIMITS.md': 'caller isolation named workspace execution boundaries',
   'AGENT_DEPLOYMENT.md': 'agent.deployments agent.deploy service runtime operator handoff',

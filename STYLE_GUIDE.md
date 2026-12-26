@@ -31,6 +31,7 @@ Reuse `.feature-pair`. Pair a short `.feature-copy` introduction with one workin
 | [The idea](https://useless-os.github.io/#idea) | A question, an actual tool name and one sentence of explanation inside a playful window. |
 | [OpenClaw](https://useless-os.github.io/#openclaw) | One continuous illustration and selectable steps. Show how to verify the result in the trace. |
 | [Software factory](https://useless-os.github.io/#deploy) | Swap the picture and caption when the target changes. Keep the main action and limits visible. |
+| [OpenShell](https://useless-os.github.io/#openshell) | Use a short example run with two selectable outcomes. Emphasize the worker’s own tests separately from failures observed in an input log. Pair color with a text status and a concrete result. |
 
 Draw original SVGs with round joins, round caps and a dark outline. Start with a 480 × 270 viewBox and a 4-unit stroke for a large machine, or a 144 × 132 viewBox and a 3.4-unit stroke for a small object. Use one readable silhouette, a slight tilt, cream highlights, orange or green fills and just enough expression to make the object feel alive. See [board.svg](public/assets/board.svg), [server.svg](public/assets/server.svg) and [bridge.svg](public/assets/bridge.svg). Navigation symbols share [menu.svg](public/assets/menu.svg). Keep accompanying labels visible.
 

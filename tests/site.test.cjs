@@ -206,7 +206,7 @@ test('guide index is searchable and resets to six starting points', t => {
   assert.ok(index.children.length >= 27);
   for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/'));
   assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/main/docs/'));
-  for (const [term, guide] of [['factory.run','SOFTWARE_FACTORY'],['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
+  for (const [term, guide] of [['sandbox.create','OPENSHELL'],['factory.run','SOFTWARE_FACTORY'],['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
     ['GET /a2c/tools','DEBIAN_AGENT_API'],['web console','GUIDE']]) {
     assert.ok(search(term).some(href => href.endsWith(guide + '.md')),term);
   }
@@ -325,6 +325,7 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
   for (const [group, choices] of [
     ['idea', {'ask-agent':'factory.plan','ask-files':'file.read', 'ask-health':'disk.read', 'ask-jobs':'job.preview'}],
     ['openclaw', {'claw-read':'run-27.log','claw-save':'file.write','claw-check':'shell call'}],
+    ['openshell', {'tests-pass':'test_total','tests-fail':'Blocked'}],
     ['deploy', {board:'Physical boot',server:'existing Debian VM'}]
   ]) {
     for (const [id, copy] of Object.entries(choices)) {
@@ -336,7 +337,11 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
   }
   assert.match(find('#deploy').textContent,/Experimental on main/);
   assert.match(find('#deploy').textContent,/Workers need device approval/);
-  assert.match(find('#deploy').textContent,/OpenShell requires a separately configured sandbox/);
+  assert.match(find('#deploy').textContent,/configured OpenShell gateway/);
+  assert.match(find('#openshell').textContent,/Experimental on main/);
+  assert.match(find('#openshell .button').href,/OPENSHELL\.md#agent-workflow$/);
+  assert.match(find('#tests-fail').textContent,/sandbox.remove/);
+  assert.doesNotMatch(find('#tests-fail').textContent,/Completed/);
   assert.ok(find('#deploy .button').href.endsWith('/docs/SOFTWARE_FACTORY.md'));
   assert.match(find('#openclaw').textContent,/live Gateway run is still unverified/);
   assert.equal(find('#deploy .inline').href,app + 'skills/#handoff');

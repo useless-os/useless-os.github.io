@@ -531,3 +531,34 @@ code{font-family:var(--mono);font-size:.91em}
   .trace code{font-size:12px}
   .machines .switch button{padding-inline:7px}
 }
+
+/* Sandbox walkthrough. Both outcomes use the same five operation rows. */
+.pitch p a{color:#9f3c08;text-decoration-thickness:1.5px}
+#openshell{background:#ffebc8;border-bottom:1px solid var(--line)}
+.build-example{position:relative;isolation:isolate;margin:0 auto;width:100%;max-width:510px;border:2px solid var(--ink);border-radius:17px;box-shadow:5px 6px var(--ink);background:#fffdf6;padding:24px}
+.build-head{display:flex;align-items:center;min-height:74px;margin:0 0 18px 3px}
+.build-head h3{font-size:clamp(26px,2.55vw,35px);line-height:1.15;letter-spacing:-.045em;margin-top:6px}
+.build-head .eyebrow{color:#99400e}
+.build-head img{position:absolute;right:4%;top:-9px;width:30%;max-width:138px;height:auto}
+.build-example .switch{width:100%;margin-bottom:16px}
+.build-example button{flex:1;min-height:44px}
+.build-log{overflow:hidden;border:2px solid var(--ink);border-radius:11px;background:#251e1b;padding:13px 19px 0}
+.build-log p{display:flex;gap:8px;align-items:baseline;font:600 14px/1.6 var(--mono);padding:5px 0}
+.build-log p:before{content:"";flex:1;order:1;border-top:1px dashed #9d8973;align-self:center;opacity:.65}
+.build-log p code{font:inherit;color:var(--paper);background:none;padding:0}
+.build-log p span{order:2;color:#9becaf}
+.build-log p .blocked{color:#ffac79}
+.build-answer{margin:14px -19px 0;padding:14px 19px;background:#dff8d9;font-size:16px;line-height:1.4;min-height:7.2em}
+.build-answer strong{display:block;letter-spacing:-.018em;font-size:18px;margin-bottom:4px}
+.build-answer code{font:600 .91em var(--mono)}
+#tests-fail .build-answer{background:#ffddbf}
+@media(max-width:490px){
+  .build-example{padding:13px;box-shadow:3px 4px var(--ink)}
+  .build-head{min-height:60px;margin-bottom:12px}
+  .build-head img{right:3%;top:1px;width:29%}
+  .build-example button{padding-inline:6px}
+  .build-log{padding:10px 11px 0}
+  .build-log p{font-size:clamp(11px,3.42vw,14px);gap:5px}
+  .build-answer{margin:12px -11px 0;padding:13px;font-size:15px;min-height:9.4em}
+  .build-answer strong{font-size:17px}
+}
