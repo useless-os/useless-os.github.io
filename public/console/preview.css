@@ -1,5 +1,4 @@
 /* The console stylesheet is copied byte for byte. These are demo-only affordances. */
-.tab:disabled { opacity: .55; cursor: default; }
 #profile-flag { color: var(--uos-demo); border-color: var(--uos-demo); }
 #device-state, .online-bars { color: var(--uos-demo); }
 #prompt[readonly] { cursor: default; }
@@ -7,7 +6,6 @@
 .source-lines { overflow-wrap: anywhere; }
 #tabs-more, #mode-note { display: none; }
 @media(max-width:900px) {
-  .tab:disabled { display: none; }
   .topbar .tabs { margin-right: 0; }
 }
 @media(max-width:550px) {

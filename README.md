@@ -2,7 +2,7 @@
 
 [Visit the site](https://useless-os.github.io/) · [Source code](https://github.com/rpgeeganage/useless_os) · [Documentation](https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md)
 
-The site lives in `public/`. The guided preview uses the device's Talk, Factory and Files views with public benchmark logs and scripted job summaries. The factory sample includes filtering and stage history. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
+The site lives in `public/`. The guided preview uses the device's Talk, Factory and Files views with public benchmark logs and scripted job summaries. The factory sample includes stage history and attention filters. A failed test and a completed job with queued telemetry illustrate the difference between execution and export delivery. Keep the three working tabs. Runtime probes, credentials and operator controls stay on the device. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
 
 Read the [website style guide](STYLE_GUIDE.md) before changing copy, illustration, navigation or interaction. It also covers which product claims to verify.
 

@@ -283,6 +283,7 @@ for (const [id, file, answer] of [
     const body = find('body');
     assert.equal(body.querySelectorAll('input[type=password], iframe, #login, #secret-form').length, 0);
     assert.equal(body.querySelectorAll('.tab:enabled').length, 3);
+    assert.equal(body.querySelectorAll('.tab:disabled, #engine-route').length,0);
     assert.equal(find('#prompt').readOnly, true);
     assert.match(read('console/index.html'), /connect-src 'none'/);
     assert.doesNotMatch(read('console/demo.js'), /\/api\/|fetch\(|memory\.write|memory\.find/);
@@ -315,6 +316,9 @@ for (const [id, file, answer] of [
     find('[data-jobs=attention]').click();
     assert.match(find('#job-report').textContent,/broken-suite/);
     assert.match(find('#job-report').textContent,/factory.testfailed/);
+    [...body.querySelectorAll('#factory-jobs button')].find(button=>button.textContent.includes('queued-export')).click();
+    assert.match(find('#job-report').textContent,/Telemetry queued for retry/);
+    assert.match(find('#job-report .job-state.good').textContent,/completed/i);
     find('[data-jobs=active]').click();
     assert.match(find('#job-report').textContent,/log-reviewer/);
     find('#tab-talk').click();

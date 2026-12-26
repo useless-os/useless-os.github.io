@@ -121,7 +121,7 @@ const jobExample = (id, name, state, tool, offset, steps) => {
 const start = ['sandbox.create','created',800];
 const build = ['factory.build','built',400];
 const cleanup = ['sandbox.remove','removed',400];
-factoryData = {total:4, observed_ms:sampleTime, jobs:[
+factoryData = {total:5, observed_ms:sampleTime, jobs:[
   jobExample('sample-run','answer-demo','completed','sandbox.run',3000,
     [start,['upload','passed',120],['run','passed',100],cleanup]),
   {...jobExample('sample-fix','fix-refunds','completed','factory.execute',55000,
@@ -131,8 +131,10 @@ factoryData = {total:4, observed_ms:sampleTime, jobs:[
       ['review','completed',500],['attest','signed',30]]),
     verification:'passed', attempt:2, max_attempts:2, stage:'attest', telemetry:'exported', agent_calls:4, estimated_cost_micros:4800, dependency_count:0, inventory_partial:true},
   jobExample('sample-build','log-reviewer','running','factory.submit',5000,[start,build]),
-  jobExample('sample-test','broken-suite','failed','factory.submit',30000,
-    [start,build,['factory.test','failed',920],cleanup])
+  {...jobExample('sample-test','broken-suite','failed','factory.submit',30000,
+    [start,build,['factory.test','failed',920],cleanup]), attention:['inspect_job']},
+  {...jobExample('sample-export','queued-export','completed','sandbox.run',42000,
+    [start,['run','passed',120],cleanup]), telemetry:'queued', attention:['export_queued']}
 ]};
 label('engine-count','1 registered');
 get('engine-list').append(uiNode('li','Temporary job · builder · Docker · testing'));

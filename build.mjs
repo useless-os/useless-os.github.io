@@ -50,14 +50,14 @@ const talk = section(markup, '<div class="shell">', '<div class="panel" data-pan
   .replace('Operator conversation', 'Sample conversation')
   .replace('Ask the resident agent…', 'Read-only sample prompt')
   .replace('type="submit" id="send" aria-label="Send"', 'type="button" id="send" aria-label="Send sample prompt"')
-  .replace(/class="tab" data-tab="(desktop|agents|features|device)"/g,
-    'class="tab" disabled title="Available on a connected device" data-tab="$1"');
+  .replace(/<button type="button" class="tab" data-tab="(?:desktop|agents|features|device)"[^>]*>[^<]+<\/button>/g,'');
 const files = section(markup, '<div class="panel is-on" data-panel="files"', '<div class="panel" data-panel="features"')
   .replace('Operator workspace', 'Sample workspace')
   .replace('<button id="preview-refresh" type="button">Refresh</button>', '<span>Read only</span>');
 // The Factory preview reuses the job list and detail renderers only.
 const factoryPanel = section(markup, '<div class="panel" data-panel="factory"', '<div class="panel" data-panel="agents"')
   .replace(/<div class="factory-tools">[\s\S]*?<\/div>/, '')
+  .replace(/<label id="route-picker"[\s\S]*?<\/label>/, '')
   .replace(/<button id="engine-check".*?<\/button>/, '')
   .replace(/<button type="button" id="job-action"[\s\S]*?<\/div>/, '')
   .replace('Checking device jobs…', 'Sample jobs · Read only')
@@ -112,7 +112,8 @@ ${talk}${files}${factoryPanel}</section></main></div>
 ${inline('script', preview)}
 </body></html>`;
 assert(!/type="password"|<iframe|\/api\/|id="login"|Connecting|id="preview-refresh"/.test(frame));
-assert.equal((frame.match(/class="tab" disabled/g) || []).length, 4);
+assert.deepEqual([...frame.matchAll(/<button [^>]*id="tab-([a-z]+)"/g)].map(m=>m[1]),['talk','factory','files']);
+assert(!/id="(?:engine-route|engine-check|job-action|job-confirm|factory-refresh)"/.test(frame));
 write('console/index.html', frame);
 
 // Index only guide titles and headings. Never put private device state or HTML
