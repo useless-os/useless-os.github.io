@@ -215,7 +215,7 @@ ${app}
 }
 `);
 // Check every generated page including metadata, copied text and hidden search entries.
-for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','console/demo.js','app.js',...howTos.files]) {
+for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','console/demo.js','app.js','how-to/tasks.json',...howTos.files]) {
   const page = readFileSync(join('dist', path), 'utf8');
   const pinned = page.replace(/\sd="[^"]+"/g, '').match(/\bv\d+\.\d+\b|(?<![\w.])\d+\.\d+\.\d+(?![\w.])|\b[a-f0-9]{40}\b|\/releases\/tag\/|\/commit\//i);
   assert(!/useless_os\/(?:blob|tree)\/(?!main[\/"#])|useless_os\/releases\/(?!latest")/.test(page),

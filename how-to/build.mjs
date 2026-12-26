@@ -25,19 +25,36 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
   const [, ...chapters] = current(path).trim().split(/^## /m);
   assert.equal(chapters.length, routes.length, 'Review how-to routes');
   const actions = current('src/factory.rs');
+  const tasks = JSON.parse(current('src/factory/tasks.json'));
+  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py']) {
+    current('examples/factory/'+file);
+  }
+  current('examples/verify_factory.rs');
+  assert.deepEqual(Object.keys(tasks), routes.map(([url])=>url), 'Review the agent task index');
+  const policies = ['trusted','image'].map(dir=>JSON.parse(current(dir+'/policy.json')).actions);
   const guides = chapters.map((chapter,i) => {
     const [heading,...steps] = chapter.trim().split(/^### /m);
     const [title, intro] = heading.trim().split('\n\n');
     const [url, expected, category, icon, method, from, to] = routes[i];
     assert.equal(title, expected);
+    const task = tasks[url];
+    assert.equal(task.title,title);
+    assert(task.inputs && task.instruction && task.actions.length);
+    for (const method of task.actions) {
+      assert(actions.includes('"'+method+'"') && policies.every(list=>list.includes(method)),method);
+    }
+    for (const [base,skill] of [['skills',task.client],['trusted/skills',task.device]]) {
+      assert(/^[a-z0-9-]+$/.test(skill));
+      assert(current(`${base}/${skill}/SKILL.md`).startsWith(`---\nname: ${skill}\n`),skill);
+    }
     assert.equal(steps.length,3);
     assert(!method.includes('.') || actions.includes('"' + method + '"'), method);
     for (const [, file] of chapter.matchAll(/\b((?:examples\/factory|scripts)\/[\w-]+\.(?:py|yaml))\b/g)) current(file);
     for (const [, action] of chapter.matchAll(/\b((?:factory|sandbox)\.[a-z]+)\b/g)) {
-      if (['factory.yaml','factory.issue','factory.events'].includes(action)) continue;
+      if (['factory.yaml','factory.issue','factory.events','factory.isolation','factory.role'].includes(action)) continue;
       assert(actions.includes('"'+action+'"'), 'Unknown guide action ' + action);
     }
-    return {url, title, intro, i, steps, category, icon, method, from, to};
+    return {url, task, title, intro, i, steps, category, icon, method, from, to};
   });
   const files = [];
   const sharedEnd = styles.indexOf('.head,.foot');
@@ -49,7 +66,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
     const base = guide ? '../../' : '../';
     const where = guide ? 'how-to/' + guide.url + '/' : 'how-to/';
     const title = guide?.title ?? 'Software factory how-tos';
-    const intro = guide?.intro ?? 'Start a sandbox, fix a bug or follow the work as it happens. Each guide gives your agent a task and shows you how to check the result.';
+    const intro = guide?.intro ?? 'Give a resident or paired agent a task. Each guide names the skills, inputs and API calls it needs, with checks for the result and cleanup.';
     const words = text => escape(text).replace(/\x60([^\x60]+)\x60|\[([^\]]+)\]\(([^)]+)\)/g, (_,code,label,link) => {
       if (code) return '<code>'+code+'</code>';
       if (link.startsWith('#')) {
@@ -85,7 +102,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
     const hero = `<section class="field-intro"><div>
       <div class="eyebrow"><i class="marker"></i>${guide?`<a href="../">How-tos</a> / ${number(guide.i+1)}`:'Agent software factory'} · Experimental on main</div>
       <h1>${heading}</h1><p>${escape(intro)}</p>
-      ${guide?'':`<a class="button primary" href="sandbox/">Run your first job ${arrow}</a>`}
+      ${guide?'':`<div class="task-links"><a class="button primary" href="sandbox/">Run your first job ${arrow}</a><a href="tasks.json" type="application/json">Agent task index · JSON</a></div>`}
       </div>${art}</section>`;
     function listing() {
       const filters=['All','Run','Automate','Inspect'];
@@ -94,12 +111,32 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
         <div>${icon(base,g.icon)}<span>${g.method}</span>${arrow}</div><h2>${g.title}</h2>
         <p>${escape(g.intro)}</p></a>`).join('')}</div>`;
     }
+    function brief({task}) {
+      const {client,device,inputs,actions,instruction}=task;
+      const request = [task.client==='github-issue'?'Use Useless OS to verify a fix for the selected GitHub issue. Leave publication off unless separately authorized.':`Use Useless OS to ${title[0].toLowerCase()+title.slice(1)}.`,
+        `Use the ${client} client skill in the reviewed checkout or load ${device} with skill.read for the device steps.`,
+        `Check access first. You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
+        'Stop on missing inputs or authority. Report the result and evidence.'].join(' ');
+      return `<section class="agent-brief" aria-labelledby="brief-title">
+        <div class="brief-meta"><div class="eyebrow"><i class="marker"></i>Agent handoff</div>
+          <h2 id="brief-title">Give your agent <br>the task.</h2>
+          <dl><dt>Client skill</dt><dd><a href="${repo}skills/${client}/SKILL.md">${client} ↗</a></dd>
+          <dt>Device skill</dt><dd><a href="${repo}trusted/skills/${device}/SKILL.md">${device} ↗</a></dd></dl>
+          <a class="index-link" href="../tasks.json" type="application/json">Agent task index · JSON</a>
+        </div>
+        <div class="brief-content">
+          <div class="snippet"><div><span>Agent instructions</span><button type="button" aria-live="polite" hidden data-copy>Copy task</button></div>
+          <pre tabindex="0"><code>${escape(request)}</code></pre></div>
+          <ul aria-label="Required actions">${actions.map(a=>`<li><code>${escape(a)}</code></li>`).join('')}</ul>
+        </div>
+      </section>`;
+    }
     function article(g) {
       const steps=g.steps.map(s=>s.trim().split('\n\n'));
       const next=guides[(g.i+1)%guides.length];
-      return `<div class="walk"><aside><h2>On this page</h2>
+      return `${brief(g)}<div class="walk"><aside><h2>On this page</h2>
         <nav aria-label="Steps">${steps.map(([name],i)=>`<a href="#step-${i+1}"><span>${number(i+1)}</span>${escape(name)}</a>`).join('')}</nav>
-        <details open><summary>Before you start</summary><p>Run terminal commands from the <a href="${repo.replace('blob/main/','tree/main/')}">main checkout</a>. For paired jobs use one named enrollment, an HTTPS or loopback <code>USELESS_OS_URL</code> and a private <code>USELESS_OS_TOKEN_FILE</code>.</p></details>
+        <details open><summary>Before you start</summary><p>Run terminal commands from the <a href="${repo.replace('blob/main/','tree/main/')}">main checkout</a>. Use <code>USELESS_OS_PROFILE</code> for one paired identity or a private <code>USELESS_OS_TOKEN_FILE</code> with an HTTPS or loopback <code>USELESS_OS_URL</code>. Run <a href="${repo}skills/factory-preflight/SKILL.md">preflight</a> first. Local trials are optional on a prepared device. Only an authorized maintainer can change device settings.</p></details>
         <a class="source" href="${repo}${path}#${slug(g.title)}">Read on GitHub ↗</a></aside>
         <article>${steps.map(([name,...blocks],i)=>`<section id="step-${i+1}"><h2><span>${number(i+1)}</span>${escape(name)}</h2>${blocks.map(block).join('')}</section>`).join('')}</article></div>
         <div class="next-guide"><a href="../">← All how-tos</a><a href="../${next.url}/"><small>Next guide</small>${next.title} ${arrow}</a></div>`;
@@ -128,6 +165,12 @@ ${inline('script',script)}</body></html>`;
   }
   render();
   guides.forEach(render);
-  const links = guides.map(g => `      <a hidden data-extra data-search="how-to ${g.method} ${escape(g.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'').replace(/\s+/g,' '))}" href="how-to/${g.url}/">${g.title} <span>→</span></a>`);
+  const index = Object.fromEntries(guides.map(({url,task})=>[url,{
+    ...task, guide:`https://useless-os.github.io/how-to/${url}/`,
+    client_skill_url:`https://raw.githubusercontent.com/rpgeeganage/useless_os/main/skills/${task.client}/SKILL.md`,
+    device_skill_url:`https://raw.githubusercontent.com/rpgeeganage/useless_os/main/trusted/skills/${task.device}/SKILL.md`
+  }]));
+  write('how-to/tasks.json',JSON.stringify(index,null,2)+'\n');
+  const links = guides.map(g => `      <a hidden data-extra data-search="how-to ${g.method} ${g.task.client} ${g.task.device} ${escape(g.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'').replace(/\s+/g,' '))}" href="how-to/${g.url}/">${g.title} <span>→</span></a>`);
   return {files,links};
 }

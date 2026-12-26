@@ -17,6 +17,7 @@ if (filters) {
 }
 for (const button of document.querySelectorAll('[data-copy]')) {
   const code = button.closest('.snippet').querySelector('code');
+  const label = button.textContent;
   let timer;
   button.hidden = false;
   button.addEventListener('click', async () => {
@@ -29,7 +30,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       selection.selectAllChildren(code);
       button.textContent = 'Selected · copy manually';
     }
-    timer = setTimeout(() => { button.textContent = 'Copy'; }, 3000);
+    timer = setTimeout(() => { button.textContent = label; }, 3000);
   });
 }
 const links = [...document.querySelectorAll('aside nav a')];

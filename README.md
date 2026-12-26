@@ -23,7 +23,7 @@ Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node
 
 ## Publish a how-to
 
-The [factory how-tos](https://useless-os.github.io/how-to/) are generated from `docs/FACTORY_HOWTOS.md` in the reviewed main checkout. Use [the writing guide](STYLE_GUIDE.md#write-a-factory-how-to). The build checks titles, destinations, task examples, action names and public version labels. The browser test visits each route, checks the drawings and records the directory, repair introduction and first step.
+The [factory how-tos](https://useless-os.github.io/how-to/) are generated from `docs/FACTORY_HOWTOS.md` in the reviewed main checkout. Use [the writing guide](STYLE_GUIDE.md#write-a-factory-how-to). The [agent task index](https://useless-os.github.io/how-to/tasks.json) and every handoff use `src/factory/tasks.json` from that same checkout. The build checks client and device skill names, both action policies, titles, destinations, task examples, action names and public version labels. The browser test visits each route, checks the drawings and records the directory, repair introduction and first step.
 
 ## Keep the public pages current
 

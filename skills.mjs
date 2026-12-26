@@ -14,7 +14,7 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
   const deviceSkills = list('trusted/skills', client);
   assert(released.every(name => deviceSkills.includes(name)), 'Review the removed device skills');
   assert.deepEqual(deviceSkills.filter(name => !released.includes(name)),
-    ['build-worker','check-factory-job','repair-project','run-sandbox','solve-python'], 'Review device skills added on main');
+    ['build-worker','check-factory-job','diagnose-factory','inspect-patch','repair-project','run-sandbox','solve-python'], 'Review device skills added on main');
   const catalog = [];
   const paths = new Map();
   function add(path, group, kind, category) {
@@ -37,12 +37,13 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
   const clients = list('skills',client);
   const releaseClients = list('skills');
   const afterRelease = clients.filter(name => !releaseClients.includes(name));
-  assert.deepEqual(afterRelease,['agent-deployment','build-docker','build-images','download-release','pull-core','software-factory'],
+  assert.deepEqual(afterRelease,['agent-deployment','build-docker','build-images','check-isolation','download-release','factory-observability','factory-preflight','github-issue','incident-intake','pull-core','software-factory','verify-change'],
     'Review the client skills added since the latest release');
   const order = [...entry.matchAll(/\]\(skills\/([a-z0-9-]+)\/SKILL\.md\)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(order)].sort(), clients, 'Review the client skill routing table');
+  const factory = new Set(['software-factory','check-isolation','factory-observability','factory-preflight','github-issue','incident-intake','verify-change']);
   for (const name of new Set(order)) add('skills/' + name + '/SKILL.md', 'client', 'Client',
-    name === 'software-factory' ? 'Factory' : name === 'agent-deployment' ? 'Deployment' : afterRelease.includes(name) ? 'Images' : 'Setup');
+    factory.has(name) ? 'Factory' : name === 'agent-deployment' ? 'Deployment' : afterRelease.includes(name) ? 'Images' : 'Setup');
   const clientCount = catalog.length;
   const groups = {
     'Run the software factory': 'Factory',

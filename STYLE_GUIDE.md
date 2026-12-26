@@ -42,6 +42,10 @@ Draw original SVGs with round joins, round caps and a dark outline. Start with a
 
 ## Write a factory how-to
 
+Start with what the resident or paired agent can do through Useless OS. Give it inputs, an authorized path, completion evidence and a stop condition. Keep privileged setup and local trials separate. A console may help diagnose a problem. The task must have an agent path that works without a console.
+
+Add a matching entry to `src/factory/tasks.json` in the main repository. Include client and installed device skills, required inputs, the smallest set of required actions and a short instruction. Mark any step that requires another identity, explicit permission or an external side effect. The same record feeds the offline client, device discovery, public JSON index and copyable task. Do not put secrets, sample credentials or repository placeholders in it.
+
 Keep the instructions in `docs/FACTORY_HOWTOS.md` in the Useless OS repository. The build generates [the directory](https://useless-os.github.io/how-to/), a page per task and search results on the homepage. Add a stable route, matching title, category, drawing and example to `how-to/build.mjs`. Keep examples separate from live status. Label what requires a model, credentials, a device change or an external write.
 
 Use a short task title and one paragraph describing the outcome. Give the reader three descriptive steps. Use one paragraph per line with blank lines between blocks. Follow the existing fenced blocks for terminal commands, resident requests and pipeline settings. End with `> Check` and `> Stop` paragraphs naming actual states or errors. Link to the exact setup or recovery section. Run the command from a clean checkout or mark the external validation as pending.

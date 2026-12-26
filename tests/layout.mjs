@@ -273,6 +273,7 @@ try {
         assert.ok(await page.locator('.drawing use').evaluate(s=>s.getBBox().width>0));
         if (url.endsWith('/repair/')) {
           await capture('.field-intro','howto');
+          await capture('.agent-brief','agent-brief');
           await page.locator('a[href="#step-1"]').click();
           await capture('#step-1','howto-body');
         }

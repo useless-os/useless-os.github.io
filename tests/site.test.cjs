@@ -224,14 +224,15 @@ test('homepage leads to the skills library and copies only the selected starter'
   const find = mount(t);
   const hero = find('.pitch .primary');
   assert.equal(hero.href, app + 'skills/');
-  assert.match(hero.textContent,/Explore 112 skills/);
+  assert.match(hero.textContent,/Explore 120 skills/);
   assert.doesNotMatch(find('.pitch p').textContent,/Docker|OpenShell|Python/);
-  assert.match(find('#openshell').textContent,/Docker or OpenShell/);
+  assert.ok(find('.field-call a[href="how-to/tasks.json"]'));
+  assert.match(find('#openshell').textContent,/Docker, OpenShell or the experimental Kata adapter/);
   assert.ok(find('a[href$="GUIDE.md#monitor-the-factory"]'));
-  assert.match(find('.skill-key').textContent,/14 client skills on main.*98 device skills on main/);
+  assert.match(find('.skill-key').textContent,/20 client skills on main.*100 device skills on main/);
   const doc = hero.ownerDocument;
   const catalog = new JSDOM(read('skills/index.html')).window.document;
-  assert.equal(catalog.querySelectorAll('.recipe').length,112);
+  assert.equal(catalog.querySelectorAll('.recipe').length,120);
   let copied = '';
   doc.defaultView.navigator.clipboard = {writeText:async text => {copied = text;}};
   for (const [name,match,hash] of [

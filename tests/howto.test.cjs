@@ -38,6 +38,29 @@ test('how-to directory is navigable with or without category filtering', t=>{
   }
 });
 
+test('every handoff names the same skills, inputs and calls as the public index', t=>{
+  const hub=load(t,'/how-to/');
+  const tasks=JSON.parse(readFileSync('dist/how-to/tasks.json','utf8'));
+  assert.equal(hub.querySelector('a[type="application/json"]').pathname,'/how-to/tasks.json');
+  assert.deepEqual(Object.keys(tasks),Array.from(hub.querySelectorAll('[data-category]'),a=>a.pathname.split('/')[2]));
+  for(const [name,task] of Object.entries(tasks)){
+    const doc=load(t,'/how-to/'+name+'/');
+    const brief=doc.querySelector('.agent-brief');
+    assert.equal(task.guide,doc.URL);
+    assert.equal(brief.querySelector('.index-link').pathname,'/how-to/tasks.json');
+    for (const type of ['device','client']) {
+      const path=(type==='device'?'trusted/':'')+'skills/'+task[type]+'/SKILL.md';
+      assert.ok(brief.querySelector('a[href$="/main/'+path+'"]'));
+      assert.equal(task[type+'_skill_url'],'https://raw.githubusercontent.com/rpgeeganage/useless_os/main/'+path);
+    }
+    assert.deepEqual(Array.from(brief.querySelectorAll('li code'),el=>el.textContent),task.actions);
+    const copy=brief.querySelector('pre code').textContent;
+    assert.ok(copy.toLowerCase().includes(task.inputs.toLowerCase()));
+    assert.ok(copy.includes(task.instruction) && copy.includes(task.device) && copy.includes(task.client));
+    assert.doesNotMatch(doc.body.textContent,/OWNER\/REPO|repos\/OWNER|\b[0-9a-f]{40}\b/i);
+  }
+});
+
 test('each guide has real steps, check and stop conditions, and copies only visible commands',async t=>{
   const hub=load(t,'/how-to/');
   const homepage=readFileSync('dist/index.html','utf8');
@@ -62,6 +85,9 @@ test('each guide has real steps, check and stop conditions, and copies only visi
       assert.match(doc.querySelector('#step-3').textContent,/trigger repository automation/);
       assert.doesNotMatch(doc.querySelector('#step-2 pre').textContent,/--draft/);
       assert.match(doc.querySelector('#step-3 pre').textContent,/--draft/);
+      assert.match(doc.querySelector('#step-2').textContent,/--preflight/);
+      assert.match(doc.querySelector('#step-2').textContent,/HTTP 404/);
+      assert.match(doc.querySelector('#step-3 pre').textContent,/ISSUE:\?Set ISSUE/);
     }
   }
 });

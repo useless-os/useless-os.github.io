@@ -58,7 +58,7 @@
     <div class="pitch">
       <a class="eyebrow version" href="#testing"><i></i> Agent-native · Experimental on main <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       <h1 id="intro">Every AI agent<br>deserves its<br><span>own computer.<svg viewBox="0 0 500 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7b31" d="M3 16Q142 -3 373 6Q474 10 496 19Q501 22 492 23Q310 5 21 24Q9 25 3 16Z"/></svg></span></h1>
-      <p>Useless OS turns a Debian computer into an agent. Give its <a href="#deploy">agent software factory</a> a bug to fix. It can change files, <a href="#openshell">run tests in a sandbox</a> and return a <a href="#workflow">verified patch</a>.</p>
+      <p>Useless OS turns a Debian computer into an agent. Your agent can ask the <a href="#deploy">software factory</a> to fix a bug. It can change files, <a href="#openshell">run tests in a sandbox</a> and return a <a href="#workflow">verified patch</a>.</p>
       <div class="actions">
         <a class="button primary" href="skills/">Explore @@total@@ skills <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try a sample task</a>
@@ -443,7 +443,7 @@
       <div class="feature-copy">
         <div class="eyebrow"><span class="marker"></span>Sandbox runtimes · Experimental on main</div>
         <h2 id="openshell-title">Build. Test.<br><span>Then run.</span></h2>
-        <p>Send an approved project and a test log with <code>factory.submit</code>. Useless OS builds the worker in a fresh sandbox on Docker or OpenShell. Only a passing worker gets to read the log. The device then removes the worker and sandbox.</p>
+        <p>Send an approved project and a test log with <code>factory.submit</code>. Useless OS builds the worker in a fresh sandbox using Docker, OpenShell or the experimental Kata adapter. Only a passing worker gets to read the log. The device then removes the worker and sandbox.</p>
         <div class="feature-links">
           <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#agent-workflow">Build a worker <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#verify-a-live-deployment">Reproduce the test <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
@@ -593,7 +593,8 @@
   <section class="wrap field-call" aria-labelledby="field-title">
     <img src="assets/field-book.svg" width="480" height="284" alt="">
     <div><div class="eyebrow"><span class="marker"></span>Software factory how-tos</div>
-    <h2 id="field-title">Try it on your machine.</h2>
+    <h2 id="field-title">Hand the task to your agent.</h2>
+    <p>Every guide includes a task you can copy, the skills to use and the checks to run. Agents can read the <a href="how-to/tasks.json">JSON task index</a> and <a href="https://github.com/rpgeeganage/useless_os/blob/main/skills/factory-preflight/SKILL.md">check device access</a> first.</p>
     <p><a href="how-to/model/">Fix a bug with a local model and A2A</a>, <a href="how-to/isolation/">check sandbox isolation</a> or <a href="how-to/observability/">follow logs, metrics and traces</a> in OpenTelemetry.</p></div>
     <a class="button primary" href="how-to/">All how-tos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </section>

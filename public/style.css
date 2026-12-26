@@ -639,6 +639,6 @@ code{font-family:var(--mono);font-size:.91em}
 .field-call img{width:100%;height:auto}
 .field-call h2{font-size:clamp(28px,2.7vw,40px);margin:9px 0;line-height:1.08}
 .field-call p{max-width:57ch;font-size:17px;line-height:1.5;color:var(--muted)}
-.field-call p a{text-decoration-color:#d36a29}
+.field-call p+p{margin-top:10px}.field-call p a{text-decoration-color:#d36a29}
 @media(max-width:840px){.field-call{grid-template-columns:20% 1fr;gap:20px}.field-call .button{grid-column:2;justify-self:start}}
 @media(max-width:535px){.field-call{grid-template-columns:1fr}.field-call img{width:140px}.field-call .button{grid-column:1}}
