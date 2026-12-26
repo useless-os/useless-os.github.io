@@ -2,7 +2,7 @@
 
 [Visit the site](https://useless-os.github.io/) · [Source code](https://github.com/rpgeeganage/useless_os) · [Documentation](https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md)
 
-The site lives in `public/`. The guided preview uses the device's Talk and Files markup, stylesheet, logo and rendering functions with the two public benchmark logs and reference files. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
+The site lives in `public/`. The guided preview uses the device's Talk, Factory and Files views with public benchmark logs and scripted job summaries. The factory sample includes filtering and stage history. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
 
 Read the [website style guide](STYLE_GUIDE.md) before changing copy, illustration, navigation or interaction. It also covers which product claims to verify.
 
@@ -23,11 +23,11 @@ Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node
 
 ## Keep the public pages current
 
-- The release supplies the reference logs and answers and the signed device skill catalog. The build compares each with its linked file on main. Check the published filenames, image architectures, storage instructions and boot limitations when refreshing this input.
-- The main checkout supplies the console renderers, guide headings, setup prompts’ source links and client skill catalog. Review changes before updating the workflow reference. The [skills library](https://useless-os.github.io/skills/) and homepage share their counts. The build checks the skill routing table and linked guide headings.
+- The release supplies the reference logs and answers and a baseline for the device skill catalog. The build compares the logs and answers with their linked files on main and labels new and revised skills. Check the published filenames, image architectures, storage instructions and boot limitations when refreshing this input.
+- The main checkout supplies the console renderers, guide headings, setup prompts’ source links and both skill catalogs. Review changes before updating the workflow reference. The [skills library](https://useless-os.github.io/skills/) and homepage share their counts. The build checks the skill routing table and linked guide headings.
 - Use “Latest release” with `/releases/latest` and the `:latest` Core image. Keep release identifiers and Git revisions out of public text, links, metadata, prompts and feedback templates. Identify experimental work on main. The [status guide](https://github.com/rpgeeganage/useless_os/blob/main/docs/CURRENT_STATUS.md) records the difference.
 - The agent software factory examples are checked against both device policies, the tool list, the guides and the smoke test. Keep the resident and A2C examples equivalent. The goal example requires a model and permits one correction. The copy buttons only prepare a request.
-- The OpenClaw example is a walkthrough. A live Gateway run needs separate evidence. Keep the OpenShell example aligned with `scripts/factory_smoke.py` in the product repository. It shows a passing worker handling a failing log and a separate case where the worker’s own tests block installation. Both are illustrative, with no connection to a gateway. Long-running services still require a local handoff. Check the A2C filter and device policy before changing these claims.
+- The OpenClaw example is a walkthrough. A live Gateway run needs separate evidence. Keep the Docker and OpenShell example aligned with `scripts/factory_smoke.py` in the product repository. It shows a passing worker handling a failing log and a separate case where the worker’s own tests block installation. Both are illustrative, with no connection to a gateway. Long-running services still require a local handoff. Check the A2C filter and device policy before changing these claims.
 - Each page bundles its matching styles and scripts. The preview uses a content-derived cache key. Its security policy permits only the bundled script and style blocks and denies network connections. Copying a prompt runs nothing. The feedback button opens an editable issue template and leaves submission to the visitor.
 - [Why I called it Useless](https://useless-os.github.io/story/) is an edited conversation between the project’s creator and ChatGPT. Keep its account of the test historical and its guide links current.
 

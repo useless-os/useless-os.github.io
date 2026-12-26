@@ -53,7 +53,25 @@ const talk = section(markup, '<div class="shell">', '<div class="panel" data-pan
 const files = section(markup, '<div class="panel is-on" data-panel="files"', '<div class="panel" data-panel="features"')
   .replace('Operator workspace', 'Sample workspace')
   .replace('<button id="preview-refresh" type="button">Refresh</button>', '<span>Read only</span>');
+// The Factory preview reuses the job list and detail renderers only.
+const factoryPanel = section(markup, '<div class="panel" data-panel="factory"', '<div class="panel" data-panel="agents"')
+  .replace(/<div class="factory-tools">[\s\S]*?<\/div>/, '')
+  .replace(/<button id="engine-check".*?<\/button>/, '')
+  .replace(/<button type="button" id="job-action"[\s\S]*?<\/div>/, '')
+  .replace('Checking device jobs…', 'Sample jobs · Read only')
+  .replace('Checking…', 'Docker')
+  .replace('Connection unchecked', 'Simulated connection')
+  .replace('Check the runtime to see its capabilities.', 'Python input enabled · Generation off')
+  .replace('A maintainer can connect dashboard links in factory/interfaces.json.',
+    'On your device, open configured dashboards here and check runtime health.')
+  .replace('Operator view ·', 'Sample view ·');
 const renderers = [
+  section(script, 'function label(', 'function errorText('),
+  'let factoryData, chosenJob = "", jobFilter = "all";',
+  section(script, 'function uiNode(', 'function closeConfirmation()'),
+  section(script, 'function renderJob(', '  const control = get("job-action")')
+    .replace(/^  if \(pendingAction .*$/m, '') + '}\n',
+  section(script, 'function renderJobs()', 'function updateFactoryNote()'),
   section(script, 'function escapeHtml(', 'function setStatus('),
   section(script, 'function fileButtons(', 'async function previewFile('),
   section(script, 'function growPrompt(', 'promptBox.addEventListener("input"')
@@ -69,7 +87,8 @@ for (const [id, log, report] of [
     answer: read('examples/bench/expected/' + report) };
 }
 const preview = "'use strict';\nconst samples = " + JSON.stringify(samples) + ';\n' +
-  renderers + readFileSync('preview.js', 'utf8');
+  renderers + readFileSync('preview.js', 'utf8') + '\n' +
+  section(script, 'get("job-find").addEventListener', 'get("job-action").addEventListener');
 assert(!/\bfetch\s*\(|XMLHttpRequest|\/api\/|localStorage|sessionStorage|sendBeacon/.test(preview));
 write('console/demo.js', preview);
 
@@ -86,7 +105,7 @@ const frame = `<!doctype html>
 ${inline('style', css)}
 </head>
 <body data-tab="talk">
-${talk}${files}</section></main></div>
+${talk}${files}${factoryPanel}</section></main></div>
 ${inline('script', preview)}
 </body></html>`;
 assert(!/type="password"|<iframe|\/api\/|id="login"|Connecting|id="preview-refresh"/.test(frame));
@@ -125,17 +144,22 @@ const guide = current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md')
 for (const [, action] of project.matchAll(/<code>((?:sandbox|factory)\.[a-z]+)<\/code>/g)) {
   assert(factory.includes('"' + action + '"') && smoke.includes('"' + action + '"')
     && policies.every(actions => actions.includes(action)) && guide.includes(action),
-    'Recheck OpenShell example ' + action);
+    'Recheck sandbox example ' + action);
 }
 assert(smoke.includes('test_total') && project.includes('test_total'), 'Update the example log result');
+for (const runtime of ['docker','openshell']) {
+  assert(project.toLowerCase().includes(runtime) && guide.toLowerCase().includes(runtime)
+    && smoke.includes('"' + runtime + '"') && current('src/factory/' + runtime + '.rs').includes('Engine for '),
+    'Recheck runtime support for ' + runtime);
+}
 const extras = [];
 const aliases = {
-  'OPENSHELL.md': 'agent.sandbox sandbox.run inline_python generate_python sandbox.create sandbox.status sandbox.remove factory.build factory.test OpenShell Python Make test suite repository GitHub',
-  'SOFTWARE_FACTORY.md': 'agent software factory agent.factory factory.solve factory.submit factory.status factory.jobs factory.cancel factory.plan factory.install factory.run factory.list factory.remove SKILL.md repository worker OpenShell sandbox',
+  'OPENSHELL.md': 'agent.sandbox sandbox.run inline_python generate_python sandbox.create sandbox.status sandbox.remove factory.build factory.test OpenShell Docker runtime Python Make test suite repository GitHub',
+  'SOFTWARE_FACTORY.md': 'agent software factory agent.factory factory.solve factory.submit factory.status factory.jobs factory.cancel factory.plan factory.install factory.run factory.list factory.remove SKILL.md repository worker OpenShell Docker sandbox',
   'LIMITS.md': 'caller isolation named workspace execution boundaries',
   'AGENT_DEPLOYMENT.md': 'agent.deployments agent.deploy service runtime operator handoff',
   'DEBIAN_AGENT_API.md': 'GET /a2c/tools discovery contract capabilities scope',
-  'GUIDE.md': 'operator web console tabs Talk Desktop Files Features Agents Device',
+  'GUIDE.md': 'operator web console tabs Talk Factory Desktop Files Features Agents Device factory.monitor factory.intervene runtime dashboard monitoring cleanup',
   'OPENCLAW.md': 'OpenClaw Gateway MCP stdio bridge',
   'AGENT_SETUP.md': 'agent-native installation pairing setup approval',
   'ONLINE_EVAL.md': 'online evaluation evidence collection',
@@ -194,4 +218,4 @@ for (const path of ['index.html','skills/index.html','story/index.html','console
     assert(anchors.includes(fragment), 'Check guide link ' + target + '#' + fragment);
   }
 }
-console.log('Indexed', docs.length, 'guides. Built guided Talk and Files views with both reference cases.');
+console.log('Indexed', docs.length, 'guides. Built guided Talk, Factory and Files views with sample jobs and both reference cases.');

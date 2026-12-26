@@ -11,12 +11,15 @@ let answered = false;
 
 function openTab(tab) {
   document.body.dataset.tab = tab;
+  for (const panel of document.querySelectorAll('.panel')) {
+    panel.classList.toggle('is-on', panel.dataset.panel === (tab === 'factory' ? 'factory' : 'files'));
+  }
   for (const button of document.querySelectorAll('.tab')) {
     button.classList.toggle('is-on', button.dataset.tab === tab);
     button.setAttribute('aria-pressed', String(button.dataset.tab === tab));
   }
 }
-for (const tab of ['talk', 'files']) {
+for (const tab of ['talk', 'factory', 'files']) {
   get('tab-' + tab).addEventListener('click', () => openTab(tab));
 }
 get('new-messages').addEventListener('click', () => {
@@ -97,3 +100,34 @@ promptBox.addEventListener('keydown', event => {
 get('utc-clock').textContent = utcStamp(false);
 window.addEventListener('resize', growPrompt);
 reset();
+
+// Illustrative timing and state only. The preview cannot contact a runtime.
+const sampleTime = Date.UTC(2026, 0, 5, 13, 30);
+const jobExample = (id, name, state, tool, offset, steps) => {
+  const submitted_ms = sampleTime - offset;
+  const started_ms = submitted_ms + 200;
+  let end = started_ms;
+  const history = steps.map(([action, status, duration_ms]) => ({
+    action, status, duration_ms, at_ms: end += duration_ms
+  }));
+  return {
+    id, name, tool, backend: 'docker', caller: id === 'sample-run' ? 'analyst' : 'builder',
+    status: state, submitted_ms, started_ms, steps: history,
+    stage: state === 'running' ? 'factory.test' : state === 'failed' ? 'factory.test' : 'run',
+    stage_started_ms: end, finished_ms: state === 'running' ? null : end,
+    verified: state === 'completed' ? true : null, cleanup: state === 'running' ? 'not_started' : 'clear'
+  };
+};
+const start = ['sandbox.create','created',800];
+const build = ['factory.build','built',400];
+const cleanup = ['sandbox.remove','removed',400];
+factoryData = {total:3, observed_ms:sampleTime, jobs:[
+  jobExample('sample-run','answer-demo','completed','sandbox.run',3000,
+    [start,['upload','passed',120],['run','passed',100],cleanup]),
+  jobExample('sample-build','log-reviewer','running','factory.submit',5000,[start,build]),
+  jobExample('sample-test','broken-suite','failed','factory.submit',30000,
+    [start,build,['factory.test','failed',920],cleanup])
+]};
+label('engine-count','1 registered');
+get('engine-list').append(uiNode('li','Temporary job · builder · Docker · testing'));
+renderJobs();

@@ -30,11 +30,11 @@ jobs:
             examples/bench
             skills
             trusted/skills
-      - name: Get the reviewed console, docs and client skills
+      - name: Get the reviewed console, runtime adapters, docs and skills
         uses: actions/checkout@v4
         with:
           repository: rpgeeganage/useless_os
-          ref: 7403faebadd0acb6858f5c21c35314a0f77c0fbe
+          ref: a181192b5d5d1617c6dc5db4800b2cd87647fe70
           path: client
           persist-credentials: false
           sparse-checkout: |

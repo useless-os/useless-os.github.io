@@ -222,11 +222,14 @@ test('homepage leads to the skills library and copies only the selected starter'
   const find = mount(t);
   const hero = find('.pitch .primary');
   assert.equal(hero.href, app + 'skills/');
-  assert.match(hero.textContent,/Explore 106 skills/);
-  assert.match(find('.skill-key').textContent,/13 client skills on main.*93 device skills in the latest release/);
+  assert.match(hero.textContent,/Explore 111 skills/);
+  assert.doesNotMatch(find('.pitch p').textContent,/Docker|OpenShell|Python/);
+  assert.match(find('#openshell').textContent,/Docker or OpenShell/);
+  assert.ok(find('a[href$="GUIDE.md#monitor-the-factory"]'));
+  assert.match(find('.skill-key').textContent,/14 client skills on main.*97 device skills on main/);
   const doc = hero.ownerDocument;
   const catalog = new JSDOM(read('skills/index.html')).window.document;
-  assert.equal(catalog.querySelectorAll('.recipe').length,106);
+  assert.equal(catalog.querySelectorAll('.recipe').length,111);
   let copied = '';
   doc.defaultView.navigator.clipboard = {writeText:async text => {copied = text;}};
   for (const [name,match,hash] of [
@@ -274,7 +277,7 @@ for (const [id, file, answer] of [
     const find = mount(t, id);
     const body = find('body');
     assert.equal(body.querySelectorAll('input[type=password], iframe, #login, #secret-form').length, 0);
-    assert.equal(body.querySelectorAll('.tab:enabled').length, 2);
+    assert.equal(body.querySelectorAll('.tab:enabled').length, 3);
     assert.equal(find('#prompt').readOnly, true);
     assert.match(read('console/index.html'), /connect-src 'none'/);
     assert.doesNotMatch(read('console/demo.js'), /\/api\/|fetch\(|memory\.write|memory\.find/);
@@ -295,6 +298,16 @@ for (const [id, file, answer] of [
       find('[data-name="' + file + '"]').click();
       assert.ok(find('#source-lines').textContent.includes(answer));
     }
+    find('#tab-factory').click();
+    assert.equal(body.dataset.tab,'factory');
+    assert.ok(find('#panel-factory').classList.contains('is-on'));
+    assert.equal(body.querySelectorAll('#engine-check, #job-action, #job-confirm, #factory-refresh').length,0);
+    assert.match(find('#job-report').textContent,/Matched/);
+    find('[data-jobs=attention]').click();
+    assert.match(find('#job-report').textContent,/broken-suite/);
+    assert.match(find('#job-report').textContent,/factory.testfailed/);
+    find('[data-jobs=active]').click();
+    assert.match(find('#job-report').textContent,/log-reviewer/);
     find('#tab-talk').click();
     assert.equal(body.dataset.tab, 'talk');
     find('#send').click();
@@ -337,8 +350,8 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
     }
   }
   assert.match(find('#deploy').textContent,/Experimental on main/);
-  assert.match(find('#deploy').textContent,/Workers need device approval/);
-  assert.match(find('#deploy').textContent,/configured OpenShell gateway/);
+  assert.match(find('#deploy').textContent,/Projects need approval/);
+  assert.match(find('#deploy').textContent,/OpenShell or Docker/);
   assert.match(find('#openshell').textContent,/Experimental on main/);
   assert.match(find('#openshell .button').href,/OPENSHELL\.md#agent-workflow$/);
   assert.match(find('#tests-fail').textContent,/sandbox.remove/);

@@ -162,6 +162,11 @@ try {
         await frame.locator('.msg.agent').waitFor();
         await frame.locator('#tab-files').click();
         await frame.locator('#source-lines').filter({hasText:text}).waitFor();
+        await frame.locator('#tab-factory').click();
+        await frame.locator('#panel-factory').waitFor();
+        await frame.locator('[data-jobs=attention]').click();
+        await frame.locator('#job-report').filter({hasText:'broken-suite'}).waitFor();
+        assert.ok(await frame.locator('#panel-factory').evaluate(node=>node.scrollWidth<=node.clientWidth+1));
         await frame.locator('#tab-talk').click();
         await frame.getByLabel('Replay example').click();
       }

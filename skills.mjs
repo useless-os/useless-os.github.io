@@ -10,16 +10,24 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
   const file = name => readFileSync('library/' + name, 'utf8');
   const list = (folder,root=source) => readdirSync(join(root, folder), {withFileTypes:true})
     .filter(item => item.isDirectory()).map(item => item.name).sort();
+  const released = list('trusted/skills');
+  const deviceSkills = list('trusted/skills', client);
+  assert(released.every(name => deviceSkills.includes(name)), 'Review the removed device skills');
+  assert.deepEqual(deviceSkills.filter(name => !released.includes(name)),
+    ['build-worker','check-factory-job','run-sandbox','solve-python'], 'Review device skills added on main');
   const catalog = [];
   const paths = new Map();
   function add(path, group, kind, category) {
-    const content = group === 'client' ? readClient(path) : read(path);
+    const content = readClient(path);
     const meta = content.match(/^---\r?\nname: ([a-z0-9-]+)\r?\ndescription: ([^\r\n]+)\r?\n/);
     assert(meta, 'Review frontmatter in ' + path);
     const [,name,description] = meta;
     assert(path === 'SKILL.md' || path.endsWith('/' + name + '/SKILL.md'), 'Mismatched skill ' + name);
     assert(!paths.has(name), 'Duplicate skill ' + name);
-    if (group === 'device') assert.equal(content, readClient(path), 'Review changes to ' + path);
+    if (group === 'device') {
+      if (!released.includes(name)) kind += ' · Main only';
+      else if (content !== read(path)) kind += ' · Updated on main';
+    }
     paths.set(name, repo + path);
     catalog.push({name, description, group, kind, category});
   }
@@ -29,14 +37,15 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
   const clients = list('skills',client);
   const releaseClients = list('skills');
   const afterRelease = clients.filter(name => !releaseClients.includes(name));
-  assert.deepEqual(afterRelease,['agent-deployment','build-docker','build-images','download-release','pull-core'],
+  assert.deepEqual(afterRelease,['agent-deployment','build-docker','build-images','download-release','pull-core','software-factory'],
     'Review the client skills added since the latest release');
   const order = [...entry.matchAll(/\]\(skills\/([a-z0-9-]+)\/SKILL\.md\)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(order)].sort(), clients, 'Review the client skill routing table');
   for (const name of new Set(order)) add('skills/' + name + '/SKILL.md', 'client', 'Client',
-    name === 'agent-deployment' ? 'Deployment' : afterRelease.includes(name) ? 'Images' : 'Setup');
+    name === 'software-factory' ? 'Factory' : name === 'agent-deployment' ? 'Deployment' : afterRelease.includes(name) ? 'Images' : 'Setup');
   const clientCount = catalog.length;
   const groups = {
+    'Run the software factory': 'Factory',
     'Start a conversation': 'Conversation',
     'Find and manage files': 'Files',
     'Investigate the machine': 'Diagnostics',
@@ -46,7 +55,7 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
     'Work with a companion': 'Companion devices'
   };
   const indexed = [];
-  for (const category of read('docs/SKILLS.md').split(/^### /m).slice(1)) {
+  for (const category of readClient('docs/SKILLS.md').split(/^### /m).slice(1)) {
     const title = category.split('\n',1)[0].trim();
     const label = groups[title];
     assert(label, 'New skills section to review: ' + title);
@@ -55,7 +64,7 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
       add('trusted/skills/' + match[1] + '/SKILL.md','device','Device',label);
     }
   }
-  assert.deepEqual(indexed.sort(),list('trusted/skills'),'Signed skill sources and guide disagree');
+  assert.deepEqual(indexed.sort(),deviceSkills,'Signed skill sources and guide disagree');
   const entries = catalog.map(({name,description,group,kind,category}) => `
     <li data-group="${group}" data-category="${escape(category)}">
       <a href="${paths.get(name)}" class="recipe">
@@ -74,6 +83,7 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
     .replaceAll('@@repo@@', repo)
     .replaceAll('@@total@@', String(catalog.length))
     .replaceAll('@@clients@@', String(clientCount))
+    .replaceAll('@@released@@', String(released.length))
     .replaceAll('@@device@@', String(indexed.length))
     .replace(/@@skill:([a-z0-9-]+)@@/g, (_,name) => {
       assert(paths.has(name), 'Missing workflow skill ' + name);
