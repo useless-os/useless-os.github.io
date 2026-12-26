@@ -21,6 +21,10 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node tests/layout.mjs` in another terminal. This checks the interactive illustrations and both factory outcomes, the resident and paired agent examples, all console examples, the two action paths, starter prompts, skills and the story at desktop and phone widths. Review the screenshots in `checks/`. CI keeps them for three days. A push to `main` publishes only `dist/` after the checks pass.
 
+## Publish a how-to
+
+The [factory how-tos](https://useless-os.github.io/how-to/) are generated from `docs/FACTORY_HOWTOS.md` in the reviewed main checkout. Use [the writing guide](STYLE_GUIDE.md#write-a-factory-how-to). The build checks titles, destinations, task examples, action names and public version labels. The browser test visits each route, checks the drawings and records the directory, repair introduction and first step.
+
 ## Keep the public pages current
 
 - The release supplies the reference logs and answers and a baseline for the device skill catalog. The build compares the logs and answers with their linked files on main and labels new and revised skills. Check the published filenames, image architectures, storage instructions and boot limitations when refreshing this input.

@@ -259,6 +259,24 @@ try {
       await page.locator('#alert-review').waitFor();
       await page.locator('#platforms a[href="skills/#prepare"]').click();
       await page.locator('#prepare').waitFor();
+      await page.goto('http://127.0.0.1:8080/how-to/');
+      await page.evaluate(()=>document.fonts.ready);
+      assert.ok(await fits(),'How-to index overflow at ' + width);
+      await capture('.field-intro','field');
+      await page.locator('[data-filter="Inspect"]').click();
+      assert.equal(await page.locator('[data-category]:visible').count(),4);
+      const destinations = await page.locator('[data-category]').evaluateAll(cards=>cards.map(c=>c.href));
+      for (const url of destinations) {
+        await page.goto(url);
+        await page.evaluate(()=>document.fonts.ready);
+        assert.ok(await fits(),url+' overflow at '+width);
+        assert.ok(await page.locator('.drawing use').evaluate(s=>s.getBBox().width>0));
+        if (url.endsWith('/repair/')) {
+          await capture('.field-intro','howto');
+          await page.locator('a[href="#step-1"]').click();
+          await capture('#step-1','howto-body');
+        }
+      }
       assert.deepEqual(errors, []);
       console.log('Passed', width, 'px');
     } catch (error) {

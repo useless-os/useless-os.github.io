@@ -631,3 +631,14 @@ code{font-family:var(--mono);font-size:.91em}
   .slip-verdict{padding:12px;font-size:15px}
   .slip-total strong{font-size:35px}
 }
+
+/* The same field book marks the how-to directory and its homepage entry. */
+.skill-key a,.workflow-notes h3 a{color:#993c09;text-decoration:none;font-weight:700}
+.skill-key a:hover,.workflow-notes h3 a:hover{text-decoration:underline}
+.field-call{display:grid;grid-template-columns:18% 1fr auto;align-items:center;gap:4%;padding:36px 0;border-bottom:1px solid var(--line)}
+.field-call img{width:100%;height:auto}
+.field-call h2{font-size:clamp(28px,2.7vw,40px);margin:9px 0;line-height:1.08}
+.field-call p{max-width:57ch;font-size:17px;line-height:1.5;color:var(--muted)}
+.field-call p a{text-decoration-color:#d36a29}
+@media(max-width:840px){.field-call{grid-template-columns:20% 1fr;gap:20px}.field-call .button{grid-column:2;justify-self:start}}
+@media(max-width:535px){.field-call{grid-template-columns:1fr}.field-call img{width:140px}.field-call .button{grid-column:1}}

@@ -1,0 +1,133 @@
+import assert from 'node:assert/strict';
+import {mkdirSync, readFileSync} from 'node:fs';
+
+// Keep URL slugs stable. All instructions and copyable examples live in the product docs.
+const routes = [
+  ['sandbox', 'Run code in a sandbox', 'Run', 'terminal', 'sandbox.run', '6 × 7', '42'],
+  ['runtime', 'Connect a runtime', 'Run', 'chip', 'sandbox.status', 'Device', 'Runtime'],
+  ['build', 'Build a project offline', 'Run', 'gears', 'factory.submit', '5 builders', 'Build + test'],
+  ['repair', 'Repair a refund bug', 'Run', 'toolbox', 'factory.execute', '50 − 8', '42'],
+  ['model', 'Delegate a fix to a local model', 'Automate', 'chip', 'A2A', '3 roles', '1 local model'],
+  ['roles', 'Add a reviewer role', 'Automate', 'paw', 'factory.plan', 'SKILL.md', 'Reviewer'],
+  ['github', 'Turn an issue into a draft', 'Automate', 'path', 'factory.publish', 'Issue', 'Draft PR'],
+  ['incidents', 'Turn an alert into a proposal', 'Automate', 'idea', 'factory.event', 'Alert', 'Proposal only'],
+  ['evidence', 'Inspect the signed patch', 'Inspect', 'lens', 'factory.artifacts', 'Patch', 'Signed evidence'],
+  ['recovery', 'Recover an interrupted job', 'Inspect', 'disk', 'factory.resume', 'Saved change', 'Fresh checks'],
+  ['observability', 'Follow a job across stages', 'Inspect', 'book', 'factory.monitor', 'Job', 'Logs + traces'],
+  ['isolation', 'Check sandbox isolation', 'Inspect', 'home', 'sandbox.status', 'Two workers', 'Clean start']
+];
+const slug = title => title.toLowerCase().replaceAll(' ', '-');
+const number = n => String(n).padStart(2, '0');
+const arrow = '<span aria-hidden="true">→</span>';
+
+export function buildHowTos({current, write, repo, escape, inline, styles}) {
+  const path = 'docs/FACTORY_HOWTOS.md';
+  const [, ...chapters] = current(path).trim().split(/^## /m);
+  assert.equal(chapters.length, routes.length, 'Review how-to routes');
+  const actions = current('src/factory.rs');
+  const guides = chapters.map((chapter,i) => {
+    const [heading,...steps] = chapter.trim().split(/^### /m);
+    const [title, intro] = heading.trim().split('\n\n');
+    const [url, expected, category, icon, method, from, to] = routes[i];
+    assert.equal(title, expected);
+    assert.equal(steps.length,3);
+    assert(!method.includes('.') || actions.includes('"' + method + '"'), method);
+    for (const [, file] of chapter.matchAll(/\b((?:examples\/factory|scripts)\/[\w-]+\.(?:py|yaml))\b/g)) current(file);
+    for (const [, action] of chapter.matchAll(/\b((?:factory|sandbox)\.[a-z]+)\b/g)) {
+      if (['factory.yaml','factory.issue','factory.events'].includes(action)) continue;
+      assert(actions.includes('"'+action+'"'), 'Unknown guide action ' + action);
+    }
+    return {url, title, intro, i, steps, category, icon, method, from, to};
+  });
+  const files = [];
+  const sharedEnd = styles.indexOf('.head,.foot');
+  assert(sharedEnd > 0, 'Review shared typography and reset');
+  const css = readFileSync('how-to/style.css','utf8');
+  const script = readFileSync('how-to/app.js','utf8');
+  const icon = (prefix,id) => `<svg aria-hidden="true" viewBox="0 0 44 40"><use href="${prefix}assets/menu.svg#${id}"/></svg>`;
+  function render(guide) {
+    const base = guide ? '../../' : '../';
+    const where = guide ? 'how-to/' + guide.url + '/' : 'how-to/';
+    const title = guide?.title ?? 'Software factory how-tos';
+    const intro = guide?.intro ?? 'Start a sandbox, fix a bug or follow the work as it happens. Each guide gives your agent a task and shows you how to check the result.';
+    const words = text => escape(text).replace(/\x60([^\x60]+)\x60|\[([^\]]+)\]\(([^)]+)\)/g, (_,code,label,link) => {
+      if (code) return '<code>'+code+'</code>';
+      if (link.startsWith('#')) {
+        const target = guides.find(g => slug(g.title) === link.slice(1));
+        assert(target, link);
+        return `<a href="../${target.url}/">${label}</a>`;
+      }
+      assert(/^(?:\.\.\/(?:scripts|examples\/factory)\/)?[\w.-]+\.(?:md|py|yaml)(?:#[\w-]+)?$/.test(link),link);
+      const href = new URL(link,repo + path);
+      assert(href.href.startsWith(repo));
+      return `<a href="${href}">${label} ↗</a>`;
+    });
+    function block(source) {
+      const code = source.match(/^\x60{3}(sh|text|yaml|json)\n([\s\S]+)\n\x60{3}$/);
+      if (code) {
+        const caption = {text:'Resident agent',sh:'Terminal',yaml:'Pipeline YAML',json:'JSON'}[code[1]];
+        return `<div class="snippet"><div><span>${caption}</span><button type="button" aria-live="polite" hidden data-copy>Copy</button></div><pre tabindex="0"><code>${escape(code[2])}</code></pre></div>`;
+      }
+      if (source.startsWith('> ')) {
+        const ok = source.startsWith('> Check');
+        assert(ok || source.startsWith('> Stop'));
+        return `<div class="verdict ${ok?'check':'stop'}"><strong>${ok?'What to verify':'When to stop'}</strong><p>${words(source.slice(2))}</p></div>`;
+      }
+      assert(!source.includes('\x60\x60\x60') && !source.includes('\n'),source);
+      return `<p>${words(source)}</p>`;
+    }
+    const heading = guide ? title.replace(/(a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
+    const art = guide ? `<div class="sample-card">
+      <div><span>Example</span><code>${guide.method}</code></div>
+      <div class="drawing">${icon(base,guide.icon)}<svg class="trail" aria-hidden="true" viewBox="0 0 92 45"><path d="M3 29C9 6 56 3 49 24S21 22 40 14Q63 4 87 30m-2-16 2 16-17 2"/></svg><img src="${base}assets/test-box.svg" alt=""></div>
+      <div class="labels"><b>${guide.from}</b><b>${guide.to}</b></div></div>` :
+      `<div class="book-art"><img src="${base}assets/field-book.svg" width="480" height="284" alt=""></div>`;
+    const hero = `<section class="field-intro"><div>
+      <div class="eyebrow"><i class="marker"></i>${guide?`<a href="../">How-tos</a> / ${number(guide.i+1)}`:'Agent software factory'} · Experimental on main</div>
+      <h1>${heading}</h1><p>${escape(intro)}</p>
+      ${guide?'':`<a class="button primary" href="sandbox/">Run your first job ${arrow}</a>`}
+      </div>${art}</section>`;
+    function listing() {
+      const filters=['All','Run','Automate','Inspect'];
+      return `<div class="filters" hidden role="group" aria-label="Filter guides">${filters.map(f=>`<button type="button" data-filter="${f}" aria-pressed="${f==='All'}">${f}</button>`).join('')}<span role="status">${guides.length} guides</span></div>
+        <div class="guide-grid">${guides.map(g=>`<a href="${g.url}/" data-category="${g.category}">
+        <div>${icon(base,g.icon)}<span>${g.method}</span>${arrow}</div><h2>${g.title}</h2>
+        <p>${escape(g.intro)}</p></a>`).join('')}</div>`;
+    }
+    function article(g) {
+      const steps=g.steps.map(s=>s.trim().split('\n\n'));
+      const next=guides[(g.i+1)%guides.length];
+      return `<div class="walk"><aside><h2>On this page</h2>
+        <nav aria-label="Steps">${steps.map(([name],i)=>`<a href="#step-${i+1}"><span>${number(i+1)}</span>${escape(name)}</a>`).join('')}</nav>
+        <details open><summary>Before you start</summary><p>Run terminal commands from the <a href="${repo.replace('blob/main/','tree/main/')}">main checkout</a>. For paired jobs use one named enrollment, an HTTPS or loopback <code>USELESS_OS_URL</code> and a private <code>USELESS_OS_TOKEN_FILE</code>.</p></details>
+        <a class="source" href="${repo}${path}#${slug(g.title)}">Read on GitHub ↗</a></aside>
+        <article>${steps.map(([name,...blocks],i)=>`<section id="step-${i+1}"><h2><span>${number(i+1)}</span>${escape(name)}</h2>${blocks.map(block).join('')}</section>`).join('')}</article></div>
+        <div class="next-guide"><a href="../">← All how-tos</a><a href="../${next.url}/"><small>Next guide</small>${next.title} ${arrow}</a></div>`;
+    }
+    const page = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} · Useless OS</title>
+<meta name="description" content="${escape(intro)}">
+<meta property="og:title" content="${title} · Useless OS">
+<meta property="og:description" content="${escape(intro)}">
+<meta property="og:image" content="https://raw.githubusercontent.com/rpgeeganage/useless_os/main/docs/logo-banner.png">
+<link rel="canonical" href="https://useless-os.github.io/${where}">
+<link rel="icon" href="${base}assets/logo.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/bricolage.woff2">
+${inline('style',(styles.slice(0,sharedEnd) + css).replaceAll('url("assets/',`url("${base}assets/`))}</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap field-head"><a href="${base}" class="brand"><img src="${base}assets/logo-banner.svg" width="188" height="50" alt="Useless OS home"></a>
+<nav aria-label="Main"><a href="${base}how-to/" aria-current="${guide?'true':'page'}">How-tos</a><a href="${base}skills/">Skills</a><a href="${base}#docs">Docs</a></nav></header>
+<main id="main" class="wrap">${hero}${guide?article(guide):listing()}</main>
+<footer class="wrap"><span>Useless OS · <a href="${base}LICENSE.txt">Non-commercial use</a></span><a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a></footer>
+${inline('script',script)}</body></html>`;
+    mkdirSync('dist/'+where,{recursive:true});
+    write(where+'index.html',page);
+    files.push(where+'index.html');
+  }
+  render();
+  guides.forEach(render);
+  const links = guides.map(g => `      <a hidden data-extra data-search="how-to ${g.method} ${escape(g.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'').replace(/\s+/g,' '))}" href="how-to/${g.url}/">${g.title} <span>→</span></a>`);
+  return {files,links};
+}

@@ -204,7 +204,9 @@ test('guide index is searchable and resets to six starting points', t => {
     return Array.from(index.querySelectorAll('a:not([hidden])'), a => a.href);
   };
   assert.ok(index.children.length >= 27);
-  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/'));
+  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/') || guide.href.startsWith(app+'how-to/'));
+  assert.ok(search('factory.resume').includes(app+'how-to/recovery/'));
+  assert.ok(search('rust').includes(app+'how-to/build/'));
   assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/main/docs/'));
   for (const [term, guide] of [['factory.execute','FACTORY_WORKFLOWS'],['OTLP','FACTORY_WORKFLOWS'],['capacity.read','FEATURES'],['factory.solve','SOFTWARE_FACTORY'],['sandbox.run','OPENSHELL'],['factory.submit','SOFTWARE_FACTORY'],['sandbox.create','OPENSHELL'],['factory.run','SOFTWARE_FACTORY'],['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
     ['GET /a2c/tools','DEBIAN_AGENT_API'],['web console','GUIDE']]) {

@@ -63,7 +63,7 @@
         <a class="button primary" href="skills/">Explore @@total@@ skills <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try a sample task</a>
       </div>
-      <div class="skill-key"><span>@@clients@@ client skills on main</span><span>@@devices@@ device skills on main</span></div>
+      <div class="skill-key"><span>@@clients@@ client skills on main</span><span>@@devices@@ device skills on main</span><a href="how-to/">Factory how-tos →</a></div>
     </div>
     <div class="art">
       <div class="dots"></div>
@@ -413,7 +413,7 @@
       <div class="eyebrow"><span class="marker"></span>Agent software factory · Experimental on main</div>
       <h2 id="deploy-title">One factory.<br><span>Your hardware.</span></h2>
       <p>An agent asks <code>factory.discover</code> what this machine can do. Useless OS checks CPU, memory, storage and container limits. A small device can send work to a gateway. A larger host can run up to four jobs in parallel.</p>
-      <p class="fine"><a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FEATURES.md">Set feature limits</a> on the device. Ask <code>factory.plan</code> how to add a role from <code>SKILL.md</code> or use a reviewed worker.</p>
+      <p class="fine"><a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FEATURES.md">Set feature limits</a> on the device. Ask <code>factory.plan</code> how to <a href="how-to/roles/">add a role from <code>SKILL.md</code></a> or use a reviewed worker.</p>
       <div class="feature-links">
         <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/SOFTWARE_FACTORY.md">Try the factory <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="inline" href="skills/#handoff">See the steps <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -448,7 +448,7 @@
           <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#agent-workflow">Build a worker <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#verify-a-live-deployment">Reproduce the test <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
-        <p class="fine">Use Python or Make from GitHub or a staged Git archive. Agents check <code>factory.status</code>. Operators can <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/GUIDE.md#monitor-the-factory">follow each stage in Factory</a>, check the runtime, open dashboards and retry cleanup.</p>
+        <p class="fine">Build <a href="how-to/build/">Python, Make, Rust, Go or Node.js</a> from GitHub or a staged Git archive. Agents check <code>factory.status</code>. Operators can <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/GUIDE.md#monitor-the-factory">follow each stage in Factory</a>, check the runtime, open dashboards and retry cleanup.</p>
       </div>
       <div class="build-example">
         <div class="build-head">
@@ -492,8 +492,8 @@
       <p>A resident or paired agent can ask <code>sandbox.run</code> to run Python in a fresh sandbox, check the answer and clean up. No model needed.</p>
       <p class="fine">Starting with a goal? Give <code>factory.solve</code> tests and an expected answer. With a model and device opt-in, it can write a Python worker and try one fix.</p>
       <div class="feature-links">
-        <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/SOFTWARE_FACTORY.md#delegate-one-job">Send a job <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
-        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#prepare-the-device">Choose a runtime <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="button primary" href="how-to/sandbox/">Send a job <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="inline" href="how-to/runtime/">Choose a runtime <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <p class="fine">Check <code>sandbox.status</code> first. The runtime must be connected and <code>inline_python</code> enabled. Use a new name for each job. This example runs only on your device.</p>
     </div>
@@ -538,9 +538,9 @@
         <div class="eyebrow"><span class="marker"></span>Project repair · Experimental on main</div>
         <h2 id="workflow-title">The tests passed.<br><span>The total was wrong.</span></h2>
         <p>The first fix counted a refund as a sale. The project’s tests missed it. Useless OS rebuilt the patch in a clean sandbox and caught the mistake with a private test.</p>
-        <p class="fine">Send a goal or proposed files to <code>factory.execute</code>. The device’s <code class="file">factory.yaml</code> sets the files, checks and retry budget. A configured builder can try again. Use <code>factory.artifacts</code> to get the patch and signed evidence.</p>
+        <p class="fine">Send a goal or proposed files to <code>factory.execute</code>. The device’s <code class="file">factory.yaml</code> sets the files, checks and retry budget. A configured builder can try again. Use <code>factory.artifacts</code> to <a href="how-to/evidence/">check the signed patch</a> and inspect the worker and dependency inventory.</p>
         <div class="feature-links">
-          <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FACTORY_WORKFLOWS.md#try-the-refund-example">Try the refund example <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="button primary" href="how-to/repair/">Try the refund example <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           <a class="inline" href="skills/#handoff">Agent guide <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -584,10 +584,18 @@
       </div>
     </div>
     <div class="wrap workflow-notes">
-      <div><h3>Start with an alert</h3><p>A monitor can send <code>factory.event</code> a short incident report. A planner and builder can propose a fix. Incident jobs cannot publish.</p></div>
-      <div><h3>Follow each attempt</h3><p>Connect specialist agents over <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FACTORY_WORKFLOWS.md#connect-specialists">A2A</a>. See timing and cleanup in the console or export stage logs to <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FACTORY_WORKFLOWS.md#export-telemetry">OpenTelemetry</a>.</p></div>
-      <div><h3>Send it for review</h3><p>For an approved change, <code>factory.publish</code> can create a Git branch or draft GitHub pull request. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FACTORY_WORKFLOWS.md#publish-for-review">Publication needs permission</a>. Nothing merges automatically.</p></div>
+      <div><h3><a href="how-to/incidents/">Start with an alert →</a></h3><p>A monitor can send <code>factory.event</code> a short incident report. A planner and builder can propose a fix. Incident jobs cannot publish.</p></div>
+      <div><h3><a href="how-to/recovery/">Recover a job →</a></h3><p>With recovery enabled, ask <code>factory.resume</code> to recheck an interrupted candidate. The original time and call limits still apply.</p></div>
+      <div><h3><a href="how-to/github/">Send it for review →</a></h3><p>For an approved change, <code>factory.publish</code> can create a Git branch or draft GitHub pull request. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FACTORY_WORKFLOWS.md#publish-for-review">Publication needs permission</a>. Nothing merges automatically.</p></div>
     </div>
+  </section>
+
+  <section class="wrap field-call" aria-labelledby="field-title">
+    <img src="assets/field-book.svg" width="480" height="284" alt="">
+    <div><div class="eyebrow"><span class="marker"></span>Software factory how-tos</div>
+    <h2 id="field-title">Try it on your machine.</h2>
+    <p><a href="how-to/model/">Fix a bug with a local model and A2A</a>, <a href="how-to/isolation/">check sandbox isolation</a> or <a href="how-to/observability/">follow logs, metrics and traces</a> in OpenTelemetry.</p></div>
+    <a class="button primary" href="how-to/">All how-tos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </section>
 
   <section id="uses" class="wrap section uses" aria-labelledby="uses-title" data-picker>
@@ -774,7 +782,7 @@
       <!-- search-catalog -->
     </div>
     <p id="no-results" hidden role="status">No matching guide. Try “Docker”, “caller” or “model”.</p>
-    <p class="caption">These guides follow the main branch. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/CURRENT_STATUS.md">See what’s available ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/RELEASE_READINESS.md">See test evidence ↗</a></p>
+    <p class="caption"><a href="how-to/">Browse factory how-tos →</a> · These guides follow the main branch. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/CURRENT_STATUS.md">See what’s available ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/RELEASE_READINESS.md">See test evidence ↗</a></p>
     <div class="doclinks">
       <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md">All documentation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/latest">Core downloads &amp; checksums <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>

@@ -1,0 +1,67 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync, existsSync} = require('node:fs');
+const {JSDOM} = require('jsdom');
+
+const origin = 'https://useless-os.github.io';
+function load(t, route) {
+  const dom = new JSDOM(readFileSync('dist'+route+'index.html','utf8'), {
+    url:origin+route, runScripts:'outside-only'
+  });
+  t.after(()=>dom.window.close());
+  const doc=dom.window.document;
+  assert.equal(doc.querySelector('link[rel="canonical"]').href,origin+route);
+  assert.equal(doc.querySelectorAll('h1').length,1);
+  for (const link of doc.querySelectorAll('a, img, use, link[rel=icon]')) {
+    const url = new URL(link.getAttribute('href') || link.getAttribute('src'), doc.URL);
+    if (url.origin !== origin) {
+      assert.ok(url.href.startsWith('https://github.com/rpgeeganage/useless_os/'));
+      continue;
+    }
+    const local='dist'+url.pathname+(url.pathname.endsWith('/')?'index.html':'');
+    assert.ok(existsSync(local), local);
+    if (url.hash) assert.ok(readFileSync(local,'utf8').includes('id="'+url.hash.slice(1)+'"'), url.href);
+  }
+  assert.doesNotMatch(doc.body.textContent.replaceAll("127.0.0.1","loopback"),/\b[0-9a-f]{40}\b|\bv?\d+\.\d+\.\d+\b/);
+  assert.doesNotMatch(doc.querySelector('script').textContent,/fetch\(|XMLHttpRequest|localStorage|sendBeacon/);
+  dom.window.eval(doc.querySelector('script').textContent);
+  return doc;
+}
+
+test('how-to directory is navigable with or without category filtering', t=>{
+  const doc=load(t,'/how-to/');
+  for (const [label,count] of [['Run',4],['Automate',4],['Inspect',4],['All',12]]) {
+    doc.querySelector('[data-filter="'+label+'"]').click();
+    assert.equal(doc.querySelector('[aria-pressed=true]').textContent,label);
+    assert.equal(doc.querySelectorAll('[data-category]:not([hidden])').length,count);
+    assert.equal(doc.querySelector('[role=status]').textContent,count+' guides');
+  }
+});
+
+test('each guide has real steps, check and stop conditions, and copies only visible commands',async t=>{
+  const hub=load(t,'/how-to/');
+  const homepage=readFileSync('dist/index.html','utf8');
+  for (const card of hub.querySelectorAll('[data-category]')) {
+    const doc=load(t,card.pathname);
+    assert.ok(homepage.includes('href="'+card.pathname.slice(1)+'"'));
+    assert.equal(doc.querySelector('h1').textContent,card.querySelector('h2').textContent+'.');
+    assert.equal(doc.querySelectorAll('article section').length,3);
+    assert.equal(doc.querySelectorAll('aside nav a').length,3);
+    assert.ok(doc.querySelector('.check p') && doc.querySelector('.stop p'));
+    assert.ok(doc.querySelectorAll('[data-copy]').length);
+    let copied;
+    doc.defaultView.navigator.clipboard={writeText:async text=>{copied=text;}};
+    for(const button of doc.querySelectorAll('[data-copy]')){
+      assert.equal(button.hidden,false);
+      button.click();
+      await new Promise(resolve=>setImmediate(resolve));
+      assert.equal(copied,button.closest('.snippet').querySelector('pre').textContent);
+      assert.equal(button.textContent,'Copied ✓');
+    }
+    if(card.pathname.endsWith('/github/')) {
+      assert.match(doc.querySelector('#step-3').textContent,/trigger repository automation/);
+      assert.doesNotMatch(doc.querySelector('#step-2 pre').textContent,/--draft/);
+      assert.match(doc.querySelector('#step-3 pre').textContent,/--draft/);
+    }
+  }
+});

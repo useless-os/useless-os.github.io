@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { buildHowTos } from './how-to/build.mjs';
 import { buildSkills } from './skills.mjs';
 
 const [source,client] = process.argv.slice(2);
@@ -130,6 +131,7 @@ mkdirSync('dist/story', {recursive:true});
 write('story/index.html', story);
 mkdirSync('dist/skills', { recursive:true });
 const navigation = readFileSync('navigation.js', 'utf8');
+const howTos = buildHowTos({current, write, repo, escape, inline, styles});
 const catalog = buildSkills({source, client, repo, read, write, escape, inline, styles, navigation});
 let home = readFileSync('public/index.html', 'utf8')
   .replaceAll('@@total@@', String(catalog.total))
@@ -141,7 +143,7 @@ const project = section(home, 'id="deploy"', 'id="uses"');
 const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py');
 const factory = current('src/factory.rs');
 const policies = ['trusted', 'image'].map(dir => JSON.parse(current(dir + '/policy.json')).actions);
-const guide = current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md') + current('docs/FACTORY_WORKFLOWS.md');
+const guide = current('docs/FACTORY_HOWTOS.md') + current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md') + current('docs/FACTORY_WORKFLOWS.md');
 for (const [, action] of project.matchAll(/<code>((?:sandbox|factory)\.[a-z]+)<\/code>/g)) {
   assert(factory.includes('"' + action + '"') && smoke.includes('"' + action + '"')
     && policies.every(actions => actions.includes(action)) && guide.includes(action),
@@ -159,8 +161,9 @@ assert(refund.includes('input: "50 -8"') && refund.includes('expect: "42"') &&
   'Recheck the scripted refund repair and independent acceptance case');
 assert(current('src/factory/docker.rs').includes('--runtime=kata') && guide.includes('kata_runtime_unavailable')
   && current('src/capacity.rs').includes('factory-kata'), 'Recheck Kata and device requirements');
-const extras = [];
+const extras = [...howTos.links];
 const aliases = {
+  'FACTORY_HOWTOS.md': 'how-to recipes sandbox recovery factory.resume --recover Go Node Rust issue draft observability collector isolation',
   'FACTORY_WORKFLOWS.md': 'factory.discover factory.execute factory.event factory.artifacts factory.publish factory.yaml pipeline verified patch repair incident regression private checks signed evidence CycloneDX SBOM GitHub draft PR A2A OpenTelemetry OTLP',
   'FEATURES.md': 'features.json hardware flags limitations CPU RAM container quota cgroup capacity.read queue parallel jobs Debian microVM Kata',
   'OPENSHELL.md': 'agent.sandbox sandbox.run inline_python generate_python sandbox.create sandbox.status sandbox.remove factory.build factory.test OpenShell Docker runtime Python Make test suite repository GitHub',
@@ -212,7 +215,7 @@ ${app}
 }
 `);
 // Check every generated page including metadata, copied text and hidden search entries.
-for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','console/demo.js','app.js']) {
+for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','console/demo.js','app.js',...howTos.files]) {
   const page = readFileSync(join('dist', path), 'utf8');
   const pinned = page.replace(/\sd="[^"]+"/g, '').match(/\bv\d+\.\d+\b|(?<![\w.])\d+\.\d+\.\d+(?![\w.])|\b[a-f0-9]{40}\b|\/releases\/tag\/|\/commit\//i);
   assert(!/useless_os\/(?:blob|tree)\/(?!main[\/"#])|useless_os\/releases\/(?!latest")/.test(page),
@@ -227,4 +230,4 @@ for (const path of ['index.html','skills/index.html','story/index.html','console
     assert(anchors.includes(fragment), 'Check guide link ' + target + '#' + fragment);
   }
 }
-console.log('Indexed', docs.length, 'guides. Built guided Talk, Factory and Files views with sample jobs and both reference cases.');
+console.log('Built', howTos.files.length, 'how-to pages. Indexed', docs.length, 'guides. Built guided Talk, Factory and Files views with sample jobs and both reference cases.');

@@ -40,6 +40,14 @@ Reuse `.feature-pair`. Pair a short `.feature-copy` introduction with one workin
 
 Draw original SVGs with round joins, round caps and a dark outline. Start with a 480 × 270 viewBox and a 4-unit stroke for a large machine, or a 144 × 132 viewBox and a 3.4-unit stroke for a small object. Use one readable silhouette, a slight tilt, cream highlights, orange or green fills and just enough expression to make the object feel alive. See [board.svg](public/assets/board.svg), [server.svg](public/assets/server.svg) and [bridge.svg](public/assets/bridge.svg). Navigation symbols share [menu.svg](public/assets/menu.svg). Keep accompanying labels visible.
 
+## Write a factory how-to
+
+Keep the instructions in `docs/FACTORY_HOWTOS.md` in the Useless OS repository. The build generates [the directory](https://useless-os.github.io/how-to/), a page per task and search results on the homepage. Add a stable route, matching title, category, drawing and example to `how-to/build.mjs`. Keep examples separate from live status. Label what requires a model, credentials, a device change or an external write.
+
+Use a short task title and one paragraph describing the outcome. Give the reader three descriptive steps. Use one paragraph per line with blank lines between blocks. Follow the existing fenced blocks for terminal commands, resident requests and pipeline settings. End with `> Check` and `> Stop` paragraphs naming actual states or errors. Link to the exact setup or recovery section. Run the command from a clean checkout or mark the external validation as pending.
+
+Keep the field book illustration, paper background, warm accent and high-contrast code samples. Copy exactly what appears in a block. All content, numbered steps and links must work without JavaScript. Keep snippets readable at phone width with no page-level horizontal scrolling. Test the directory and every chapter using the README commands.
+
 ## Interaction and accessibility
 
 - Use links for destinations and buttons for changes on the page. Give icon-only controls accessible names. Supply alt text where a picture explains something. Mark redundant decorations `aria-hidden="true"`.

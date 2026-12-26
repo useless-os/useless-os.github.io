@@ -1,0 +1,48 @@
+'use strict';
+const filters = document.querySelector('.filters');
+if (filters) {
+  filters.hidden = false;
+  const controls = filters.querySelectorAll('button');
+  const links = document.querySelectorAll('[data-category]');
+  for (const control of controls) control.addEventListener('click', () => {
+    const choice = control.dataset.filter;
+    let total = 0;
+    for (const other of controls) other.setAttribute('aria-pressed', String(other === control));
+    for (const link of links) {
+      link.hidden = choice !== 'All' && choice !== link.dataset.category;
+      if (!link.hidden) total++;
+    }
+    filters.querySelector('[role=status]').textContent = total + ' guides';
+  });
+}
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const code = button.closest('.snippet').querySelector('code');
+  let timer;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copied ✓';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(code);
+      button.textContent = 'Selected · copy manually';
+    }
+    timer = setTimeout(() => { button.textContent = 'Copy'; }, 3000);
+  });
+}
+const links = [...document.querySelectorAll('aside nav a')];
+if (links.length) {
+  const sections = links.map(a => document.querySelector(a.hash));
+  function track() {
+    let index = 0;
+    sections.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight * .34) index = i; });
+    links.forEach((a,i) => {
+      if (i === index) a.setAttribute('aria-current','step');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll',track,{passive:true});
+  track();
+}
