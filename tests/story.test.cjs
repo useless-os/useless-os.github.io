@@ -52,7 +52,7 @@ test('both public pages lead to the story and all local return links resolve', t
       continue;
     }
     if (url.origin !== origin) {
-      assert.match(url.href,/^https:\/\/github\.com\/rpgeeganage\/useless_os(?:$|\/blob\/v0\.1\.2\/|\/releases\/tag\/v0\.1\.2$)/);
+      assert.match(url.href,/^https:\/\/github\.com\/rpgeeganage\/useless_os(?:$|\/blob\/main\/|\/releases\/latest$)/);
     } else if (url.pathname !== '/LICENSE.txt') {
       const target = routes.get(url.pathname);
       assert.ok(target,anchor.href);

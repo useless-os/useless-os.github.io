@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 268" fill="none" stroke="#231b17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" stroke="none" fill="#cd905c"/></pattern>
+  </defs>
+  <ellipse cx="288" cy="132" rx="247" ry="115" fill="url(#dots)" stroke="none" opacity=".45"/>
+  <path d="M16 232q105-14 209 0-92 17-209 0Zm333-3q116-17 221 1-102 20-221-1Z" stroke="none" fill="#e8be87"/>
+  <path d="M175 157c45 95 79-15 114-15s39 73 110 14" stroke-width="13"/>
+  <path d="M175 155c45 95 79-15 114-15s39 73 110 14" stroke="#fff6dd" stroke-width="4"/>
+  <!-- The Gateway and its two pincers. -->
+  <g transform="rotate(-5 119 151)">
+    <path d="M83 175c-10 12-25 17-28 39m30-33-5 40m59-42q21 8 24 42m-45-37 7 40M76 153 43 116m100 29 42-39" stroke-width="15"/>
+    <path d="M83 175c-10 12-25 17-28 39m30-33-5 40m59-42q21 8 24 42m-45-37 7 40M76 153 43 116m100 29 42-39" stroke="#ff8b44" stroke-width="7"/>
+    <path fill="#f4712d" d="M45 220q8-24 19-5l-1 6H45Zm25 6q9-27 19-5l-1 5Zm64 3q-3-26-19-12v11Zm39-3q-3-26-20-12v11Z"/>
+    <path fill="#ff8140" d="M39 127C5 119 7 77 28 65l9 24 17-18c20 24 16 51-15 56Zm141-11c-25-9-29-39-5-58l10 23 16-20c18 25 10 53-21 55Z"/>
+    <path d="M25 102q0 7 9 11m133-24q1 8 9 13" stroke="#ffc079" stroke-width="6"/>
+    <path d="m110 110 9-40" stroke-width="6"/>
+    <circle cx="120" cy="66" r="10" fill="#ff8542"/><circle cx="118" cy="63" r="3.5" stroke="none" fill="#fff3ce"/>
+    <rect x="46" y="102" width="128" height="87" rx="34" fill="#d95620"/>
+    <rect x="47" y="96" width="126" height="85" rx="35" fill="#ff8b46"/>
+    <path d="M64 115q5-9 22-10" stroke="#ffd38e" stroke-width="6"/>
+    <rect x="66" y="116" width="97" height="48" rx="21" fill="#271e1c"/>
+    <path d="M93 132v11m45-11v11" stroke="#fff4d6" stroke-width="8"/>
+    <path d="M108 145q7 8 14 0" stroke="#fff4d6"/>
+    <path d="m79 146 6 1m59 0 6-1" stroke="#ff9755"/>
+    <path d="m87 56-10-16m26 5-1-15m41 38 15-10"/>
+  </g>
+  <!-- A policy check between the two ends of the cable. -->
+  <g transform="rotate(6 289 126)">
+    <path d="M243 101q24 0 45-17 22 15 47 16-1 67-47 86-44-21-45-85Z" fill="#2b211b"/>
+    <path d="M239 96q24 0 45-17 22 15 47 16-1 67-47 86-44-21-45-85Z" fill="#98e9ac"/>
+    <path d="M250 106q19-4 34-15 16 12 35 14-2 43-35 64-30-19-34-63Z" stroke-width="2.5"/>
+    <path d="m268 128 12 12 22-26" stroke-width="7"/>
+  </g>
+  <!-- Debian computer. -->
+  <g transform="rotate(4 467 138)">
+    <path d="M369 92q0-37 31-37l111-5q23-1 32 17 9 12 9 42l-2 78-30 27H386Z" fill="#e9b67e"/>
+    <path d="M538 104v37m-10-35v36m-10-36v36"/>
+    <path d="M363 86q0-20 20-20h112q22 0 22 21v90q0 21-18 21H385q-21 0-21-21Z" fill="#fff1d5"/>
+    <rect x="377" y="80" width="126" height="90" rx="16" fill="#241e1b"/>
+    <path d="m396 108 14 13-14 12m25 0h16m15 0h31" stroke="#95efaf" stroke-width="7"/>
+    <path d="m383 184 21 1m6 0h10"/>
+    <circle cx="492" cy="184" r="5" fill="#8deaab" stroke-width="2.5"/>
+    <path d="m366 196-23 18v13h158l47-27v-14l-35 9Z" fill="#e5ad72"/>
+    <path d="m367 191-24 23 158 1 18-21Z" fill="#fff3d8"/>
+    <path d="M370 201h7m6 0h7m6 0h7m6 0h7m6 0h7m6 0h7m6 0h7m6 0h7m-109 7h13m6 0h58m7 0h15m6 0h8" stroke-width="4.5"/>
+    <path fill="#ff813e" d="m484 198-6 10 17 1 6-11Z" stroke-width="2.5"/>
+    <path d="M386 55q31-30 23-44l67 5-2 13q-5 13-25 27Z" fill="#fff9ed"/>
+    <path d="m425 24 34 3m-39 6 25 3m-30 6 15 1" stroke-width="3"/>
+  </g>
+  <path fill="#ff8c43" d="M260 17q2 20 16 22-15 3-16 21-3-18-18-21 15-1 18-22Zm294 18q2 12 12 16-11 1-12 14-3-13-11-14 10-4 11-16Z" stroke-width="3"/>
+  <path d="m326 46 13-20m-1 36 17-5M11 154l14 4m-13 20 15-7m225 46-5 13m-11-19-11 8" stroke-width="3.5"/>
+</svg>

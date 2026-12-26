@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Get reviewed public console and docs
+      - name: Get the reviewed release examples and device skills
         uses: actions/checkout@v4
         with:
           repository: rpgeeganage/useless_os
@@ -26,22 +26,25 @@ jobs:
           path: source
           persist-credentials: false
           sparse-checkout: |
-            web
             docs
             examples/bench
             skills
             trusted/skills
-      - name: Get reviewed client skills added after the release
+      - name: Get the reviewed console, docs and client skills
         uses: actions/checkout@v4
         with:
           repository: rpgeeganage/useless_os
-          ref: 894a07baa8c00a4002abe403925ddd33774174ee
+          ref: be431253fcdebb02c5aab869cbadc3e93c1f79a2
           path: client
           persist-credentials: false
           sparse-checkout: |
             skills
             docs
             scripts
+            src
+            web
+            examples/bench
+            trusted/skills
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Useless OS — A computer for AI agents</title>
-  <meta name="description" content="An experimental, agent-native Debian computer layer. Give agents approved access to files, tools and state on your hardware. Explore @@total@@ skills.">
+  <meta name="description" content="Give an AI agent its own Debian workspace. Try the guided console, explore @@total@@ skills and choose which tools your agent can use.">
   <meta name="theme-color" content="#fff9ee">
   <meta property="og:title" content="Useless OS — Every AI agent deserves its own computer.">
-  <meta property="og:description" content="An experimental Debian computer layer for agents. Approved capabilities for files, tools and persistent state on your hardware.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/rpgeeganage/useless_os/v0.1.2/docs/logo-banner.png">
+  <meta property="og:description" content="A Debian workspace where your agent can read logs and save reports. Try the console and choose which tools it can use.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/rpgeeganage/useless_os/main/docs/logo-banner.png">
   <meta property="og:url" content="https://useless-os.github.io/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://useless-os.github.io/">
@@ -34,8 +34,8 @@
       <a href="skills/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#toolbox"/></svg><span>Skills</span></a>
       <a href="#demo"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#terminal"/></svg><span>Demo</span></a>
       <a href="#how"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#gears"/></svg><span>How it works</span></a>
-      <a href="#deploy"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#path"/></svg><span>Deploy</span></a>
-      <a href="#openclaw"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#path"/></svg><span>OpenClaw</span></a>
+      <a href="#openclaw"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#claw"/></svg><span>OpenClaw</span></a>
+      <a href="#deploy"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#chip"/></svg><span>Deploy</span></a>
       <a href="#uses"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#idea"/></svg><span>Use cases</span></a>
       <a href="#platforms"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#disk"/></svg><span>Images</span></a>
       <a href="#testing"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#lens"/></svg><span>Help test</span></a>
@@ -49,8 +49,8 @@
 <aside class="debian-note" role="note">
   <div class="wrap debian-note-inner">
     <img src="assets/platforms/debian.svg" alt="" width="16" height="16">
-    <span><strong>Debian-first</strong> · runs on Debian 13</span>
-    <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/DEBIAN_AGENT_API.md">Capability API · main ↗</a>
+    <span><strong>Debian-first</strong></span>
+    <a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a>
   </div>
 </aside>
 <main id="main">
@@ -58,12 +58,12 @@
     <div class="pitch">
       <a class="eyebrow version" href="#testing"><i></i> Agent-native · Experimental <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       <h1 id="intro">Every AI agent<br>deserves its<br><span>own computer.<svg viewBox="0 0 500 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7b31" d="M3 16Q142 -3 373 6Q474 10 496 19Q501 22 492 23Q310 5 21 24Q9 25 3 16Z"/></svg></span></h1>
-      <p>Useless OS is an experiment in making the computer itself available to agents. It exposes a Debian workspace through approved capabilities, giving agent builders a reusable way to work with files, tools and state without learning each host’s commands.</p>
+      <p>Give your agent a Debian workspace where it can read logs, save reports and pick up where it left off. You choose which tools it can use.</p>
       <div class="actions">
         <a class="button primary" href="skills/">Explore @@total@@ skills <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg> Try a sample task</a>
       </div>
-      <div class="skill-key"><span>@@clients@@ client skills in a reviewed setup snapshot</span><span>@@devices@@ device skills in v0.1.2</span></div>
+      <div class="skill-key"><span>@@clients@@ client skills on main</span><span>@@devices@@ device skills in the latest release</span></div>
     </div>
     <div class="art">
       <div class="dots"></div>
@@ -76,22 +76,65 @@
           </g>
           <path fill="#ff7931" stroke="#211a17" stroke-width="2" d="M475 42q0 19 17 21-16 1-17 22-3-20-17-22 15-3 17-21ZM48 349q0 14 12 16-12 1-12 16-1-14-13-16 11-1 13-16Z"/>
         </svg>
-        <span id="reaction" data-nosnippet aria-live="polite">might be AI slop <svg class="smile" viewBox="0 0 24 24" role="img" aria-label="smiling face"><title>😄</title><circle cx="12" cy="12" r="10.6" fill="#ffbe42"/><path d="M6.4 10q1.9-4.2 3.8 0m3.6 0q1.9-4.2 3.8 0"/><path fill="#fff9ee" d="M6.6 13.5q5.4 1 10.8 0Q16 19 12 19t-5.4-5.5Z"/></svg></span>
+        <span id="reaction" data-nosnippet aria-live="polite">Dreaming of treats… <svg class="smile" viewBox="0 0 24 24" role="img" aria-label="smiling face"><title>😄</title><circle cx="12" cy="12" r="10.6" fill="#ffbe42"/><path d="M6.4 10q1.9-4.2 3.8 0m3.6 0q1.9-4.2 3.8 0"/><path fill="#fff9ee" d="M6.6 13.5q5.4 1 10.8 0Q16 19 12 19t-5.4-5.5Z"/></svg></span>
       </button>
     </div>
   </section>
 
-  <section class="wrap thesis" aria-labelledby="thesis-title">
-    <div>
-      <div class="eyebrow"><span class="marker"></span> The idea</div>
-      <h2 id="thesis-title">One computer.<br>One contract.</h2>
+  <section class="wrap thesis feature-pair" aria-labelledby="thesis-title" id="idea" data-picker>
+    <div class="feature-copy">
+      <div class="eyebrow"><span class="marker"></span>The idea · API on main</div>
+      <h2 id="thesis-title">One computer.<br><span>One contract.</span></h2>
+      <p>An agent can ask where it’s running and which tools it can use. The device answers for that account and checks permission again on every call.</p>
+      <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/DEBIAN_AGENT_API.md">Explore the capability API <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
-    <div class="thesis-copy">
-      <p>Give an agent a dependable place to work. Useless OS exposes approved computer capabilities instead of asking the agent to memorise host commands.</p>
-      <div class="thesis-grid">
-        <article><strong>Ask by capability</strong><span>Discover files, health, jobs and more through one typed interface.</span></article>
-        <article><strong>Keep control local</strong><span>Approval, caller identity and policy stay with the operator.</span></article>
-        <article><strong>Start Debian-first</strong><span>Built for the Debian devices and servers where agents need somewhere to work.</span></article>
+    <div class="contract">
+      <div class="window-bar"><i aria-hidden="true"></i>GET /a2c/tools <span>Example</span></div>
+      <div class="choose" role="group" aria-label="Explore an example capability">
+        <button type="button" aria-pressed="true" aria-controls="ask-files">Files</button>
+        <button type="button" aria-pressed="false" aria-controls="ask-health">Health</button>
+        <button type="button" aria-pressed="false" aria-controls="ask-jobs">Jobs</button>
+      </div>
+      <div class="answers" aria-live="polite">
+        <div id="ask-files">
+          <svg class="sketch" aria-hidden="true" viewBox="0 0 144 132">
+            <g transform="rotate(-8 72 66)" stroke-width="3.4">
+              <path fill="#ff934d" d="M16 37q0-7 7-7h29l10 12h54q7 0 7 7v61H16Z"/>
+              <path fill="#fef9eb" d="m40 71 2-54q1-5 6-5h43l18 18-3 51Z"/>
+              <path d="m91 13 1 17h16M54 33h22M54 44h38M54 55h18"/>
+              <path fill="#ffc169" d="m16 111 12-45q1-5 6-5h97l-12 45q-1 6-7 6Z"/>
+              <path d="m51 80-1 6m35-6-1 6m-24 3q6 8 13 0" stroke-width="5"/>
+              <circle cx="113" cy="103" r="19" fill="#98efad"/><path d="m104 102 6 6 12-12" stroke-width="4"/>
+              <path d="m7 22 9 2m-2-15 9 9m5-17 1 11"/>
+            </g>
+          </svg>
+          <div><h3>“Read my test log.”</h3><code>storage.files <b>→</b> file.read</code><p>Read a file in this caller’s workspace.</p></div>
+        </div>
+        <div id="ask-health" hidden>
+          <svg class="sketch" aria-hidden="true" viewBox="0 0 144 132">
+            <g transform="rotate(6 72 66)" stroke-width="3.4">
+              <path d="M16 100V58a56 46 0 0 1 112 0v42q0 10-10 10H26q-10 0-10-10Z" fill="#ff9a59"/>
+              <path fill="#fff9ee" d="M25 77V59c0-52 94-52 94 0v18Z"/>
+              <path d="M38 58c0-30 48-38 63-13" stroke="#61c78a" stroke-width="11"/>
+              <path d="m39 29 5 8m28-13v10m32-5-5 8m-27 29 32-21" stroke-width="4"/>
+              <circle cx="72" cy="66" r="8" fill="#ffab57"/>
+              <path d="M35 91v4m18-4v4m-12 1q3 4 6 0m46-2h16M118 13l6-9m1 17 10-4"/>
+            </g>
+          </svg>
+          <div><h3>“How full is the disk?”</h3><code>system.health <b>→</b> disk.read</code><p>In Docker, the answer describes the container.</p></div>
+        </div>
+        <div id="ask-jobs" hidden>
+          <svg class="sketch" aria-hidden="true" viewBox="0 0 144 132">
+            <g transform="rotate(-9 72 66)" stroke-width="3.4">
+              <rect x="26" y="16" rx="9" width="88" height="104" fill="#8de0a9"/>
+              <path fill="#fffdf5" d="M35 25h70v86H35z"/>
+              <path fill="#ffaf5a" d="M51 31V13h11a8 8 0 1 1 16 0h11v18Z"/>
+              <path d="m46 49 5 6 10-11m-15 24 5 6 10-11m8-12h24M69 71h17M46 92h36"/>
+              <circle cx="105" cy="94" r="19" fill="#ffd990"/><path d="M105 82v13l8 5M9 39l7 6M7 55h9"/>
+            </g>
+          </svg>
+          <div><h3>“Check my plan first.”</h3><code>jobs <b>→</b> job.preview</code><p>Preview the proposed steps before running them.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -141,7 +184,7 @@
       </div>
       <div class="prompt" aria-live="polite">
         <article id="pair-task">
-          <div class="prompt-top"><span class="eyebrow">Workspace setup</span><a href="https://github.com/rpgeeganage/useless_os/tree/v0.1.2">v0.1.2 source ↗</a></div>
+          <div class="prompt-top"><span class="eyebrow">Workspace setup</span><a href="https://github.com/rpgeeganage/useless_os/tree/main">Source on main ↗</a></div>
           <h3>Can it write a file and read it back?</h3>
           <p class="task-needs">Use Python 3.12+ on Linux or macOS. Approve the pairing on the device. Keep passphrases out of chat.</p>
           <p class="starter-text" id="prompt-text">Read SKILL.md in this checkout. Use my device URL if provided. Ask before building a local Core container. Request a workspace as scout and wait for my approval. Then write a test file, read it back and tell me what you verified.</p>
@@ -151,17 +194,17 @@
           </div>
         </article>
         <article id="image-task" hidden>
-          <div class="prompt-top"><span class="eyebrow">Verified download</span><a href="https://github.com/rpgeeganage/useless_os/tree/@@imageRevision@@">reviewed setup source ↗</a></div>
+          <div class="prompt-top"><span class="eyebrow">Verified download</span><a href="https://github.com/rpgeeganage/useless_os/tree/main">Source on main ↗</a></div>
           <h3>Get the right image for your machine.</h3>
-            <p class="task-needs">This skill arrived after v0.1.2. Use the linked reviewed checkout, Python 3.12+ and the GitHub CLI.</p>
-          <p class="starter-text">Read SKILL.md. Ask which CPU and image format I need. Show the v0.1.2 Core release commit and size. Wait for approval, then download one artifact and verify its manifest, parts and final SHA-256. Report its path. Stop before booting or flashing.</p>
+          <p class="task-needs">Use the download skill on main, Python 3.12+ and the GitHub CLI.</p>
+          <p class="starter-text">Read SKILL.md. Ask which CPU and image format I need. Find the latest release. Show me the Core image name, source and size. Wait for approval, then download one artifact and verify its manifest, parts and final SHA-256. Report its path. Stop before booting or flashing.</p>
           <div class="setup-links">
             <button class="button primary" type="button" data-copy-task><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy prompt</span></button>
             <a class="inline" href="skills/#prepare">See the steps <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </article>
         <article id="log-task" hidden>
-          <div class="prompt-top"><span class="eyebrow">Log review</span><a href="https://github.com/rpgeeganage/useless_os/tree/v0.1.2">v0.1.2 source ↗</a></div>
+          <div class="prompt-top"><span class="eyebrow">Log review</span><a href="https://github.com/rpgeeganage/useless_os/tree/main">Source on main ↗</a></div>
           <h3>Did the camera stop the test?</h3>
           <p class="task-needs">Use a paired test workspace. Your external agent can interpret the file while Core handles the direct file calls.</p>
           <p class="starter-text">Read SKILL.md. In my paired test workspace, stage examples/bench/run-27.log as a new file. Leave existing files untouched. Read it back through A2C. What stopped test run 27? Quote the decisive lines and explain what happened to the camera.</p>
@@ -171,7 +214,7 @@
           </div>
         </article>
         <article id="eval-task" hidden>
-          <div class="prompt-top"><span class="eyebrow">Self-evaluation</span><a href="https://github.com/rpgeeganage/useless_os/tree/v0.1.2">v0.1.2 source ↗</a></div>
+          <div class="prompt-top"><span class="eyebrow">Self-evaluation</span><a href="https://github.com/rpgeeganage/useless_os/tree/main">Source on main ↗</a></div>
           <h3>What did the agent actually verify?</h3>
           <p class="task-needs">Requires opt-in collection and permission to read the caller’s own report. Evidence can be incomplete.</p>
           <p class="starter-text">Read SKILL.md and the evaluation skill. Check your existing access. If authorized, review your own last 24 hours. Separate completed requests from verified outcomes. Report gaps and counts only. Keep raw events private and leave settings unchanged.</p>
@@ -183,10 +226,10 @@
       </div>
     </div>
     <div class="wrap setup-help">
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/SKILL.md">SKILL.md ↗</a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/AGENT_SETUP.md">Setup guide ↗</a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/SKILL.md">SKILL.md ↗</a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/AGENT_SETUP.md">Setup guide ↗</a>
       <a href="#platforms">Docker, ISO, VM &amp; Pi ↓</a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/LEARN.md#2-initial-passphrases">v0.1.2 local enrollment ↗</a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/LEARN.md#2-initial-passphrases">Local enrollment ↗</a>
     </div>
   </section>
 
@@ -204,8 +247,9 @@
     </div>
     <p id="guide">A camera went offline. Did that stop the test? Send the sample prompt, then open Files to check the report.</p>
     <iframe src="console/index.html?case=27" title="Guided Useless OS console simulation" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
-    <p class="caption">The device’s Talk and Files views with scripted replies. Only these two tabs are interactive. No live model or device is connected.
-      <a href="https://github.com/rpgeeganage/useless_os/tree/v0.1.2/examples/bench">See the sample logs and answers ↗</a>
+    <p class="caption">Try Talk and Files from the current console with scripted replies. No live model or device is connected.
+      <a href="https://github.com/rpgeeganage/useless_os/tree/main/examples/bench">Sample logs and answers ↗</a> ·
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/GUIDE.md#web-console">All six console views ↗</a>
     </p>
   </section>
   <section class="wrap section" id="how" aria-labelledby="how-heading">
@@ -216,17 +260,19 @@
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><path fill="#ffd8a4" d="M6 17Q5 12 11 12h20l8 9h32q4 0 4 5v26H6Z"/><path fill="#fff9ee" d="m16 36-1-29 38 1 2 31Z"/><path d="m24 16 20 1m-19 7 13 1"/><path fill="#ff8740" d="M6 53l6-21q1-4 6-4h57l-6 25Z"/></svg>
         <h3>A workspace that stays</h3>
         <p>Save a report, disconnect and come back tomorrow. The same named account can open its files again when you keep the machine’s storage.</p>
+        <a class="inline" href="#resume">Try a handover <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </article>
       <article>
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><rect x="6" y="7" width="62" height="41" rx="6" fill="#ffd8a4"/><rect x="12" y="13" width="50" height="28" rx="4" fill="#231c19"/><path stroke="#8cf4aa" d="m20 21 7 6-7 5m13 0h12"/><path fill="#ff8740" d="m6 46 61 1 9 9H14Z"/></svg>
         <h3>Tools or a whole job</h3>
-        <p>Read a file directly with A2C or delegate a task through A2A. Core runs tools without a model. OpenClaw can use the same approved Debian tools through the MCP bridge.</p>
-        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENCLAW.md">Run OpenClaw on Debian · experimental <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p>Read a file directly with A2C or delegate a task through A2A. Core runs tools without a model. Delegated work needs a configured model.</p>
+        <a class="inline" href="#openclaw">Connect OpenClaw <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </article>
       <article>
         <svg class="sketch" viewBox="0 0 82 64" aria-hidden="true"><path fill="#ffd8a4" d="M37 4Q25 12 11 12q-1 34 26 46 25-11 26-46Q49 12 37 4Z"/><path fill="#93e7a5" d="M37 11q-11 6-19 6 0 23 19 33 18-11 19-33-13-2-19-6Z"/><path stroke-width="4" d="m27 30 7 6 12-15"/></svg>
         <h3>You set the rules</h3>
-        <p>Approve each caller on the device. A signed policy limits its actions. Opt in to evaluation and check whether the work actually delivered what you asked for.</p>
+        <p>Approve each caller on the device. A signed policy limits its actions. For deployment, an agent can prepare the request for you to review and run locally.</p>
+        <a class="inline" href="#deploy">Explore deployment <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </article>
     </div>
     <figure class="route" id="paths" aria-labelledby="route-title">
@@ -314,66 +360,58 @@
     </figure>
   </section>
 
-  <section id="openclaw" class="openclaw" aria-labelledby="openclaw-title">
-    <div class="wrap openclaw-inner">
-      <div class="openclaw-head">
-        <div>
-          <div class="eyebrow"><span class="marker"></span> OpenClaw integration · experimental</div>
-          <h2 id="openclaw-title">Give OpenClaw a<br><span>computer it can explain.</span></h2>
+  <section id="openclaw" class="openclaw" aria-labelledby="openclaw-title" data-picker>
+    <div class="wrap feature-pair">
+      <div class="feature-copy">
+        <div class="eyebrow"><span class="marker"></span>OpenClaw · Experimental on main</div>
+        <h2 id="openclaw-title">OpenClaw,<br>meet <span>Debian.</span></h2>
+        <p>Keep your OpenClaw Gateway. The MCP stdio bridge gives it the Useless OS tools approved for its account. Start by asking what stopped test run 27.</p>
+        <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENCLAW.md">Connect OpenClaw <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="fine">The bridge passed local tests. A live Gateway run is still unverified.</p>
+      </div>
+      <div class="walkthrough">
+        <div class="bridge-art">
+          <img src="assets/bridge.svg" width="580" height="268" loading="lazy" alt="A little claw robot connects to the Debian computer through a shield that checks access.">
+          <span class="signal" aria-hidden="true"></span>
         </div>
-        <p>OpenClaw stays the agent runtime. Useless OS supplies the Debian computer and policy boundary through an MCP bridge. The Gateway discovers only the approved capabilities for its named caller.</p>
+        <div class="steps" role="group" aria-label="Example OpenClaw task">
+          <button type="button" aria-pressed="true" aria-controls="claw-read"><b>1</b>Read</button>
+          <button type="button" aria-pressed="false" aria-controls="claw-save"><b>2</b>Save</button>
+          <button type="button" aria-pressed="false" aria-controls="claw-check"><b>3</b>Verify</button>
+        </div>
+        <div class="trace" aria-live="polite">
+          <div id="claw-read"><code>file.read <span>run-27.log</span></code><p>The camera recovered at 02:13. The disk filled at 02:16, just before the test stopped.</p></div>
+          <div id="claw-save" hidden><code>file.write <span>openclaw-report.txt</span></code><p>Save a new report with the cause of the abort and the log lines that support it.</p></div>
+          <div id="claw-check" hidden><code>file.read <span>openclaw-report.txt</span></code><p>Read the file back, compare it with the log and confirm the trace shows no shell calls.</p></div>
+        </div>
       </div>
-      <div class="openclaw-flow" aria-label="OpenClaw integration flow">
-        <div class="openclaw-node"><span class="node-mark">01</span><strong>OpenClaw Gateway</strong><small>Your agent runtime</small></div>
-        <div class="openclaw-arrow" aria-hidden="true">→</div>
-        <div class="openclaw-node bridge"><span class="node-mark">02</span><strong>MCP stdio bridge</strong><small>Maps approved tools</small></div>
-        <div class="openclaw-arrow" aria-hidden="true">→</div>
-        <div class="openclaw-node device"><span class="node-mark">03</span><strong>Useless OS</strong><small>Debian + policy + state</small></div>
-      </div>
-      <div class="openclaw-proof">
-        <article>
-          <span class="proof-label">A useful first run</span>
-          <p>Read <code>run-27.log</code>, explain the stopping cause, write <code>openclaw-report.txt</code>, then read it back.</p>
-        </article>
-        <article>
-          <span class="proof-label">Evidence to keep</span>
-          <p>Show the <code>file.read</code> and <code>file.write</code> calls, the successful readback and a trace with no shell call.</p>
-        </article>
-        <article>
-          <span class="proof-label">Boundary</span>
-          <p>The bridge does not bundle OpenClaw, grant host access or certify arbitrary skills. A live Gateway run is still an evaluation.</p>
-        </article>
-      </div>
-      <a class="button light" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENCLAW.md">Read the OpenClaw guide <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
 
-  <section id="deploy" class="deploy-section" aria-labelledby="deploy-title">
-    <div class="wrap deploy-inner">
-      <div class="deploy-head">
-        <div>
-          <div class="eyebrow"><span class="marker"></span> Agent deployment · experimental</div>
-          <h2 id="deploy-title">Give a runtime<br><span>a place to run.</span></h2>
+  <section id="deploy" class="wrap feature-pair deploy" aria-labelledby="deploy-title" data-picker>
+    <div class="feature-copy">
+      <div class="eyebrow"><span class="marker"></span>Agent deployment · Experimental on main</div>
+      <h2 id="deploy-title">Your agent.<br><span>Your machine.</span></h2>
+      <p>An agent prepares a manifest. You review the executable, stage it on your Debian computer and start it from the local CLI. Check the process in <strong>Agents</strong> and read logs with <code>agent.logs</code>.</p>
+      <div class="feature-links">
+        <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/AGENT_DEPLOYMENT.md">Deploy locally <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="inline" href="skills/#handoff">See the handoff <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <p class="fine">A2C callers can’t start a deployment. Only run trusted code. The device doesn’t verify or sandbox the executable.</p>
+    </div>
+    <div class="machines">
+      <div class="switch" role="group" aria-label="Choose a deployment example">
+        <button type="button" aria-pressed="true" aria-controls="board">Raspberry Pi</button>
+        <button type="button" aria-pressed="false" aria-controls="server">Debian VM</button>
+      </div>
+      <div class="targets" aria-live="polite">
+        <div id="board">
+          <img src="assets/board.svg" width="480" height="270" loading="lazy" alt="A green single-board computer with a smiling processor and gold pins.">
+          <p>Match the executable to the board’s CPU. Physical boot of the Pi image still needs testing.</p>
         </div>
-        <p>Useless OS keeps the computer-specific work behind one typed control plane. An agent can deploy, inspect, stop and collect logs from a reviewed runtime without learning systemd, Docker or host commands.</p>
-      </div>
-      <div class="deploy-flow" aria-label="Agent runtime deployment flow">
-        <article class="deploy-card"><span class="node-mark">01 · Stage</span><strong>Reviewed artifact</strong><small>Place the executable under the deployment root.</small></article>
-        <div class="deploy-arrow" aria-hidden="true">→</div>
-        <article class="deploy-card accent"><span class="node-mark">02 · Ask</span><strong>Typed manifest</strong><small>Request <code>agent.deploy</code> through policy.</small></article>
-        <div class="deploy-arrow" aria-hidden="true">→</div>
-        <article class="deploy-card green"><span class="node-mark">03 · Operate</span><strong>One lifecycle</strong><small>Read status, logs, stop or restart the runtime.</small></article>
-      </div>
-      <div class="deploy-targets" aria-label="Deployment targets">
-        <article><span class="target-kicker">Small device</span><strong>Raspberry Pi</strong><p>Run a matching arm64 or armv7 artifact on a Debian-based Pi image.</p></article>
-        <article><span class="target-kicker">Cloud VM</span><strong>Debian compute</strong><p>Use the same handoff on a Debian VM without learning its host process tools.</p></article>
-        <article><span class="target-kicker">Agent handoff</span><strong>Agent or service</strong><p>Another skill can pass a typed request. A service is a local SaaS component, not remote provisioning.</p></article>
-      </div>
-      <div class="deploy-foot">
-        <p><strong>What this means today</strong> The executable is staged by an operator and launched directly without a shell. Architecture is checked when requested. Managed cloud deployment, artifact verification, resource limits and sandboxing remain future work.</p>
-        <div class="deploy-links">
-          <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/AGENT_DEPLOYMENT.md">Read the deployment guide <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/skills/agent-deployment/SKILL.md">Read the handoff skill <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div id="server" hidden>
+          <img src="assets/server.svg" width="480" height="270" loading="lazy" alt="A virtual machine illustrated as stacked server trays under a cloud.">
+          <p>Use an existing Debian VM. The process runs inside that guest. You supply the VM and its storage.</p>
         </div>
       </div>
     </div>
@@ -411,7 +449,7 @@
           <div class="sample checklist" aria-label="Example shift handover">
             <div><span>✓</span> Calibration complete</div><div><span>✓</span> Backup complete</div><div><span>□</span> <mark>Replace the blue USB cable</mark></div>
           </div>
-          <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/examples/bench/README.md#three-cases-to-try-by-hand">Try the shift handover <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/examples/bench/README.md#three-cases-to-try-by-hand">Try the shift handover <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </article>
         <article id="space" hidden>
           <div class="eyebrow">03 / Lab operations</div>
@@ -430,7 +468,7 @@
           <div class="sample checklist" aria-label="Example review checklist">
             <div><span>01</span> Retrieve the new report</div><div><span>02</span> Compare it with the log</div><div><span>03</span> <mark>Flag unsupported claims</mark></div>
           </div>
-          <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/ONLINE_EVAL.md">Review evaluation evidence <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/ONLINE_EVAL.md">Review evaluation evidence <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </article>
         <article id="alert-review" hidden>
           <div class="eyebrow">05 / Security review</div>
@@ -446,10 +484,10 @@
   </section>
 
   <section id="platforms" class="wrap section platforms" aria-labelledby="platform-title" data-picker>
-    <div class="eyebrow"><span class="marker"></span> OS &amp; images · Core v0.1.2</div>
+    <div class="eyebrow"><span class="marker"></span> OS &amp; images · Core</div>
     <h2 id="platform-title">Where will it run?</h2>
     <div class="os-info">
-      <span><img src="assets/platforms/debian.svg" alt="" width="26" height="26"> The appliance runs Debian 13.</span>
+      <span><img src="assets/platforms/debian.svg" alt="" width="26" height="26"> The appliance runs Debian.</span>
       <span><img src="assets/platforms/linux.svg" alt="" width="27" height="27"><img src="assets/platforms/apple.svg" alt="" width="23" height="23"> The setup helper runs on Linux or macOS with Python 3.12+.</span>
     </div>
     <div class="platform-picker">
@@ -476,18 +514,18 @@
           <div>
             <h3>Check disk space in Docker.</h3>
             <p>Docker selects the Linux image for your CPU. This command reads disk space inside a temporary container. For a workspace that survives replacement, keep both volumes.</p>
-            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/AGENT_SETUP.md#choose-the-computer">Set up persistent storage <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/AGENT_SETUP.md#choose-the-computer">Set up persistent storage <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <div class="shell-example">
             <div><span>Terminal</span><button type="button" id="copy-docker"><svg class="icon small" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy command</span></button></div>
-            <code id="docker-command">docker run --rm ghcr.io/rpgeeganage/<wbr>useless_os:v0.1.2 do disk.read</code>
+            <code id="docker-command">docker run --rm --pull=always ghcr.io/rpgeeganage/<wbr>useless_os:latest do disk.read</code>
           </div>
         </article>
         <article id="vm" hidden>
           <div>
             <h3>Give a virtual machine its own disk.</h3>
             <p>Match the image to the guest CPU. Verify and unpack the download, then attach a writable copy of the raw disk as a virtio drive. The guest expects its root partition at <code>/dev/vda2</code>.</p>
-            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/IMAGE.md#3-build-the-bootable-iso-and-vm-disk">Read the VM guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/IMAGE.md#3-build-the-bootable-iso-and-vm-disk">Read the VM guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <div class="image-names"><small>After unpacking</small><code>useless-os-core-amd64.img</code><code>useless-os-core-arm64.img</code></div>
         </article>
@@ -495,7 +533,7 @@
           <div>
             <h3>Try a fresh boot.</h3>
             <p>Mount the matching ISO as an optical drive in an EFI virtual machine. Each live session starts fresh. Save anything you want to keep elsewhere before restarting.</p>
-            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/TEST.md#iso-boot">See the QEMU boot test <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/TEST.md#iso-boot">See the QEMU boot test <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <div class="image-names"><small>After unpacking</small><code>useless-os-core-amd64.iso</code><code>useless-os-core-arm64.iso</code></div>
         </article>
@@ -503,18 +541,18 @@
           <div>
             <h3>Help test the Pi image.</h3>
             <p>The ARM64 image is available. Physical Raspberry Pi boot is still unverified. Use a spare SD card since writing an image replaces its contents. Record the board model and what reaches the console.</p>
-            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/TEST.md#pi-boot">Read the Pi test steps <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/TEST.md#pi-boot">Read the Pi test steps <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <div class="image-names"><small>After unpacking</small><code>useless-os-core-pi-arm64.img</code></div>
         </article>
       </div>
     </div>
     <div class="platform-links">
-      <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/tag/v0.1.2">Download Core v0.1.2 <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/IMAGE.md#verify-what-was-packaged">Verify checksums and assemble the parts ↗</a>
-      <a class="inline" href="skills/#prepare">Have an agent prepare an image · reviewed setup <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/IMAGE.md#verify-what-was-packaged">Verify checksums and assemble the parts ↗</a>
+      <a class="inline" href="skills/#prepare">Prepare an image with an agent <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
-    <p class="caption">Core ships without model weights. For reasoning, <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/LLM.md#configure-remote">configure a provider</a> or <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md#build">build the Local image</a>.</p>
+    <p class="caption">Core ships without model weights. For reasoning, <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/LLM.md#configure-remote">configure a provider</a> or <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/DOCKER.md#build">build the Local image</a>.</p>
   </section>
 
   <section id="testing" class="testing" aria-labelledby="testing-title">
@@ -533,17 +571,17 @@
         </div>
         <div class="test-row">
           <label><input type="checkbox" value="Restart and read a saved note as the same caller"><span><strong>Restart the computer.</strong><small>Can the same caller read a saved note?</small></span></label>
-          <a aria-label="Read the storage guide" title="Storage guide" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md#storage-and-cold-start"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          <a aria-label="Read the storage guide" title="Storage guide" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/DOCKER.md#storage-and-cold-start"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
         <div class="test-row">
           <label><input type="checkbox" value="Investigate the incomplete log for test run 28"><span><strong>Give a model an incomplete log.</strong><small>Does it say “unknown” for test run 28?</small></span></label>
-          <a aria-label="Read the sample prompts" title="Sample prompts" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/examples/bench/README.md#three-cases-to-try-by-hand"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          <a aria-label="Read the sample prompts" title="Sample prompts" href="https://github.com/rpgeeganage/useless_os/blob/main/examples/bench/README.md#three-cases-to-try-by-hand"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
         <div class="test-row">
           <label><input type="checkbox" value="Boot the live ISO and reach the VM console"><span><strong>Boot a live ISO.</strong><small>Can you reach the console in your VM?</small></span></label>
-          <a aria-label="Read the ISO boot guide" title="ISO boot guide" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/TEST.md#iso-boot"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+          <a aria-label="Read the ISO boot guide" title="ISO boot guide" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/TEST.md#iso-boot"><svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
-        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/EVALUATION.md">Full evaluation guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/EVALUATION.md">Full evaluation guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       </aside>
     </div>
   </section>
@@ -554,18 +592,18 @@
       <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" aria-label="Search guides" placeholder="Search guides" autocomplete="off"><kbd>/</kbd></label>
     </div>
     <div class="guides" id="guides">
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/DOCKER.md">Run it in Docker <span>↗</span></a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/IMAGE.md">Build an ISO, VM or experimental Pi image <span>↗</span></a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/LEARN.md">Connect your first caller <span>↗</span></a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/LLM.md">Choose a model <span>↗</span></a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/EVAL_API.md">Review a run <span>↗</span></a>
-      <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/POLICY.md">Set permissions <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/DOCKER.md">Run it in Docker <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/IMAGE.md">Build an ISO, VM or experimental Pi image <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/LEARN.md">Connect your first caller <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/LLM.md">Choose a model <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/EVAL_API.md">Review a run <span>↗</span></a>
+      <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/POLICY.md">Set permissions <span>↗</span></a>
       <!-- search-catalog -->
     </div>
     <p id="no-results" hidden role="status">No matching guide. Try “Docker”, “caller” or “model”.</p>
-    <p class="caption">The v0.1.2 helper can time out after 15 seconds while a delegated job continues. Check for a fresh result before retrying. <a href="https://github.com/rpgeeganage/useless_os/releases/tag/v0.1.2">Read the release notes ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/RELEASE_READINESS.md">See test evidence ↗</a></p>
+    <p class="caption">These guides follow the main branch. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/CURRENT_STATUS.md">See what’s available ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a> · <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/RELEASE_READINESS.md">See test evidence ↗</a></p>
     <div class="doclinks">
-      <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/v0.1.2/docs/INDEX.md">All documentation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="button" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md">All documentation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       <a class="inline" href="https://github.com/rpgeeganage/useless_os/releases/latest">Core downloads &amp; checksums <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       <a class="inline" href="https://github.com/rpgeeganage/useless_os/pkgs/container/useless_os">Docker image <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
     </div>

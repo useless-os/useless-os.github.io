@@ -19,9 +19,9 @@ function openTab(tab) {
 for (const tab of ['talk', 'files']) {
   get('tab-' + tab).addEventListener('click', () => openTab(tab));
 }
-get('tabs-more').addEventListener('click', () => {
-  const tabs = document.querySelector('.tabs');
-  tabs.scrollLeft = tabs.scrollLeft + 140 >= tabs.scrollWidth - tabs.clientWidth ? 0 : tabs.scrollLeft + 140;
+get('new-messages').addEventListener('click', () => {
+  transcript.scrollTop = transcript.scrollHeight;
+  get('new-messages').hidden = true;
 });
 get('new-thread').addEventListener('click', () => openTab('talk'));
 
@@ -29,11 +29,7 @@ function renderFiles() {
   const items = Array.from(workspace, ([name, value]) => ({name, kind: 'file', size: new Blob([value]).size}));
   get('file-count').textContent = items.length === 1 ? '1 file' : items.length + ' files';
   get('file-list').innerHTML = fileButtons(items, '');
-  if (selectedFile) {
-    paintSource(workspace.get(selectedFile));
-    get('source-log').querySelector('.source-head span').textContent =
-      selectedFile.endsWith('.log') ? 'Source log' : 'File preview';
-  }
+  if (selectedFile) paintSource(workspace.get(selectedFile));
 }
 get('file-list').addEventListener('click', event => {
   const button = event.target.closest('button[data-name]');
@@ -57,6 +53,7 @@ function reset() {
   renderFiles();
   answered = false;
   transcript.replaceChildren();
+  get('new-messages').hidden = true;
   addLine('status', sample
     ? 'Sample log staged. Send the prepared prompt, then check Files.'
     : 'Send the prepared prompt, then open Files to check the saved note.');

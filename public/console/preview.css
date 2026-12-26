@@ -5,7 +5,11 @@
 #prompt[readonly] { cursor: default; }
 #file-list { flex: none; max-height: 32%; }
 .source-lines { overflow-wrap: anywhere; }
-.source-head { text-transform: uppercase; }
+#tabs-more, #mode-note { display: none; }
+@media(max-width:900px) {
+  .tab:disabled { display: none; }
+  .topbar .tabs { margin-right: 0; }
+}
 @media(max-width:550px) {
   .source-lines { padding: 10px; }
   .source-lines li { grid-template-columns: 18px 45px minmax(0,1fr); gap: 6px; font-size: 13px; }

@@ -70,4 +70,15 @@
     <circle cx="9" cy="9" r="6" fill="#ff9b57"/>
     <rect x="32" y="26" width="10" height="10" rx="2" fill="#9de9ac"/>
   </symbol>
+  <symbol id="claw" viewBox="0 0 44 40">
+    <path d="m13 25-6-7m24 7 6-7M11 28l-5 5m27-5 5 5m-20-6-4 9m12-9 4 9"/>
+    <path fill="#ff8c47" d="M8 20Q0 17 4 6l5 6 4-8q7 12-5 16Zm28 0q8-3 4-14l-5 6-4-8q-7 12 5 16Z"/>
+    <rect x="10" y="16" width="24" height="15" rx="7" fill="#ff9654"/>
+    <path d="M17 21v2m10-2v2m-7 2q2 3 4 0"/>
+  </symbol>
+  <symbol id="chip" viewBox="0 0 44 40">
+    <path d="M15 3v34M22 3v34M29 3v34M5 13h34M5 20h34M5 27h34"/>
+    <rect x="9" y="7" width="26" height="26" rx="4" fill="#91e5ae"/>
+    <path fill="#ffb86c" d="M15 13h14v14H15z"/><path d="m19 17 5 3-5 3"/>
+  </symbol>
 </svg>

@@ -6,12 +6,11 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'nod
 import { join } from 'node:path';
 import { buildSkills } from './skills.mjs';
 
-const source = process.argv[2];
-assert(source, 'Run node build.mjs /path/to/useless_os');
+const [source,client] = process.argv.slice(2);
+assert(source && client, 'Run node build.mjs /path/to/release /path/to/main');
+const current = path => readFileSync(join(client, path), 'utf8');
 const read = path => readFileSync(join(source, path), 'utf8');
-const versionLine = read('Cargo.toml').match(/^version\s*=\s*"([^"]+)"/m);
-assert(versionLine, 'Missing Useless OS version');
-const releaseTag = 'v' + versionLine[1];
+const repo = 'https://github.com/rpgeeganage/useless_os/blob/main/';
 const write = (path, text) => writeFileSync(join('dist', path), text);
 const digest = (text, encoding = 'hex') => createHash('sha256').update(text).digest(encoding);
 function inline(tag, text) {
@@ -27,26 +26,33 @@ function section(text, start, end) {
 
 cpSync('public', 'dist', { recursive: true });
 mkdirSync('dist/console', { recursive: true });
-for (const asset of ['app.css', 'logo.svg']) cpSync(join(source, 'web', asset), 'dist/console/' + asset);
-const markup = read('web/index.html');
-const script = read('web/app.js');
+for (const asset of ['app.css', 'logo.svg']) cpSync(join(client, 'web', asset), 'dist/console/' + asset);
+const markup = current('web/index.html');
+const script = current('web/app.js');
 const talk = section(markup, '<div class="shell">', '<div class="panel" data-panel="desktop"')
   .replace(/<form id="secret-form"[\s\S]*?<\/form>/, '')
   .replace('id="prompt"', 'id="prompt" readonly')
   .replace('Tell me what you want', 'Read-only sample prompt')
   .replace('Enter sends · Shift + Enter adds a line', 'Sample prompt · Press Enter or the arrow to send')
   .replace('src="/logo.svg"', 'src="logo.svg"')
-  .replace('Device online', 'Simulation')
   .replace('this device', 'Guided preview')
-  .replace('>LIVE<', '>DEMO<')
-  .replace('Local / Starting', 'Scripted')
-  .replace('Local / Starting', 'Scripted')
-  .replace('>mind<', '>Sample replies<')
-  .replace('>--:-- UTC · mind<', '>Sample prompt · Tap the arrow to send<')
+  .replace('role="status">Connecting', 'role="status">Simulation')
+  .replace('id="profile-flag" hidden>', 'id="profile-flag">DEMO')
+  .replace('id="profile-name">Unknown', 'id="profile-name">Sample')
+  .replace('id="inference-state">Unknown', 'id="inference-state">Scripted')
+  .replace('id="model-name">—', 'id="model-name">None')
+  .replace('id="phone-meta">Connecting', 'id="phone-meta">Scripted demo')
+  .replace('id="phone-foot">--:-- UTC', 'id="phone-foot">Tap the arrow to send')
+  .replace('id="status-text">Connecting', 'id="status-text">Scripted demo')
+  .replace('>Operator<', '>Sample task<')
+  .replace('Operator conversation', 'Sample conversation')
+  .replace('Ask the resident agent…', 'Read-only sample prompt')
   .replace('type="submit" id="send" aria-label="Send"', 'type="button" id="send" aria-label="Send sample prompt"')
   .replace(/class="tab" data-tab="(desktop|agents|features|device)"/g,
     'class="tab" disabled title="Available on a connected device" data-tab="$1"');
-const files = section(markup, '<div class="panel is-on" data-panel="files"', '<div class="panel" data-panel="features"');
+const files = section(markup, '<div class="panel is-on" data-panel="files"', '<div class="panel" data-panel="features"')
+  .replace('Operator workspace', 'Sample workspace')
+  .replace('<button id="preview-refresh" type="button">Refresh</button>', '<span>Read only</span>');
 const renderers = [
   section(script, 'function escapeHtml(', 'function setStatus('),
   section(script, 'function fileButtons(', 'async function previewFile('),
@@ -57,6 +63,8 @@ for (const [id, log, report] of [
   [27, 'run-27.log', 'report-27.txt'],
   [28, 'missing-28.log', 'missing-28.txt']
 ]) {
+  for (const path of ['examples/bench/' + log, 'examples/bench/expected/' + report])
+    assert.equal(read(path), current(path), 'Review updated demo evidence in ' + path);
   samples[id] = { log, report, text: read('examples/bench/' + log),
     answer: read('examples/bench/expected/' + report) };
 }
@@ -67,7 +75,7 @@ write('console/demo.js', preview);
 
 // Serve each document together with the CSS and JS built for its exact markup.
 // Hashes restrict the sandbox to the two reviewed blocks even on an opaque origin.
-const css = read('web/app.css') + '\n' + readFileSync('public/console/preview.css', 'utf8');
+const css = current('web/app.css') + '\n' + readFileSync('public/console/preview.css', 'utf8');
 const frame = `<!doctype html>
 <html lang="en">
 <head>
@@ -78,10 +86,10 @@ const frame = `<!doctype html>
 ${inline('style', css)}
 </head>
 <body data-tab="talk">
-${talk}${files}</section></div></div>
+${talk}${files}</section></main></div>
 ${inline('script', preview)}
 </body></html>`;
-assert(!/type="password"|<iframe|\/api\/|id="login"/.test(frame));
+assert(!/type="password"|<iframe|\/api\/|id="login"|Connecting|id="preview-refresh"/.test(frame));
 assert.equal((frame.match(/class="tab" disabled/g) || []).length, 4);
 write('console/index.html', frame);
 
@@ -96,21 +104,24 @@ const storyStyle = styles.replaceAll('url("assets/', 'url("../assets/') +
   '\n' + readFileSync('story/style.css','utf8');
 const story = readFileSync('story/index.html','utf8')
   .replace('<!-- styles -->', () => inline('style', storyStyle))
-  .replaceAll('@@repo@@','https://github.com/rpgeeganage/useless_os/blob/v0.1.2/');
+  .replaceAll('@@repo@@',repo);
 assert(!story.includes('@@') && story.includes('<style>'));
 mkdirSync('dist/story', {recursive:true});
 write('story/index.html', story);
 mkdirSync('dist/skills', { recursive:true });
 const navigation = readFileSync('navigation.js', 'utf8');
-const catalog = buildSkills({source, client:process.argv[3], releaseTag, read, write, escape, inline, styles, navigation});
+const catalog = buildSkills({source, client, repo, read, write, escape, inline, styles, navigation});
 let home = readFileSync('public/index.html', 'utf8')
   .replaceAll('@@total@@', String(catalog.total))
   .replaceAll('@@clients@@', String(catalog.clients))
-  .replaceAll('@@devices@@', String(catalog.devices))
-  .replaceAll('@@imageRevision@@',catalog.revision);
+  .replaceAll('@@devices@@', String(catalog.devices));
 assert(!home.includes('@@'), 'Missing homepage data');
 const extras = [];
 const aliases = {
+  'AGENT_DEPLOYMENT.md': 'agent.deployments agent.deploy service runtime operator handoff',
+  'DEBIAN_AGENT_API.md': 'GET /a2c/tools discovery contract capabilities scope',
+  'GUIDE.md': 'operator web console tabs Talk Desktop Files Features Agents Device',
+  'OPENCLAW.md': 'OpenClaw Gateway MCP stdio bridge',
   'AGENT_SETUP.md': 'agent-native installation pairing setup approval',
   'ONLINE_EVAL.md': 'online evaluation evidence collection',
   'EVAL_API.md': 'online evaluation reader',
@@ -118,33 +129,26 @@ const aliases = {
   'LLM.md': 'inference model weights',
   'STATE.md': 'persistent files storage backup'
 };
-const docs = readdirSync(join(source, 'docs')).filter(file => /^[a-z0-9_-]+\.md$/i.test(file)).sort();
+const docs = readdirSync(join(client, 'docs')).filter(file => /^[a-z0-9_-]+\.md$/i.test(file)).sort();
 for (const file of docs) {
-  const markdown = read('docs/' + file).replace(/^\x60{3}[\s\S]*?^\x60{3}/gm, '');
+  const markdown = current('docs/' + file).replace(/^\x60{3}[\s\S]*?^\x60{3}/gm, '');
   const headers = Array.from(markdown.matchAll(/^#{1,4} (.+)$/gm), match => match[1]);
   assert(headers.length > 0, file + ' has no heading');
-  const url = 'https://github.com/rpgeeganage/useless_os/blob/' + releaseTag + '/docs/' + file;
+  const url = repo + 'docs/' + file;
   const attrs = 'data-search="' + escape([file, aliases[file], ...headers].join(' ')) + '"';
   const link = '<a href="' + url + '">';
   if (section(home, 'id="guides"', '<!-- search-catalog -->').includes(link))
-    home = home.replace(link, () => link.slice(0, -1) + ' ' + attrs + '>');
+    home = home.replace(/id="guides"[\s\S]*?<!-- search-catalog -->/, guides =>
+      guides.replace(link, () => link.slice(0, -1) + ' ' + attrs + '>'));
   else extras.push('      <a hidden data-extra ' + attrs + ' href="' + url + '">' + escape(headers[0]) + ' <span>↗</span></a>');
 }
 assert(home.includes('<!-- search-catalog -->'));
-assert(home.includes('/tree/' + releaseTag + '"'), 'Setup and preview releases differ');
-for (const link of home.matchAll(/useless_os\/(?:blob|tree)\/([^/"]+)\/(?:docs|examples|SKILL.md)[^"]*/g)) {
-  if (link[0] === 'useless_os/blob/main/docs/DEBIAN_AGENT_API.md') continue;
-  if (link[0] === 'useless_os/blob/main/docs/OPENCLAW.md') continue;
-  if (link[0] === 'useless_os/blob/main/docs/AGENT_DEPLOYMENT.md') continue;
-  if (link[0] === 'useless_os/blob/main/skills/agent-deployment/SKILL.md') continue;
-  assert.equal(link[1], releaseTag, 'Guide or example refers to a different release');
-}
 const app = readFileSync('public/app.js', 'utf8') + '\n' + navigation;
-const version = digest(frame).slice(0, 16);
+const assetKey = digest(frame, 'base64url').slice(0, 16);
 home = home.replace('      <!-- search-catalog -->', () => extras.join('\n'))
   .replace('<link rel="stylesheet" href="style.css">', () => inline('style', styles))
   .replace('<script defer src="app.js"></script>', '')
-  .replace('console/index.html?case=27', 'console/index.html?case=27&amp;v=' + version)
+  .replace('console/index.html?case=27', 'console/index.html?case=27&amp;asset=' + assetKey)
   .replace('</body>', () => inline('script', app) + '\n</body>');
 write('index.html', home);
 // Before bundling, two published versions shared app.js. Give old cached HTML a
@@ -152,11 +156,27 @@ write('index.html', home);
 write('app.js', `if (document.querySelector('#demo') && !document.querySelector('#journey')) {
   const fresh = new URL(location.href);
   if (!fresh.searchParams.has('refresh')) {
-    fresh.searchParams.set('refresh', '${digest(home).slice(0, 16)}');
+    fresh.searchParams.set('refresh', '${digest(home, 'base64url').slice(0, 16)}');
     location.replace(fresh.href);
   }
 } else {
 ${app}
 }
 `);
+// Check every generated page including metadata, copied text and hidden search entries.
+for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','app.js']) {
+  const page = readFileSync(join('dist', path), 'utf8');
+  const pinned = page.replace(/\sd="[^"]+"/g, '').match(/\bv\d+\.\d+\b|(?<![\w.])\d+\.\d+\.\d+(?![\w.])|\b[a-f0-9]{40}\b|\/releases\/tag\/|\/commit\//i);
+  assert(!/useless_os\/(?:blob|tree)\/(?!main[\/"#])|useless_os\/releases\/(?!latest")/.test(page),
+    path + ' must link to the latest release or main');
+  assert(!pinned, path + ' exposes a version or revision. Review ' + pinned?.[0]);
+  for (const [,target,fragment] of page.matchAll(/useless_os\/(?:blob|tree)\/main\/([^"#?]+)(?:#([^"]+))?"/g)) {
+    if (!/\.(md|py|rs|log|txt)$/.test(target)) continue;
+    const contents = current(target);
+    if (!fragment) continue;
+    const anchors = [...contents.matchAll(/^#{1,6} (.+)$/gm)].map(([,heading]) =>
+      heading.trim().toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu,'').replaceAll(' ','-'));
+    assert(anchors.includes(fragment), 'Check guide link ' + target + '#' + fragment);
+  }
+}
 console.log('Indexed', docs.length, 'guides. Built guided Talk and Files views with both reference cases.');

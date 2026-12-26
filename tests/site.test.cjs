@@ -34,21 +34,21 @@ test('public page points to a real source checkout and a sandboxed preview', t =
   const find = mount(t);
   assert.match(find('main').textContent, /agent-native/i);
   assert.match(find('.debian-note').textContent, /Debian-first/);
-  assert.match(find('.debian-note').textContent, /runs on Debian 13/i);
+  assert.match(find('.debian-note').textContent, /Latest release/);
   assert.equal(find('.debian-note a').href,
-    'https://github.com/rpgeeganage/useless_os/blob/main/docs/DEBIAN_AGENT_API.md');
+    'https://github.com/rpgeeganage/useless_os/releases/latest');
   assert.match(find('#thesis-title').textContent, /One computer/i);
-  assert.match(find('.thesis').textContent, /Ask by capability/i);
-  assert.match(find('#openclaw-title').textContent, /computer it can explain/i);
+  assert.match(find('.thesis').textContent, /GET \/a2c\/tools/);
+  assert.match(find('#openclaw-title').textContent, /meet Debian/i);
   assert.equal(find('#openclaw a').href,
     'https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENCLAW.md');
   assert.match(find('#openclaw').textContent, /MCP stdio bridge/i);
   assert.equal(find('a[href="#openclaw"] span').textContent, 'OpenClaw');
-  assert.match(find('a[href$="SKILL.md"]').href, /\/v0\.1\.2\/SKILL.md$/);
+  assert.match(find('a[href$="SKILL.md"]').href, /\/main\/SKILL.md$/);
   assert.equal(find('a[href*="/pkgs/container/"]').href, 'https://github.com/rpgeeganage/useless_os/pkgs/container/useless_os');
   assert.equal(find('#demo iframe').getAttribute('sandbox'), 'allow-scripts');
-  const version = createHash('sha256').update(read('console/index.html')).digest('hex').slice(0,16);
-  const frameURL = id => app + 'console/index.html?case=' + id + '&v=' + version;
+  const assetKey = createHash('sha256').update(read('console/index.html')).digest('base64url').slice(0,16);
+  const frameURL = id => app + 'console/index.html?case=' + id + '&asset=' + assetKey;
   assert.equal(find('#demo iframe').src, frameURL('27'));
   for (const link of find('body').querySelectorAll('a[href^="#"]')) {
     if (link.hash) find(link.hash);
@@ -59,14 +59,14 @@ test('public page points to a real source checkout and a sandboxed preview', t =
     assert.equal(find('[data-task][aria-pressed="true"]').dataset.task, id);
   }
   const line = find('#reaction');
-  assert.equal(line.textContent, 'might be AI slop 😄');
+  assert.equal(line.textContent, 'Dreaming of treats… 😄');
   const face = find('#reaction .smile');
   let settle;
   line.ownerDocument.defaultView.setTimeout = fn => { settle = fn; };
   find('#pet').click();
   assert.equal(line.textContent, 'Five more minutes…');
   settle();
-  assert.equal(line.textContent, 'might be AI slop 😄');
+  assert.equal(line.textContent, 'Dreaming of treats… 😄');
   assert.equal(find('#reaction .smile'), face);
 });
 
@@ -169,7 +169,7 @@ test('the setup options match the release and copy the one-off Core command', as
   button.ownerDocument.defaultView.navigator.clipboard = {writeText: async text => { copied = text; }};
   button.click();
   await new Promise(resolve => setImmediate(resolve));
-  assert.equal(copied,'docker run --rm ghcr.io/rpgeeganage/useless_os:v0.1.2 do disk.read');
+  assert.equal(copied,'docker run --rm --pull=always ghcr.io/rpgeeganage/useless_os:latest do disk.read');
   assert.match(button.textContent, /Copied/);
   assert.match(find('#copy-prompt').textContent, /Copy prompt/);
 });
@@ -178,7 +178,7 @@ test('the feedback link opens a reviewable issue template without user data', t 
   const find = mount(t);
   const url = new URL(find('#report-test').href);
   assert.equal(url.origin + url.pathname,'https://github.com/rpgeeganage/useless_os/issues/new');
-  assert.match(url.searchParams.get('title'),/v0\.1\.2/);
+  assert.match(url.searchParams.get('title'),/Latest release/);
   for (const term of ['remove secrets','Setup','What I tested','What I expected','What happened']) {
     assert.ok(url.searchParams.get('body').includes(term));
   }
@@ -203,9 +203,13 @@ test('guide index is searchable and resets to six starting points', t => {
     box.dispatchEvent(new box.ownerDocument.defaultView.Event('input'));
     return Array.from(index.querySelectorAll('a:not([hidden])'), a => a.href);
   };
-  assert.ok(index.children.length >= 22);
-  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/v0.1.2/docs/'));
-  assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/v0.1.2/docs/'));
+  assert.ok(index.children.length >= 27);
+  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/'));
+  assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/main/docs/'));
+  for (const [term, guide] of [['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
+    ['GET /a2c/tools','DEBIAN_AGENT_API'],['web console','GUIDE']]) {
+    assert.ok(search(term).some(href => href.endsWith(guide + '.md')),term);
+  }
   assert.ok(search('approval').length);
   assert.ok(search('backup').some(href => href.endsWith('STATE.md')));
   assert.ok(search('evaluation').some(href => href.endsWith('ONLINE_EVAL.md')));
@@ -218,12 +222,11 @@ test('homepage leads to the skills library and copies only the selected starter'
   const find = mount(t);
   const hero = find('.pitch .primary');
   assert.equal(hero.href, app + 'skills/');
-  assert.match(hero.textContent,/Explore 105 skills/);
-  assert.match(find('.skill-key').textContent,/12 client skills in a reviewed setup snapshot.*93 device skills in v0.1.2/);
+  assert.match(hero.textContent,/Explore 106 skills/);
+  assert.match(find('.skill-key').textContent,/13 client skills on main.*93 device skills in the latest release/);
   const doc = hero.ownerDocument;
   const catalog = new JSDOM(read('skills/index.html')).window.document;
-  assert.equal(catalog.querySelectorAll('.recipe').length,105);
-  const pin = catalog.querySelector('.head .github').href.split('/').at(-2);
+  assert.equal(catalog.querySelectorAll('.recipe').length,106);
   let copied = '';
   doc.defaultView.navigator.clipboard = {writeText:async text => {copied = text;}};
   for (const [name,match,hash] of [
@@ -237,7 +240,7 @@ test('homepage leads to the skills library and copies only the selected starter'
     assert.equal(article.id,name + '-task');
     assert.equal(doc.querySelectorAll('#start article:not([hidden])').length,1);
     assert.equal(article.querySelector('.prompt-top a').href,
-      'https://github.com/rpgeeganage/useless_os/tree/' + (name === 'image' ? pin : 'v0.1.2'));
+      'https://github.com/rpgeeganage/useless_os/tree/main');
     assert.equal(article.querySelector('.inline').hash,'#' + hash);
     if (hash !== 'demo') assert.ok(catalog.getElementById(hash));
     article.querySelector('[data-copy-task]').click();
@@ -298,3 +301,40 @@ for (const [id, file, answer] of [
     assert.equal(body.querySelectorAll('.msg.agent').length, 0);
   });
 }
+
+test('pages use evergreen release links, including metadata and generated copy', t => {
+  for (const name of ['index.html','skills/index.html','story/index.html','console/index.html']) {
+    const dom = new JSDOM(read(name),{url:app + name});
+    t.after(() => dom.window.close());
+    const doc = dom.window.document;
+    for (const el of doc.querySelectorAll('a[href],meta[content]')) {
+      const link = el.href || el.content;
+      if (!link.includes('/rpgeeganage/useless_os/')) continue;
+      assert.doesNotMatch(link, /\/(?:blob|tree)\/(?!main(?:[\/#]|$))|\/releases\/(?!latest$)|\/commit\//);
+    }
+    const publicText = doc.body.textContent;
+    assert.doesNotMatch(publicText, /\bv?\d+\.\d+\.\d+\b|\b[0-9a-f]{40}\b|\bcommit\b/i);
+  }
+  const find = mount(t);
+  assert.match(find('#image-task .starter-text').textContent,/latest release/i);
+  assert.match(find('#platforms a[href$="releases/latest"]').textContent,/Latest release/);
+});
+
+test('examples distinguish direct file tools and the local deployment handoff', t => {
+  const find = mount(t);
+  for (const [group, choices] of [
+    ['idea', {'ask-files':'file.read', 'ask-health':'disk.read', 'ask-jobs':'job.preview'}],
+    ['openclaw', {'claw-read':'run-27.log','claw-save':'file.write','claw-check':'shell call'}],
+    ['deploy', {board:'Physical boot',server:'existing Debian VM'}]
+  ]) {
+    for (const [id, copy] of Object.entries(choices)) {
+      find('[aria-controls="' + id + '"]').click();
+      assert.equal(find('#' + group + ' [aria-pressed=true]').getAttribute('aria-controls'),id);
+      for (const key of Object.keys(choices)) assert.equal(find('#' + key).hidden,key !== id);
+      assert.ok(find('#' + id).textContent.includes(copy));
+    }
+  }
+  assert.match(find('#deploy').textContent,/A2C callers can’t start/);
+  assert.match(find('#openclaw').textContent,/live Gateway run is still unverified/);
+  assert.equal(find('#deploy .inline').href,app + 'skills/#handoff');
+});

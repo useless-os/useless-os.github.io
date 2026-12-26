@@ -8,7 +8,8 @@
 .library p a:hover,.skill-links a:hover,.panels li a:hover{color:#a33800}
 .library h2{font-size:clamp(38px,4.3vw,61px);line-height:1.04;margin:16px 0 20px}
 .map{border:2px solid var(--ink);border-radius:20px;box-shadow:5px 6px var(--ink);background:#fffcf6}
-.map-head{padding:22px 3.4%;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
+.map-head{padding:22px 3.4%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
+.map-head .switch{flex-wrap:wrap}
 .map-head h2{font-size:clamp(31px,3vw,43px);margin:0}
 .library .switch button{min-height:40px;line-height:1.2}
 .panels ol{margin:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4%;padding:36px 4%;position:relative;isolation:isolate}
@@ -78,7 +79,6 @@
   .shelf-head h1{font-size:clamp(42px,11vw,64px);margin:32px 0 20px}
   .shelf-head .eyebrow{font-size:10px}
   .map-head .switch{display:grid;grid-template-columns:1fr 1fr;width:100%}
-  .map-head .switch button:last-child{grid-column:1/-1}
   .map-head .switch button{padding:7px 4px}
   .coverage,.recipes{grid-template-columns:1fr}
   .coverage{gap:32px}

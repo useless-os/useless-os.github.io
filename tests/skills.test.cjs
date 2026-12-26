@@ -24,30 +24,30 @@ function openPage(t, path = 'skills/', hash = '') {
   return doc;
 }
 
-test('every catalog link identifies its source and client and device versions stay separate', t => {
+test('catalog links point to current guides and distinguish client and device skills', t => {
   const doc = openPage(t);
   const base = 'https://github.com/rpgeeganage/useless_os/blob/';
   const pin = doc.querySelector('.github').href.slice(base.length).split('/')[0];
-  assert.match(pin,/^[a-f0-9]{40}$/);
-  assert.equal(doc.querySelectorAll('.recipes [data-group=client]').length,12);
+  assert.equal(pin,'main');
+  assert.equal(doc.querySelectorAll('.recipes [data-group=client]').length,13);
   assert.equal(doc.querySelectorAll('.recipes [data-group=device]').length,93);
   const names = new Set();
   for (const row of doc.querySelectorAll('.recipes li')) {
     const name = row.querySelector('strong').textContent;
     const url = row.querySelector('a').href;
     const path = row.dataset.group === 'client' ? pin + (name === 'useless-os' ? '/SKILL.md' : '/skills/' + name + '/SKILL.md')
-      : 'v0.1.2/trusted/skills/' + name + '/SKILL.md';
+      : 'main/trusted/skills/' + name + '/SKILL.md';
     assert.equal(url,base + path);
     names.add(name);
   }
-  assert.equal(names.size,105);
+  assert.equal(names.size,106);
   assert.equal(doc.querySelectorAll('[data-category=Images]').length,4);
   assert.equal(doc.querySelectorAll('#builds .skill-links a').length,4);
   assert.doesNotMatch(doc.scripts[0].textContent,/fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage/);
   assert.match(doc.querySelector('style').textContent,/url\("\.\.\/assets\/bricolage\.woff2"\)/);
 });
 
-test('five workflow tabs are shareable with a working return link to the alert', t => {
+test('six workflow tabs are shareable with a working return link to the alert', t => {
   const doc = openPage(t,'skills/','#review');
   assert.equal(doc.querySelector('#review').hidden,false);
   assert.match(doc.querySelector('#review').textContent,/no general malware sandbox/);
@@ -57,7 +57,7 @@ test('five workflow tabs are shareable with a working return link to the alert',
   assert.equal(home.querySelector('#alert-review').hidden,false);
   assert.equal(home.querySelector('#investigate').hidden,true);
   assert.equal(home.querySelector('#alert-review a').href,doc.URL);
-  for (const id of ['setup','prepare','read','evaluate','review']) {
+  for (const id of ['setup','prepare','read','evaluate','review','handoff']) {
     doc.querySelector('[aria-controls="' + id + '"]').click();
     assert.equal(doc.querySelector('.panels article:not([hidden])').id,id);
     assert.equal(doc.querySelectorAll('.panels article:not([hidden]) li').length,4);
@@ -79,7 +79,12 @@ test('location, topic, multiword search, pagination and reset agree', t => {
   assert.equal(visible().length,24);
   doc.querySelector('[data-kind=client]').click();
   assert.equal(visible().length,12);
+  assert.equal(byId('more').hidden,false);
+  byId('more').click();
+  assert.equal(visible().length,13);
   assert.equal(byId('more').hidden,true);
+  change('category','Deployment');
+  assert.deepEqual(visible(),['agent-deployment']);
   change('category','Images');
   assert.deepEqual(visible().sort(),['build-docker','build-images','download-release','pull-core']);
   change('find','GHCR');
@@ -96,8 +101,8 @@ test('location, topic, multiword search, pagination and reset agree', t => {
   assert.equal(visible().length,0);
   assert.match(byId('count').textContent,/No matches/);
   byId('clear').click();
-  assert.equal(byId('count').textContent,'12 of 105 skills');
-  while (!byId('more').hidden && visible().length < 105) byId('more').click();
-  assert.equal(visible().length,105);
+  assert.equal(byId('count').textContent,'12 of 106 skills');
+  while (!byId('more').hidden && visible().length < 106) byId('more').click();
+  assert.equal(visible().length,106);
   assert.equal(byId('more').hidden,true);
 });

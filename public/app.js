@@ -61,13 +61,15 @@ for (const group of document.querySelectorAll('[data-picker]')) {
     }
   });
 }
-function openAlert() {
-  if (location.hash !== '#alert-review') return;
-  document.querySelector('[aria-controls="alert-review"]').click();
-  byId('uses').scrollIntoView?.({block:'start'});
+function openExample() {
+  const button = Array.from(document.querySelectorAll('[data-picker] button[aria-controls]'))
+    .find(item => '#' + item.getAttribute('aria-controls') === location.hash);
+  if (!button) return;
+  button.click();
+  button.closest('[data-picker]').scrollIntoView?.({block:'start'});
 }
-openAlert();
-window.addEventListener('hashchange', openAlert);
+openExample();
+window.addEventListener('hashchange', openExample);
 for (const link of document.querySelectorAll('[data-example]')) {
   link.addEventListener('click', () => document.querySelector('[data-task="' + link.dataset.example + '"]').click());
 }
@@ -81,10 +83,10 @@ const reportURL = new URL(reportLink.href);
 const checks = Array.from(document.querySelectorAll('.test-row input'));
 function updateReport() {
   const selected = checks.filter(check => check.checked).map(check => '- ' + check.value);
-  reportURL.searchParams.set('title', 'Test report · Useless OS v0.1.2');
+  reportURL.searchParams.set('title', 'Test report · Useless OS · Latest release');
   reportURL.searchParams.set('body', [
     'Please remove secrets, private logs and identifying details before posting.',
-    '', '## Setup', '- Version or commit', '- Docker, live ISO, VM disk or Pi',
+    '', '## Setup', '- Latest release or local build', '- Docker, live ISO, VM disk or Pi',
     '- Host OS and CPU architecture', '- Model or provider, if used',
     '', '## What I tested', ...(selected.length ? selected : ['1. ']),
     '', '## What I expected', '', '## What happened', '', '## Can I repeat it?', ''

@@ -1,19 +1,13 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
 
 // Index source metadata only. Skill instructions are never run or injected as HTML.
-export function buildSkills({source, client, releaseTag, read, write, escape, inline, styles, navigation}) {
+export function buildSkills({source, client, repo, read, write, escape, inline, styles, navigation}) {
   assert(client, 'Pass the reviewed client checkout after the release checkout');
-  const revision = execFileSync('git', ['rev-parse','HEAD'], {cwd:client,encoding:'utf8'}).trim();
-  assert.match(revision, /^[a-f0-9]{40}$/);
   const readClient = path => readFileSync(join(client, path),'utf8');
   assert(readClient('scripts/assemble_core.py').includes('def assemble('));
   const file = name => readFileSync('library/' + name, 'utf8');
-  const base = 'https://github.com/rpgeeganage/useless_os/blob/';
-  const repo = base + releaseTag + '/';
-  const clientRepo = base + revision + '/';
   const list = (folder,root=source) => readdirSync(join(root, folder), {withFileTypes:true})
     .filter(item => item.isDirectory()).map(item => item.name).sort();
   const catalog = [];
@@ -25,7 +19,8 @@ export function buildSkills({source, client, releaseTag, read, write, escape, in
     const [,name,description] = meta;
     assert(path === 'SKILL.md' || path.endsWith('/' + name + '/SKILL.md'), 'Mismatched skill ' + name);
     assert(!paths.has(name), 'Duplicate skill ' + name);
-    paths.set(name, (group === 'client' ? clientRepo : repo) + path);
+    if (group === 'device') assert.equal(content, readClient(path), 'Review changes to ' + path);
+    paths.set(name, repo + path);
     catalog.push({name, description, group, kind, category});
   }
 
@@ -34,12 +29,12 @@ export function buildSkills({source, client, releaseTag, read, write, escape, in
   const clients = list('skills',client);
   const releaseClients = list('skills');
   const afterRelease = clients.filter(name => !releaseClients.includes(name));
-  assert.deepEqual(afterRelease,['build-docker','build-images','download-release','pull-core'],
-    'Check which image skills ship with the release');
+  assert.deepEqual(afterRelease,['agent-deployment','build-docker','build-images','download-release','pull-core'],
+    'Review the client skills added since the latest release');
   const order = [...entry.matchAll(/\]\(skills\/([a-z0-9-]+)\/SKILL\.md\)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(order)].sort(), clients, 'Review the client skill routing table');
   for (const name of new Set(order)) add('skills/' + name + '/SKILL.md', 'client', 'Client',
-    afterRelease.includes(name) ? 'Images' : 'Setup');
+    name === 'agent-deployment' ? 'Deployment' : afterRelease.includes(name) ? 'Images' : 'Setup');
   const clientCount = catalog.length;
   const groups = {
     'Start a conversation': 'Conversation',
@@ -69,17 +64,14 @@ export function buildSkills({source, client, releaseTag, read, write, escape, in
         <span>${escape(description)}</span>
       </a>
     </li>`).join('');
-  const filters = ['Setup','Images',...Object.values(groups)].map(label => '<option>' + escape(label) + '</option>').join('');
+  const filters = ['Setup','Images','Deployment',...Object.values(groups)].map(label => '<option>' + escape(label) + '</option>').join('');
   const homeStyles = styles.replaceAll('url("assets/', 'url("../assets/');
   const page = file('index.html')
     .replace('<!-- styles -->', () => inline('style',homeStyles + '\n' + file('style.css')))
     .replace('<!-- script -->', () => inline('script',file('app.js') + '\n' + navigation))
     .replace('<!-- entries -->', () => entries)
     .replace('<!-- categories -->', () => filters)
-    .replaceAll('@@release@@', releaseTag)
     .replaceAll('@@repo@@', repo)
-    .replaceAll('@@client@@', clientRepo)
-    .replaceAll('@@short@@', revision.slice(0,7))
     .replaceAll('@@total@@', String(catalog.length))
     .replaceAll('@@clients@@', String(clientCount))
     .replaceAll('@@device@@', String(indexed.length))
@@ -89,6 +81,6 @@ export function buildSkills({source, client, releaseTag, read, write, escape, in
     });
   assert(!page.includes('@@'), 'Unknown skill page placeholder');
   write('skills/index.html', page);
-  console.log('Indexed',clientCount,'client skills at',revision,'and',indexed.length,'device skills in',releaseTag);
-  return {total:catalog.length,clients:clientCount,devices:indexed.length,revision};
+  console.log('Indexed',clientCount,'client skills and',indexed.length,'device skills.');
+  return {total:catalog.length,clients:clientCount,devices:indexed.length};
 }

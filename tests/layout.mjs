@@ -147,9 +147,16 @@ try {
         await frame.locator('#status-text').filter({hasText:'ready'}).waitFor();
         assert.ok(await frame.locator('.shell').evaluate(node => getComputedStyle(node).display === 'grid'));
         if (key === '27') {
+          await page.locator('#demo iframe').evaluate(frame => frame.scrollIntoView({block:'center'}));
           await frame.locator('#send').click({trial:true});
-          await consoleFrame.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
-          await capture('#demo', 'console');
+          await frame.locator('#device-state').filter({hasText:'Simulation'}).waitFor();
+          await frame.locator('#prompt').waitFor();
+          assert.ok(await frame.locator('#prompt').evaluate(el => el.clientWidth > 100 && el.clientHeight > 15));
+          assert.ok(await consoleFrame.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+          if (width === 1440 || width === 390) {
+            // Capture the composed viewport. An element-only screenshot can omit the sandboxed frame.
+            await page.screenshot({path:'checks/console-' + width + '.png'});
+          }
         }
         await frame.locator('#send').click();
         await frame.locator('.msg.agent').waitFor();
@@ -165,6 +172,23 @@ try {
         assert.ok(await fits(), 'Diagram page overflows at ' + width);
         assert.ok(await page.locator('#paths').evaluate(node => node.scrollWidth <= node.clientWidth + 1),
           'Diagram content clipped at ' + width);
+      }
+      for (const [section, choices] of [
+        ['idea', ['ask-files', 'ask-health', 'ask-jobs']],
+        ['openclaw', ['claw-read','claw-save','claw-check']],
+        ['deploy', ['board', 'server']]
+      ]) {
+        for (const id of choices) {
+          const control = page.locator('[aria-controls="' + id + '"]');
+          await control.click();
+          await page.locator('#' + id).waitFor();
+          assert.equal(await control.getAttribute('aria-pressed'), 'true');
+          assert.equal(await page.locator('#' + section + ' [aria-pressed=true]').count(), 1);
+          assert.ok(await fits(), id + ' causes overflow at ' + width);
+          const node = page.locator('#' + section);
+          await node.locator('img:visible').evaluateAll(images => Promise.all(images.map(img => img.decode())));
+          if (choices[0] === id || id === 'server') await capture('#' + section, id === 'server' ? id : section);
+        }
       }
       for (const id of ['investigate','resume','space','audit','alert-review','container','vm','iso','pi']) {
         await page.locator('[aria-controls="' + id + '"]').click();
@@ -197,7 +221,7 @@ try {
       await capture('.shelf-head','skills');
       await capture('#flow','review');
       await capture('#builds','coverage');
-      for (const flow of ['prepare','setup','read','evaluate','review']) {
+      for (const flow of ['prepare','setup','read','evaluate','handoff','review']) {
         await page.locator('[aria-controls="' + flow + '"]').click();
         await page.locator('#' + flow).waitFor();
         assert.ok(await fits(),'Skill workflow overflows at ' + width);
