@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skills and workflows · Useless OS</title>
-  <meta name="description" content="Follow a task from setup to verification. Explore client skills for setup and local deployment, plus device skills from the latest release.">
+  <meta name="description" content="Follow a task from setup to verification. Explore client skills for setup and agent deployment, plus device skills from the latest release.">
   <meta name="theme-color" content="#fff9ee">
   <link rel="canonical" href="https://useless-os.github.io/skills/">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -68,7 +68,7 @@
         <button type="button" aria-pressed="false" aria-controls="read">Read a file</button>
         <button type="button" aria-pressed="false" aria-controls="evaluate">Check outcomes</button>
         <button type="button" aria-pressed="false" aria-controls="review">Review an alert</button>
-        <button type="button" aria-pressed="false" aria-controls="handoff">Deploy locally</button>
+        <button type="button" aria-pressed="false" aria-controls="handoff">Add an agent</button>
       </div>
     </div>
     <div class="panels" aria-live="polite">
@@ -119,12 +119,12 @@
       </article>
       <article id="handoff" hidden>
         <ol>
-          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Discover</strong>Check <code>GET /a2c/tools</code> with your own credentials. A2C currently excludes deployment actions.<a href="@@repo@@docs/DEBIAN_AGENT_API.md">Capability guide ↗</a></li>
-          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Hand off</strong>Give the operator a manifest with a name, kind, relative command and matching CPU architecture. Set <code>start</code> to false.<a href="@@skill:agent-deployment@@">agent-deployment ↗</a></li>
-          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Review locally</strong>The operator checks the executable and arguments, stages it and runs the permitted local CLI steps.<a href="@@repo@@docs/AGENT_DEPLOYMENT.md#stage-an-artifact">Staging guide ↗</a></li>
-          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Inspect</strong>After an approved start, check the process in Agents. Use the local CLI for status and logs.<a href="@@repo@@docs/AGENT_DEPLOYMENT.md#deploy-with-the-cli">Local commands ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#book"/></svg><strong>Ask the OS</strong>Check <code>GET /a2c/tools</code>. Call <code>factory.plan</code> with no arguments to ask how to add an agent.<a href="@@repo@@docs/DEBIAN_AGENT_API.md">Capability guide ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#device"/></svg><strong>Choose a source</strong>Send a <code>SKILL.md</code> for a role or a repository URL to find a reviewed worker. Check the revision and backend.<a href="@@skill:agent-deployment@@">agent-deployment ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Install</strong>Plan with the full source. On <code>ready</code>, call <code>factory.install</code>. Stop if approval is missing.<a href="@@repo@@docs/SOFTWARE_FACTORY.md">Factory guide ↗</a></li>
+          <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Check the work</strong>Use <code>factory.run</code>. For a role, send the returned message over A2A. Inspect the result and verify the deliverable.<a href="@@repo@@docs/SOFTWARE_FACTORY.md#define-a-role">Example request ↗</a></li>
         </ol>
-        <p><strong>Experimental on main.</strong> The process runs with the device service’s permissions. Useless OS supplies no executable verification or sandbox.</p>
+        <p><strong>Experimental on main.</strong> Roles use a configured model. Native workers run with service permissions. OpenShell needs a separate sandbox. For a long-running service, use the <a href="@@repo@@docs/AGENT_DEPLOYMENT.md">local deployment guide ↗</a></p>
       </article>
     </div>
   </section>

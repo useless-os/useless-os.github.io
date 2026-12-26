@@ -206,7 +206,7 @@ test('guide index is searchable and resets to six starting points', t => {
   assert.ok(index.children.length >= 27);
   for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/'));
   assert.ok(find('a[href$="RELEASE_READINESS.md"]').href.includes('/blob/main/docs/'));
-  for (const [term, guide] of [['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
+  for (const [term, guide] of [['factory.run','SOFTWARE_FACTORY'],['agent.deploy','AGENT_DEPLOYMENT'],['MCP','OPENCLAW'],
     ['GET /a2c/tools','DEBIAN_AGENT_API'],['web console','GUIDE']]) {
     assert.ok(search(term).some(href => href.endsWith(guide + '.md')),term);
   }
@@ -320,10 +320,10 @@ test('pages use evergreen release links, including metadata and generated copy',
   assert.match(find('#platforms a[href$="releases/latest"]').textContent,/Latest release/);
 });
 
-test('examples distinguish direct file tools and the local deployment handoff', t => {
+test('examples distinguish direct tools, reviewed workers and sandbox requirements', t => {
   const find = mount(t);
   for (const [group, choices] of [
-    ['idea', {'ask-files':'file.read', 'ask-health':'disk.read', 'ask-jobs':'job.preview'}],
+    ['idea', {'ask-agent':'factory.plan','ask-files':'file.read', 'ask-health':'disk.read', 'ask-jobs':'job.preview'}],
     ['openclaw', {'claw-read':'run-27.log','claw-save':'file.write','claw-check':'shell call'}],
     ['deploy', {board:'Physical boot',server:'existing Debian VM'}]
   ]) {
@@ -334,7 +334,10 @@ test('examples distinguish direct file tools and the local deployment handoff', 
       assert.ok(find('#' + id).textContent.includes(copy));
     }
   }
-  assert.match(find('#deploy').textContent,/A2C callers can’t start/);
+  assert.match(find('#deploy').textContent,/Experimental on main/);
+  assert.match(find('#deploy').textContent,/Workers need device approval/);
+  assert.match(find('#deploy').textContent,/OpenShell requires a separately configured sandbox/);
+  assert.ok(find('#deploy .button').href.endsWith('/docs/SOFTWARE_FACTORY.md'));
   assert.match(find('#openclaw').textContent,/live Gateway run is still unverified/);
   assert.equal(find('#deploy .inline').href,app + 'skills/#handoff');
 });

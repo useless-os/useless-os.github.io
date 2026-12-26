@@ -1,0 +1,50 @@
+# Useless OS website style guide
+
+Use this guide for the [homepage](public/index.html), [skills library](library/index.html) and [project story](story/). Start with [public/style.css](public/style.css) for shared styles and [public/app.js](public/app.js) for homepage behavior. Edit the source, then build and test using the [README](README.md#build-and-check-the-site). The build replaces `dist/`.
+
+## Start with an agent’s job
+
+Keep the headline **Every AI agent deserves its own computer.** The next sentence should make the product concrete. Useless OS represents a Debian computer as an agent. A caller can discover its tools, give it a task and verify the result.
+
+- Give each section one question, a concrete example and one obvious next action. “Can I add a reviewer?” leads to `factory.plan` and a request for a skill file or repository.
+- Use everyday verbs. Say what the agent sends, what the device does and what evidence comes back. Reserve the console for inspecting the work and debugging.
+- Keep the personality in the dog, the drawings and the headings. Write errors, approvals and experimental limits plainly. Place the limit beside the relevant action.
+- Write **Useless OS**, **OpenClaw**, **OpenShell**, **Raspberry Pi**, **A2A** and **A2C** consistently. Use monospace for exact files, endpoints, commands and action names. Use descriptive link text such as “Try the factory” or “Check the report”.
+
+## Keep the paper and ink
+
+| Use | Existing style |
+| --- | --- |
+| Background and type | `--paper` `#fff9ee`, `--ink` `#201a16`, supporting text `--muted` `#5c5147` and rules `--line` `#dacfbf` |
+| Emphasis | Orange `#ff843f` behind ink, dark orange `#b8470a` for emphasized words on paper. Keep readable labels on selected states. |
+| Terminal examples | Cream text and mint `#9becaf` code on `#251e1b`. Use the sandboxed dark console for the actual preview. |
+| Typography | Self-hosted Bricolage via `--display`. Body 17px with 1.6 line height. Use `--mono` for 12px section labels and code. Preserve the heading clamps and tight tracking. |
+| Primary action | `.button.primary` with a 2px ink border, 11px corners and a solid 3px by 4px shadow. Follow it with a quiet `.inline` link when needed. |
+| Rhythm | `.wrap` keeps content within 1180px or 88% of the viewport. Use whitespace and thin rules between sections. Use a tinted band to mark a change of topic. |
+
+### Compose one illustrated example
+
+Reuse `.feature-pair`. Pair a short `.feature-copy` introduction with one working example. The small orange stroke belongs beside the eyebrow. Let the emphasized phrase wrap naturally. Keep supporting text around 45 characters per line. Use the three homepage sections as references.
+
+| Example | Pattern to reuse |
+| --- | --- |
+| [The idea](https://useless-os.github.io/#idea) | A question, an actual tool name and one sentence of explanation inside a playful window. |
+| [OpenClaw](https://useless-os.github.io/#openclaw) | One continuous illustration and selectable steps. Show how to verify the result in the trace. |
+| [Software factory](https://useless-os.github.io/#deploy) | Swap the picture and caption when the target changes. Keep the main action and limits visible. |
+
+Draw original SVGs with round joins, round caps and a dark outline. Start with a 480 × 270 viewBox and a 4-unit stroke for a large machine, or a 144 × 132 viewBox and a 3.4-unit stroke for a small object. Use one readable silhouette, a slight tilt, cream highlights, orange or green fills and just enough expression to make the object feel alive. See [board.svg](public/assets/board.svg), [server.svg](public/assets/server.svg) and [bridge.svg](public/assets/bridge.svg). Navigation symbols share [menu.svg](public/assets/menu.svg). Keep accompanying labels visible.
+
+## Interaction and accessibility
+
+- Use links for destinations and buttons for changes on the page. Give icon-only controls accessible names. Supply alt text where a picture explains something. Mark redundant decorations `aria-hidden="true"`.
+- For a selector, use one `data-picker` wrapper, a labelled group, unique panel IDs and matching `aria-controls`. Exactly one button starts with `aria-pressed="true"`. Set `hidden` on the other panels. Keep related controls under one wrapper and avoid nesting pickers. Test a direct link to each panel.
+- Keep the blue focus ring visible and controls about 44px tall or larger. Provide text for every state. Every example must work with a keyboard and a touch screen. Put decorative movement inside `prefers-reduced-motion: no-preference`.
+- At 800px the illustrated pairs stack with copy first. At 760px check the wider page layout. At 490px tighten the example window. At 320px check long code labels, all selected states and the sticky header. Fix overflowing children at the source.
+- Keep the preview isolated and label sample results. It uses real device renderers with example data. Never send a visitor’s input to a live device.
+
+## Before pushing
+
+1. Check the implementation, policy and caller-specific tool list. A skill describes how to ask. An available action grants a way to act. Verify each separately.
+2. Say **Latest release** and use `/releases/latest` or the `:latest` image. Keep release numbers and Git hashes out of every visitor-facing surface including metadata, URLs, generated text, clipboard prompts and feedback templates. Keep source references inside the workflow.
+3. Label work that requires the development branch **Experimental on main**. Distinguish native service permissions from a separately configured sandbox. Distinguish a simulated run from a live result. Avoid implying physical Pi validation, arbitrary repository builds or a live gateway test without corresponding evidence.
+4. Update related skill paths, guide search aliases and test expectations together. Keep counts generated. Run the [build and checks](README.md#build-and-check-the-site), exercise keyboard focus and compare phone and desktop screenshots in `checks/`. Keep the same visual language on the story and skills pages.

@@ -4,6 +4,8 @@
 
 The site lives in `public/`. The guided preview uses the device's Talk and Files markup, stylesheet, logo and rendering functions with the two public benchmark logs and reference files. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
 
+Read the [website style guide](STYLE_GUIDE.md) before changing copy, illustration, navigation or interaction. It also covers which product claims to verify.
+
 ## Build and check the site
 
 Use Node 20 or newer and clean checkouts matching the two internal source references in the [Pages workflow](.github/workflows/pages.yml). The first is the [latest release](https://github.com/rpgeeganage/useless_os/releases/latest). The second is a reviewed snapshot of [main](https://github.com/rpgeeganage/useless_os/tree/main).
@@ -24,7 +26,7 @@ Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node
 - The release supplies the reference logs and answers and the signed device skill catalog. The build compares each with its linked file on main. Check the published filenames, image architectures, storage instructions and boot limitations when refreshing this input.
 - The main checkout supplies the console renderers, guide headings, setup prompts’ source links and client skill catalog. Review changes before updating the workflow reference. The [skills library](https://useless-os.github.io/skills/) and homepage share their counts. The build checks the skill routing table and linked guide headings.
 - Use “Latest release” with `/releases/latest` and the `:latest` Core image. Keep release identifiers and Git revisions out of public text, links, metadata, prompts and feedback templates. Identify experimental work on main. The [status guide](https://github.com/rpgeeganage/useless_os/blob/main/docs/CURRENT_STATUS.md) records the difference.
-- The OpenClaw example is a walkthrough. A live Gateway run needs separate evidence. The deployment example is a local operator handoff. Check the actual A2C caller filter before changing those claims.
+- The OpenClaw example is a walkthrough. A live Gateway run needs separate evidence. The factory example uses caller-scoped roles and reviewed workers. Long-running services still require a local handoff. Check the A2C filter and device policy before changing these claims.
 - Each page bundles its matching styles and scripts. The preview uses a content-derived cache key. Its security policy permits only the bundled script and style blocks and denies network connections. Copying a prompt runs nothing. The feedback button opens an editable issue template and leaves submission to the visitor.
 - [Why I called it Useless](https://useless-os.github.io/story/) is an edited conversation between the project’s creator and ChatGPT. Keep its account of the test historical and its guide links current.
 

@@ -174,7 +174,7 @@ try {
           'Diagram content clipped at ' + width);
       }
       for (const [section, choices] of [
-        ['idea', ['ask-files', 'ask-health', 'ask-jobs']],
+        ['idea', ['ask-agent', 'ask-files', 'ask-health', 'ask-jobs']],
         ['openclaw', ['claw-read','claw-save','claw-check']],
         ['deploy', ['board', 'server']]
       ]) {

@@ -118,6 +118,8 @@ let home = readFileSync('public/index.html', 'utf8')
 assert(!home.includes('@@'), 'Missing homepage data');
 const extras = [];
 const aliases = {
+  'SOFTWARE_FACTORY.md': 'agent.factory factory.plan factory.install factory.run factory.list factory.remove SKILL.md repository worker OpenShell sandbox',
+  'LIMITS.md': 'caller isolation named workspace execution boundaries',
   'AGENT_DEPLOYMENT.md': 'agent.deployments agent.deploy service runtime operator handoff',
   'DEBIAN_AGENT_API.md': 'GET /a2c/tools discovery contract capabilities scope',
   'GUIDE.md': 'operator web console tabs Talk Desktop Files Features Agents Device',
