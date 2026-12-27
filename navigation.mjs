@@ -32,7 +32,7 @@ export function siteHeader(base, route) {
 export function siteFooter(base) {
   return `<footer class="site-end"><div class="wrap foot">
     <a class="brand" href="${base || '#'}"><img src="${base}assets/logo-banner.svg" alt="Useless OS home" width="160" height="43"></a>
-    <div><a href="${base}story/">Why Useless?</a><a href="${base}#testing">Help test</a><a href="${source}/releases/latest">Latest release</a><a href="${source}/issues">Issues</a><a href="https://github.com/useless-os">Organization</a><a href="${base}LICENSE.txt">Non-commercial license</a></div>
+    <div><a href="${base}agents/">For agents</a><a href="${base}story/">Why Useless?</a><a href="${base}#testing">Help test</a><a href="${source}/releases/latest">Latest release</a><a href="${source}/issues">Issues</a><a href="https://github.com/useless-os">Organization</a><a href="${base}LICENSE.txt">Non-commercial license</a></div>
   </div></footer>`;
 }
 

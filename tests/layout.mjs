@@ -295,6 +295,16 @@ try {
       }
       await capture('.field-intro','isolation');
       await capture('#choose','route');
+      await page.locator('footer a[href="../agents/"]').click();
+      await page.evaluate(()=>document.fonts.ready);
+      assert.ok(await fits() && await menuFits(),'Handoff at '+width);
+      await capture('.field-intro','agent-handoff');
+      assert.equal(await page.locator('#task').inputValue(),'');
+      await page.locator('#task').selectOption('storage');
+      assert.match(await page.locator('#request').textContent(),/storage\/task.json/);
+      await page.locator('input[value=check]').check();
+      assert.match(await page.locator('#request').textContent(),/without submitting work/);
+      assert.ok(await fits(),'Task brief overflow at '+width);
       await page.locator('.topbar a[href="../how-to/"]').click();
       await page.evaluate(()=>document.fonts.ready);
       assert.ok(await fits(),'How-to index overflow at ' + width);

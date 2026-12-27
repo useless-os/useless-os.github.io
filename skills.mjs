@@ -30,11 +30,20 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
       else if (content !== read(path)) kind += ' · Updated on main';
     }
     paths.set(name, repo + path);
-    catalog.push({name, description, group, kind, category});
+    const raw_url = 'https://raw.githubusercontent.com/rpgeeganage/useless_os/main/' + path;
+    catalog.push({name, description, group, kind, category, source_url:repo+path, raw_url});
   }
 
   const entry = readClient('SKILL.md');
   add('SKILL.md', 'client', 'Client', 'Setup');
+  // The setup skill usually lives beside the checkout. Resolve its links when
+  // read over HTTP, preserving the instruction to use a reviewed checkout.
+  write('SKILL.md',entry.replace(/\]\(([^)]+)\)/g, (_,path)=>{
+    const url = new URL(path,repo);
+    assert(url.href.startsWith(repo),'Review setup skill link '+path);
+    readClient(path.split('#')[0]);
+    return ']('+url.href+')';
+  }));
   const clients = list('skills',client);
   const releaseClients = list('skills');
   const afterRelease = clients.filter(name => !releaseClients.includes(name));
@@ -94,5 +103,5 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
   assert(!page.includes('@@'), 'Unknown skill page placeholder');
   write('skills/index.html', page);
   console.log('Indexed',clientCount,'client skills and',indexed.length,'device skills.');
-  return {total:catalog.length,clients:clientCount,devices:indexed.length};
+  return {entries:catalog,total:catalog.length,clients:clientCount,devices:indexed.length};
 }

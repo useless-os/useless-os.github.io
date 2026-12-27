@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://useless-os.github.io/agents/task.schema.json",
+  "title": "Useless OS agent task",
+  "type": "object",
+  "required": [
+    "task", "title", "category", "guide", "start_url", "schema_url", "task_url", "markdown_url", "boundary",
+    "client", "device", "client_skill_url", "device_skill_url", "actions", "inputs",
+    "onboard_scope", "preflight", "instruction", "steps", "verify", "stop"
+  ],
+  "$defs": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "text": {"type": "string", "minLength": 1},
+    "site": {"type": "string", "format": "uri", "pattern": "^https://useless-os\\.github\\.io/"},
+    "skill": {"type": "string", "format": "uri", "pattern": "^https://raw\\.githubusercontent\\.com/rpgeeganage/useless_os/main/(trusted/)?skills/[^/]+/SKILL\\.md$"}
+  },
+  "properties": {
+    "task": {"$ref": "#/$defs/slug"},
+    "title": {"$ref": "#/$defs/text"},
+    "category": {"enum": ["Run", "Automate", "Inspect"]},
+    "guide": {"$ref": "#/$defs/site"},
+    "start_url": {"const": "https://useless-os.github.io/agents/start.md"},
+    "schema_url": {"const": "https://useless-os.github.io/agents/task.schema.json"},
+    "task_url": {"$ref": "#/$defs/site"},
+    "markdown_url": {"$ref": "#/$defs/site"},
+    "client": {"$ref": "#/$defs/slug"},
+    "device": {"$ref": "#/$defs/slug"},
+    "client_skill_url": {"$ref": "#/$defs/skill"},
+    "device_skill_url": {"$ref": "#/$defs/skill"},
+    "boundary": {"$ref": "#/$defs/text"},
+    "inputs": {"$ref": "#/$defs/text"},
+    "actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "instruction": {"$ref": "#/$defs/text"},
+    "steps": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/text"}},
+    "verify": {"$ref": "#/$defs/text"},
+    "stop": {"$ref": "#/$defs/text"},
+    "onboard_scope": {"enum": ["caller", "runtime", "program", "pipeline", "incident"]},
+    "preflight": {
+      "type": "object",
+      "required": ["tool", "target", "options_schema", "encoding", "require"],
+      "properties": {
+        "tool": {"const": "factory.onboard"},
+        "target": {"$ref": "#/$defs/slug"},
+        "options_schema": {"type": "object", "required": ["type", "properties", "required", "additionalProperties"]},
+        "encoding": {"$ref": "#/$defs/text"},
+        "require": {
+          "type": "object",
+          "required": ["task", "ready", "blocked", "missing_actions"],
+          "properties": {
+            "task": {"$ref": "#/$defs/slug"},
+            "ready": {"const": true},
+            "blocked": {"const": []},
+            "missing_actions": {"const": []}
+          }
+        }
+      }
+    }
+  }
+}

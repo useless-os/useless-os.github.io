@@ -144,3 +144,6 @@ pre code{color:#a7f1ba;font:14px/1.68 var(--mono)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.guide-grid a{transition:none}}
 @media(max-width:760px){
 }
+
+.task-formats{display:flex;flex-wrap:wrap;gap:0 17px;font-size:15px;font-weight:650}
+.task-formats a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:var(--rust);text-underline-offset:4px}

@@ -449,7 +449,7 @@ test('agent software factory requests match across callers and copy only the exa
 
 test('all public pages share navigation, current location and working local links', () => {
   const tasks = JSON.parse(read('how-to/tasks.json'));
-  const routes = ['', 'story/', 'skills/', 'isolation/', 'validation/', 'how-to/',
+  const routes = ['', 'agents/', 'story/', 'skills/', 'isolation/', 'validation/', 'how-to/',
     ...Object.values(tasks).map(task => new URL(task.guide).pathname.slice(1))];
   const paths = ['#start','how-to/','skills/','#demo','#deploy','isolation/','validation/','#docs'];
   let footer;

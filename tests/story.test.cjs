@@ -39,7 +39,7 @@ test('story is an edited, attributed conversation, readable without scripts', t 
 });
 
 test('both public pages lead to the story and all local return links resolve', t => {
-  const routes = new Map(['/','/skills/','/story/','/how-to/','/isolation/','/validation/'].map(route=>[route,page(t,route)]));
+  const routes = new Map(['/','/skills/','/story/','/agents/','/how-to/','/isolation/','/validation/'].map(route=>[route,page(t,route)]));
   const link = origin + '/story/';
   assert.equal(routes.get('/').querySelector('nav a[href="story/"]').href,link);
   assert.equal(routes.get('/').querySelector('main > #docs + .story-note:last-child > a').href,link);

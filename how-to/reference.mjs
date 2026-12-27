@@ -19,11 +19,11 @@ function matrix(source) {
   });
 }
 
-export function buildReferences({current,write,repo,escape,inline,styles}) {
+export function buildReferences({current,write,repo,escape,inline,styles,navigation}) {
   const files = [];
   const css = styles + readFileSync('how-to/style.css','utf8') +
               readFileSync('how-to/reference.css','utf8');
-  const script = readFileSync('navigation.js','utf8') + '\n' + readFileSync('how-to/app.js','utf8') + '\n' + readFileSync('how-to/reference.js','utf8');
+  const script = navigation + '\n' + readFileSync('how-to/app.js','utf8') + '\n' + readFileSync('how-to/reference.js','utf8');
   function page(slug,title,headline,intro,art,links,body) {
     const where = slug+'/';
     const path = where+'index.html';

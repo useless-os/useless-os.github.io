@@ -1,3 +1,4 @@
+import {taskFiles, scopeHint} from '../agents/catalog.mjs';
 import {siteHeader, siteFooter} from '../navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync, readFileSync} from 'node:fs';
@@ -39,7 +40,7 @@ const slug = title => title.toLowerCase().replaceAll(' ', '-');
 const number = n => String(n).padStart(2, '0');
 const arrow = '<span aria-hidden="true">→</span>';
 
-export function buildHowTos({current, write, repo, escape, inline, styles}) {
+export function buildHowTos({current, write, repo, escape, inline, styles, navigation}) {
   const path = 'docs/FACTORY_HOWTOS.md';
   const [, ...chapters] = current(path).trim().split(/^## /m);
   assert.equal(chapters.length, routes.length, 'Review how-to routes');
@@ -77,9 +78,10 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
   });
   const topics = guide => [guide.url,guide.task.client,guide.task.device,...guide.task.actions,
     guide.task.inputs,guide.task.instruction,guide.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'')].join(' ').replace(/\s+/g,' ');
+  const index = taskFiles(guides,repo,path,write);
   const files = [];
   const css = readFileSync('how-to/style.css','utf8');
-  const script = readFileSync('navigation.js','utf8') + '\n' + readFileSync('how-to/app.js','utf8');
+  const script = navigation + '\n' + readFileSync('how-to/app.js','utf8');
   const icon = (prefix,id) => `<svg aria-hidden="true" viewBox="0 0 44 40"><use href="${prefix}assets/menu.svg#${id}"/></svg>`;
   function render(guide) {
     const base = guide ? '../../' : '../';
@@ -127,22 +129,23 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       const filters=['All','Run','Automate','Inspect'];
       return `<div class="filters" hidden role="group" aria-label="Filter guides">${filters.map(f=>`<button type="button" data-filter="${f}" aria-pressed="${f==='All'}">${f}</button>`).join('')}<label class="task-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></svg><input type="search" autocomplete="off" aria-label="Find guides by task, skill or API" placeholder="Find a task, skill or API"></label><span role="status">${guides.length} guides</span></div>
         <p hidden class="no-guides">No guides match. Try another word or <button type="button">clear the filters</button>.</p>
-        <div class="guide-grid">${guides.map(g=>`<a href="${g.url}/" data-category="${g.category}" data-topics="${escape(topics(g))}">
+        <div class="guide-grid">${guides.map(g=>`<a href="${g.url}/" data-task-id="${g.url}" data-category="${g.category}" data-topics="${escape(topics(g))}">
         <div>${icon(base,g.icon)}<span>${g.method}</span>${arrow}</div><h2>${g.title}</h2>
         <p>${escape(g.intro)}</p></a>`).join('')}</div>`;
     }
     function brief({task}) {
       const {client,device,inputs,actions,instruction}=task;
       const request = [task.client==='github-issue'?'Use Useless OS to verify a fix for the selected GitHub issue. Leave publication off unless separately authorized.':`Use Useless OS to ${title[0].toLowerCase()+title.slice(1)}.`,
+        `Read ${index[guide.url].task_url} for the steps and verification criteria.`,
         `Use the ${client} client skill in the reviewed checkout or load ${device} with skill.read for the device steps.`,
-        `Check factory.onboard for ${guide.url} as the intended caller.${['program','rollout','service','backup','maintenance'].includes(guide.url)?' Supply the approved program and its exact isolation.':''} ${task.actions.includes('sandbox.status')?'Preserve the requested isolation on submission. ':''}You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
+        `Check factory.onboard for ${guide.url} as the intended caller. ${scopeHint(task.onboard_scope)} You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
         'Stop on missing inputs or authority. Report the result and evidence.'].join(' ');
       return `<section class="agent-brief" aria-labelledby="brief-title">
         <div class="brief-meta"><div class="eyebrow"><i class="marker"></i>Agent handoff</div>
           <h2 id="brief-title">Give your agent <br>the task.</h2>
           <dl><dt>Client skill</dt><dd><a href="${repo}skills/${client}/SKILL.md">${client} ↗</a></dd>
           <dt>Device skill</dt><dd><a href="${repo}trusted/skills/${device}/SKILL.md">${device} ↗</a></dd></dl>
-          <a class="index-link" href="../tasks.json" type="application/json">Agent task index · JSON</a>
+          <div class="task-formats"><a href="task.json" type="application/json">Task JSON</a><a href="index.md" type="text/markdown">Markdown</a><a class="index-link" href="../tasks.json" type="application/json">All tasks</a></div>
         </div>
         <div class="brief-content">
           <div class="snippet"><div><span>Agent instructions</span><button type="button" aria-live="polite" hidden data-copy>Copy task</button></div>
@@ -184,12 +187,7 @@ ${inline('script',script)}</body></html>`;
   }
   render();
   guides.forEach(render);
-  const index = Object.fromEntries(guides.map(({url,task})=>[url,{
-    ...task, guide:`https://useless-os.github.io/how-to/${url}/`,
-    client_skill_url:`https://raw.githubusercontent.com/rpgeeganage/useless_os/main/skills/${task.client}/SKILL.md`,
-    device_skill_url:`https://raw.githubusercontent.com/rpgeeganage/useless_os/main/trusted/skills/${task.device}/SKILL.md`
-  }]));
   write('how-to/tasks.json',JSON.stringify(index,null,2)+'\n');
-  const links = guides.map(g => `      <a hidden data-extra data-search="how-to ${g.method} ${escape(topics(g))}" href="how-to/${g.url}/">${g.title} <span>→</span></a>`);
-  return {files,links,count:guides.length};
+  const links = guides.map(g => `      <a hidden data-extra data-task-id="${g.url}" data-search="how-to ${g.method} ${escape(topics(g))}" href="how-to/${g.url}/">${g.title} <span>→</span></a>`);
+  return {index,files,links,count:guides.length};
 }

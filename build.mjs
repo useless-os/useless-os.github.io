@@ -1,3 +1,5 @@
+import {buildDirectory, discovery} from './agents/catalog.mjs';
+import {buildHandoff} from './agents/page.mjs';
 import {withNavigation} from './navigation.mjs';
 // Build an isolated guided preview from a reviewed, pinned Useless OS checkout.
 // The live console's transport, login and device settings never enter the build.
@@ -14,7 +16,17 @@ assert(source && client, 'Run node build.mjs /path/to/release /path/to/main');
 const current = path => readFileSync(join(client, path), 'utf8');
 const read = path => readFileSync(join(source, path), 'utf8');
 const repo = 'https://github.com/rpgeeganage/useless_os/blob/main/';
-const write = (path, text) => writeFileSync(join('dist', path), text);
+const written = [];
+const write = (path, text) => {
+  if (path.endsWith('.html') && path !== 'console/index.html') {
+    // Let clients discover the small directory before the inline stylesheet.
+    assert(text.includes('</title>'));
+    text = text.replace('</title>', () => '</title>\n'+discovery(path));
+  }
+  assert(!written.includes(path),'Duplicate output '+path);
+  written.push(path);
+  writeFileSync(join('dist', path), text);
+};
 const digest = (text, encoding = 'hex') => createHash('sha256').update(text).digest(encoding);
 function inline(tag, text) {
   assert(!text.toLowerCase().includes('</' + tag), 'Unexpected closing tag in ' + tag);
@@ -138,9 +150,9 @@ assert(!story.includes('@@') && story.includes('<style>'));
 mkdirSync('dist/story', {recursive:true});
 write('story/index.html', story);
 mkdirSync('dist/skills', { recursive:true });
-const navigation = readFileSync('navigation.js', 'utf8');
-const referenceFiles = buildReferences({current, write, repo, escape, inline, styles:sharedStyles});
-const howTos = buildHowTos({current, write, repo, escape, inline, styles:sharedStyles});
+const navigation = readFileSync('navigation.js', 'utf8') + '\n' + readFileSync('agents/tools.js','utf8');
+buildReferences({current, write, repo, escape, inline, styles:sharedStyles, navigation});
+const howTos = buildHowTos({current, write, repo, escape, inline, styles:sharedStyles, navigation});
 const catalog = buildSkills({source, client, repo, read, write, escape, inline, styles, navigation});
 let home = withNavigation(readFileSync('public/index.html', 'utf8'), '', '')
   .replaceAll('@@guideCount@@', String(howTos.count))
@@ -245,6 +257,7 @@ const aliases = {
   'LLM.md': 'inference model weights',
   'STATE.md': 'persistent files storage backup'
 };
+const references = [];
 const docs = readdirSync(join(client, 'docs')).filter(file => /^[a-z0-9_-]+\.md$/i.test(file)).sort();
 for (const file of docs) {
   const markdown = current('docs/' + file).replace(/^\x60{3}[\s\S]*?^\x60{3}/gm, '');
@@ -252,6 +265,7 @@ for (const file of docs) {
   assert(headers.length > 0, file + ' has no heading');
   const reference = {'ISOLATION.md':'isolation/', 'VALIDATION.md':'validation/'}[file];
   const url = reference || repo + 'docs/' + file;
+  references.push({title:headers[0],source_url:repo+'docs/'+file,raw_url:'https://raw.githubusercontent.com/rpgeeganage/useless_os/main/docs/'+file});
   const attrs = 'data-search="' + escape([file, aliases[file], ...headers].join(' ')) + '"';
   const link = '<a href="' + url + '">';
   if (section(home, 'id="guides"', '<!-- search-catalog -->').includes(link))
@@ -281,13 +295,16 @@ ${app}
 }
 `);
 // Check every generated page including metadata, copied text and hidden search entries.
-for (const path of ['index.html','skills/index.html','story/index.html','console/index.html','console/demo.js','app.js','how-to/tasks.json',...howTos.files,...referenceFiles]) {
+const pages = [...written.filter(path=>path.endsWith('index.html') && !path.startsWith('console/')), 'agents/index.html'];
+buildDirectory({write,current,tasks:howTos.index,skills:catalog.entries,docs:references,pages});
+buildHandoff({write,tasks:howTos.index,escape,styles:sharedStyles,inline,navigation,repo});
+for (const path of written) {
   const page = readFileSync(join('dist', path), 'utf8');
   const pinned = page.replace(/\sd="[^"]+"/g, '').match(/\bv\d+\.\d+\b|(?<![\w.])\d+\.\d+\.\d+(?![\w.])|\b[a-f0-9]{40}\b|\/releases\/tag\/|\/commit\//i);
   assert(!/useless_os\/(?:blob|tree)\/(?!main[\/"#])|useless_os\/releases\/(?!latest")/.test(page),
     path + ' must link to the latest release or main');
   assert(!pinned, path + ' exposes a version or revision. Review ' + pinned?.[0]);
-  for (const [,target,fragment] of page.matchAll(/useless_os\/(?:blob|tree)\/main\/([^"#?]+)(?:#([^"]+))?"/g)) {
+  for (const [,target,fragment] of page.matchAll(/useless_os\/(?:blob|tree)\/main\/([^"#?\s)]+)(?:#([^"\s)]+))?["\)]/g)) {
     if (!/\.(md|py|rs|log|txt)$/.test(target)) continue;
     const contents = current(target);
     if (!fragment) continue;

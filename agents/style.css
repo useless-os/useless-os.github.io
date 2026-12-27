@@ -1,0 +1,60 @@
+.handoff{grid-template-columns:1fr minmax(0,1.1fr);gap:6%}
+.handoff h1{font-size:clamp(46px,5.5vw,76px)}
+.dispatch{border:2px solid var(--ink);border-radius:21px;background:#fffdf7;box-shadow:5px 6px var(--ink);overflow:hidden;min-width:0}
+.dispatch-head{padding:14px 24px;display:flex;align-items:center;gap:18px;background:radial-gradient(#da8f435e 1px,transparent 1.2px) center/13px 13px,var(--sun);border-bottom:2px solid}
+.dispatch-head img{flex:none;transform:rotate(-5deg)}
+.dispatch-head .eyebrow{color:#80330c}
+.dispatch h2{font-size:clamp(25px,2.2vw,32px);margin-top:3px}
+.dispatch-body{padding:22px 25px 12px}
+.dispatch label{font-weight:670;font-size:16px}
+.dispatch select{display:block;color:var(--ink);font:550 16px var(--display);width:100%;padding:11px 9px;min-height:48px;border:1.5px solid;border-radius:10px;background:var(--paper);margin-top:6px;text-overflow:ellipsis}
+.dispatch .snippet{margin-top:18px}
+.dispatch .snippet>div{padding:4px 13px 4px 20px;flex-wrap:wrap;gap:0 5px}
+.dispatch .snippet button{min-height:44px;color:var(--ink);background:var(--mint);border:2px solid var(--ink);padding:6px 14px;border-radius:10px}
+.dispatch .snippet button:hover{background:#d9ffdb}
+.dispatch .snippet button:focus-visible{outline-color:#2267b5}
+.dispatch pre{padding:15px 20px 19px;font-size:14px;line-height:1.55}
+.dispatch pre code{color:var(--paper)}
+#task-url{color:var(--mint)}
+.formats{display:flex;gap:0 21px;flex-wrap:wrap;margin-top:7px}
+.formats a,.boundary a{text-decoration-color:var(--orange);text-decoration-thickness:2px;font-weight:630;color:var(--ink)}
+.formats a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.boundary,.resources{padding:clamp(36px,4.5vw,68px) 0;border-top:1px solid var(--line)}
+.boundary h2,.resources h2{font-size:clamp(32px,3.7vw,49px)}
+.boundary ol,.resources>div:last-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:20px;margin:30px 0 0}
+.boundary li{list-style:none;border-top:2px solid var(--ink);padding-top:18px;counter-increment:step}
+.boundary h3{margin:0 0 8px;line-height:1.25;letter-spacing:-.03em;font-size:21px}
+.boundary h3:before{content:counter(step,decimal-leading-zero);font:700 14px var(--mono);color:var(--rust);margin-right:11px}
+.boundary p{color:var(--muted);font-size:16px}
+.boundary code{color:#773509;background:var(--sun);font:14px var(--mono);overflow-wrap:anywhere}
+.resources .eyebrow{margin-bottom:14px}
+.resources a{display:flex;align-items:center;gap:15px;padding:18px 17px;border:2px solid var(--ink);border-radius:14px;box-shadow:3px 4px;background:#fff2d9;font-size:15px;line-height:1.4;text-decoration:none}
+.resources a:nth-child(3n+2){background:#edf8e8}
+.resources a:nth-child(3n){background:#ffe8bf}
+.resources a:hover{background:#ffdaaa}
+.resources a svg{width:42px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.resources strong{display:block;font-size:20px;line-height:1.2;margin-bottom:4px;letter-spacing:-.03em}
+.resources b{margin-left:auto;font-size:21px}
+@media(max-width:1080px){.resources>div:last-child{grid-template-columns:1fr 1fr}}
+@media(max-width:880px){
+ .handoff{grid-template-columns:minmax(0,1fr);gap:35px}
+ .handoff h1 br{display:none}
+ .boundary ol{grid-template-columns:1fr}
+ .boundary p{max-width:60ch}
+}
+@media(max-width:690px){.resources>div:last-child{grid-template-columns:1fr}}
+@media(max-width:480px){
+ .dispatch-head{gap:11px;padding:13px}
+ .dispatch-head img{width:62px;height:auto}
+ .dispatch .eyebrow{font-size:11px}
+ .dispatch-body{padding:14px 12px 8px}
+ .dispatch pre{padding:14px}
+ .dispatch .snippet>div{padding:4px 9px 4px 15px}
+ .formats{gap:0 13px}
+ .formats a{font-size:14px}
+}
+
+.choices fieldset{display:flex;gap:0 18px;flex-wrap:wrap;border:none;margin:5px 0 -9px;padding:0}
+.choices legend{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.choices fieldset label{display:flex;align-items:center;min-height:44px;font-size:15px;gap:7px;cursor:pointer}
+.choices input{width:17px;height:17px;accent-color:var(--rust);margin:0}

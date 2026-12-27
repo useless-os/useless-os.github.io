@@ -19,6 +19,14 @@ Keep the headline **Every AI agent deserves its own computer.** The next sentenc
 
 Pair each new factory task with a guide, its skill names and the JSON task index. Keep the guide discoverable from the homepage and directory search by task, skill and API. Test the combined category and search filters. Include a concrete request, what to verify and when to stop. Use `docs/VALIDATION.md` for status and a reviewed evidence file for any numbers in an interactive example. Distinguish a local fixture, a separate device and an independent trial. When a route changes, update the selector, the console preview and the route tests together. Keep release numbers and commit IDs out of public text, scripts, metadata and examples. Use “Latest release” for release links.
 
+## Make the same goal usable by a person and an agent
+
+- Link **For agents** to the [handoff page](https://useless-os.github.io/agents/). Keep the [plain instructions](https://useless-os.github.io/agents/start.md) visible from the homepage. Allow a brief to use the current goal, name one task or request a read-only check. Avoid collecting user input on the public site.
+- Keep the goal, caller, isolation and success criteria together. Ask for an absent goal. Never substitute the first example. Give the next useful step when a caller lacks access.
+- Derive HTML, Markdown and task JSON from the same reviewed inputs. Update `src/factory/tasks.json`, the matching skills and `docs/FACTORY_HOWTOS.md` in the product first. Set the readiness scope there. Keep the final **Check** and **Stop** paragraphs precise enough for a caller to decide whether to proceed.
+- Keep the discovery links in the static HTML. Optional browser tools read the page locally. Never send a token, start a job, contact a device or change a filter from those tools. Keep discovery separate from the embedded console.
+- Test the [handoff](README.md#exercise-the-handoff) when the task protocol changes. Review both modes with the keyboard, narrow screens and scripts disabled.
+
 ## Keep the paper and ink
 
 | Use | Existing style |

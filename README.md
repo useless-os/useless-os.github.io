@@ -21,6 +21,24 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node tests/layout.mjs` in another terminal. This checks the interactive illustrations and both factory outcomes, the resident and paired agent examples, all console examples, the two action paths, starter prompts, skills and the story at desktop and phone widths. Review the screenshots in `checks/`. CI keeps them for three days. A push to `main` publishes only `dist/` after the checks pass.
 
+## Give an agent a goal
+
+Send the [homepage](https://useless-os.github.io/) to a tool-capable agent that has your requirement and an approved device profile. “Do your thing” refers to that requirement. The [handoff page](https://useless-os.github.io/agents/) also offers a specific task and a separate check-only mode. Keep the user's goal, code and credentials with the caller. The website only serves public information.
+
+- Start with the [instructions](https://useless-os.github.io/agents/start.md), mirrored from `docs/AGENT_HANDOFF.md`. Every public page links to the [directory](https://useless-os.github.io/agents/index.json) via `rel=describedby`. The [Markdown list](https://useless-os.github.io/llms.txt) follows the [llms.txt proposal](https://llmstxt.org/). All three work without JavaScript.
+- Resolve a goal through `how-to/tasks.json` or `skills/index.json`. Each guide links to its own `task.json` and `index.md`. Read the inputs, caller actions, readiness options, verification and stop conditions. The [task schema](https://useless-os.github.io/agents/task.schema.json) describes the record. `docs/index.json`, `validation/checks.json` and `SKILL.md` cover further reading, recorded trials and setup.
+- The caller checks its own device over A2C. A resident agent can use `factory.discover` and `skill.read`. Never use this website as the API origin. The console here is a simulation. Optional [WebMCP](https://developer.chrome.com/docs/ai/webmcp/imperative-api) tools only search or read public page content in supporting browsers. Keep static links usable independently of the [evolving browser API](https://webmachinelearning.github.io/webmcp/).
+
+### Exercise the handoff
+
+After building the site, use a reviewed Useless OS checkout built with `cargo build --locked` and an existing local Docker Python image. Pass the image ID from `docker image inspect`. The scripted test starts a disposable loopback device, creates two temporary callers, checks denial, runs two fixed offline programs, reconnects and compares verified cleanup with the metrics. It never submits downloaded code or connects to your device.
+
+```sh
+python3 -B tests/agent_handoff.py --checkout /path/to/main --image "$LOCAL_PYTHON_IMAGE_ID"
+```
+
+Add `--public` to read the published homepage and guides instead of `dist/`. This checks the client protocol and specific tasks. Independent agents still need trials with their own tools and goals.
+
 ## Publish a how-to
 
 The [factory how-tos](https://useless-os.github.io/how-to/) are generated from `docs/FACTORY_HOWTOS.md` in the reviewed main checkout. Use [the writing guide](STYLE_GUIDE.md#write-a-factory-how-to). The [agent task index](https://useless-os.github.io/how-to/tasks.json) and every handoff use `src/factory/tasks.json` from that same checkout. The build checks client and device skill names, both action policies, titles, destinations, task examples, action names and public version labels. The browser test visits each route, checks the drawings and records the directory, repair introduction and first step.
