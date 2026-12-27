@@ -45,6 +45,12 @@ Reuse `.feature-pair`. Pair a short `.feature-copy` introduction with one workin
 
 Draw original SVGs with round joins, round caps and a dark outline. Start with a 480 × 270 viewBox and a 4-unit stroke for a large machine, or a 144 × 132 viewBox and a 3.4-unit stroke for a small object. Use one readable silhouette, a slight tilt, cream highlights, orange or green fills and just enough expression to make the object feel alive. See [board.svg](public/assets/board.svg), [server.svg](public/assets/server.svg) and [bridge.svg](public/assets/bridge.svg). Navigation symbols share [menu.svg](public/assets/menu.svg). Keep accompanying labels visible.
 
+## Keep navigation consistent
+
+Use `navigation.mjs` and `navigation.css` for every page except the embedded console. Keep the eight primary destinations in the same order. Use `aria-current` for the current section or page. Never hide destinations at a breakpoint. On phones, use the two rows of four illustrated links and maintain 44-pixel touch targets. Local links such as Workflows and All skills belong below the page heading. Keep the footer links consistent. Use ordinary links that work without scripts.
+
+Put the first task near the top. Use a concrete example for longer workflows. Show which values came from a local test and link to the corresponding guide and validation record. Verify changes in the narrowest phone view and check keyboard focus with the sticky menu.
+
 ## Write a factory how-to
 
 Start with what the resident or paired agent can do through Useless OS. Give it inputs, an authorized path, completion evidence and a stop condition. Keep privileged setup and local trials separate. A console may help diagnose a problem. The task must have an agent path that works without a console.

@@ -310,6 +310,11 @@ for (const [id, file, answer] of [
     assert.equal(body.querySelectorAll('#engine-check, #job-action, #job-confirm, #factory-refresh').length,0);
     assert.match(find('#job-report').textContent,/Matched/);
     assert.match(find('#factory-budget').textContent,/2 parallel jobs/);
+    assert.match(find('#delivery-list').textContent,/10% canary/);
+    assert.match(find('#delivery-list').textContent,/24 sampled/);
+    assert.match(find('#delivery-list').textContent,/Last service status active at/);
+    assert.match(find('#delivery-list').textContent,/Reserved today/);
+    assert.match(find('#delivery-list').textContent,/rolled back/i);
     assert.match(find('#job-window-note').textContent,/3 of 4 finished jobs verified/);
     assert.match(find('#job-breakdown').textContent,/factory.test/);
     assert.match(find('#program-timeline').textContent,/refunds.*Canary 10%/);
@@ -360,6 +365,7 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
     ['openclaw', {'claw-read':'run-27.log','claw-save':'file.write','claw-check':'shell call'}],
     ['factory-request', {'resident-job':'do sandbox.run','external-job':'POST /a2c'}],
     ['openshell', {'tests-pass':'test_total','tests-fail':'Blocked'}],
+    ['continuity', {'service-write':'POST','service-retry':'GET','service-upgrade':'pending'}],
     ['workflow', {'first-fix':'58.00',repaired:'42.00'}],
     ['deploy', {board:'Physical boot',server:'existing Debian VM'}]
   ]) {
@@ -412,5 +418,33 @@ test('agent software factory requests match across callers and copy only the exa
     find('[data-copy-source="' + id + '-source"]').click();
     await Promise.resolve();
     assert.equal(copied,find('#' + id + '-source').textContent);
+  }
+});
+
+test('all public pages share navigation, current location and working local links', () => {
+  const tasks = JSON.parse(read('how-to/tasks.json'));
+  const routes = ['', 'story/', 'skills/', 'isolation/', 'validation/', 'how-to/',
+    ...Object.values(tasks).map(task => new URL(task.guide).pathname.slice(1))];
+  const paths = ['#start','how-to/','skills/','#demo','#deploy','isolation/','validation/','#docs'];
+  let footer;
+  for (const route of routes) {
+    const dom = new JSDOM(read(route+'index.html'),{url:app+route});
+    const doc = dom.window.document;
+    const primary = doc.querySelector('.topbar .menu');
+    assert.deepEqual([...primary.querySelectorAll('a')].map(a=>a.href),paths.map(path=>app+path),route);
+    const here = paths.filter(path=>route.startsWith(path));
+    assert.deepEqual([...primary.querySelectorAll('[aria-current]')].map(a=>a.href),here.map(path=>app+path),route);
+    const links = [...doc.querySelectorAll('footer a')].map(a=>a.href.replace(/#$/,''));
+    assert.ok(links.includes(app+'LICENSE.txt') && links.includes(app+'story/'));
+    footer ??= links;
+    assert.deepEqual(links,footer,route);
+    for (const anchor of doc.querySelectorAll('a[href]')) {
+      const url = new URL(anchor.href);
+      if (url.origin !== new URL(app).origin) continue;
+      const file = url.pathname.slice(1) + (url.pathname.endsWith('/')?'index.html':'');
+      assert.ok(fs.existsSync(path.join(root,file)),route+' → '+url);
+      if (url.hash) assert.ok(read(file).includes('id="'+url.hash.slice(1)+'"'),route+' → '+url);
+    }
+    dom.window.close();
   }
 });

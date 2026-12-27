@@ -39,7 +39,7 @@ test('story is an edited, attributed conversation, readable without scripts', t 
 });
 
 test('both public pages lead to the story and all local return links resolve', t => {
-  const routes = new Map(['/','/skills/','/story/','/how-to/'].map(route=>[route,page(t,route)]));
+  const routes = new Map(['/','/skills/','/story/','/how-to/','/isolation/','/validation/'].map(route=>[route,page(t,route)]));
   const link = origin + '/story/';
   assert.equal(routes.get('/').querySelector('nav a[href="story/"]').href,link);
   assert.equal(routes.get('/').querySelector('main > #docs + .story-note:last-child > a').href,link);
@@ -52,6 +52,7 @@ test('both public pages lead to the story and all local return links resolve', t
       continue;
     }
     if (url.origin !== origin) {
+      if (url.href==='https://github.com/useless-os' || url.href==='https://github.com/rpgeeganage/useless_os/issues') continue;
       assert.match(url.href,/^https:\/\/github\.com\/rpgeeganage\/useless_os(?:$|\/blob\/main\/|\/releases\/latest$)/);
     } else if (url.pathname !== '/LICENSE.txt') {
       const target = routes.get(url.pathname);

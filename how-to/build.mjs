@@ -1,4 +1,4 @@
-import {fieldHead} from './reference.mjs';
+import {siteHeader, siteFooter} from '../navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync, readFileSync} from 'node:fs';
 
@@ -13,6 +13,8 @@ const routes = [
   ['repair', 'Repair a refund bug', 'Run', 'toolbox', 'factory.execute', '50 − 8', '42'],
   ['program', 'Run a factory program', 'Automate', 'gears', 'factory.objective', 'One goal', 'Verified set'],
   ['rollout', 'Check and advance a release', 'Automate', 'rocket', 'factory.rollout', 'Canary', 'Healthy release'],
+  ['service', 'Run a stateful service', 'Automate', 'terminal', 'factory.rollout', 'Stable release', 'Saved state'],
+  ['maintenance', 'Monitor and recover a program', 'Automate', 'lens', 'factory.schedule', 'Paused timer', 'Recovery'],
   ['model', 'Delegate a fix to a local model', 'Automate', 'chip', 'A2A', '3 roles', '1 local model'],
   ['quality', 'Guard a change with regression tests', 'Automate', 'toolbox', 'factory.execute', 'Examples', 'Test suite'],
   ['pool', 'Schedule work across devices', 'Automate', 'chip', 'factory.jobs', 'Queue', 'One owner'],
@@ -67,10 +69,8 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
     return {url, task, title, intro, i, steps, category, icon, method, from, to};
   });
   const files = [];
-  const sharedEnd = styles.indexOf('.head,.foot');
-  assert(sharedEnd > 0, 'Review shared typography and reset');
   const css = readFileSync('how-to/style.css','utf8');
-  const script = readFileSync('how-to/app.js','utf8');
+  const script = readFileSync('navigation.js','utf8') + '\n' + readFileSync('how-to/app.js','utf8');
   const icon = (prefix,id) => `<svg aria-hidden="true" viewBox="0 0 44 40"><use href="${prefix}assets/menu.svg#${id}"/></svg>`;
   function render(guide) {
     const base = guide ? '../../' : '../';
@@ -103,7 +103,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       assert(!source.includes('\x60\x60\x60') && !source.includes('\n'),source);
       return `<p>${words(source)}</p>`;
     }
-    const heading = guide ? title.replace(/(factory metrics|a factory program|a release|before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
+    const heading = guide ? title.replace(/(a stateful service|recover a program|factory metrics|a factory program|a release|before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
     const art = guide ? `<div class="sample-card">
       <div><span>Example</span><code>${guide.method}</code></div>
       <div class="drawing">${icon(base,guide.icon)}<svg class="trail" aria-hidden="true" viewBox="0 0 92 45"><path d="M3 29C9 6 56 3 49 24S21 22 40 14Q63 4 87 30m-2-16 2 16-17 2"/></svg><img src="${base}assets/test-box.svg" alt=""></div>
@@ -125,7 +125,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       const {client,device,inputs,actions,instruction}=task;
       const request = [task.client==='github-issue'?'Use Useless OS to verify a fix for the selected GitHub issue. Leave publication off unless separately authorized.':`Use Useless OS to ${title[0].toLowerCase()+title.slice(1)}.`,
         `Use the ${client} client skill in the reviewed checkout or load ${device} with skill.read for the device steps.`,
-        `Check factory.onboard for ${guide.url} as the intended caller.${['program','rollout'].includes(guide.url)?' Supply the approved program and its exact isolation.':''} ${task.actions.includes('sandbox.status')?'Preserve the requested isolation on submission. ':''}You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
+        `Check factory.onboard for ${guide.url} as the intended caller.${['program','rollout','service','maintenance'].includes(guide.url)?' Supply the approved program and its exact isolation.':''} ${task.actions.includes('sandbox.status')?'Preserve the requested isolation on submission. ':''}You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
         'Stop on missing inputs or authority. Report the result and evidence.'].join(' ');
       return `<section class="agent-brief" aria-labelledby="brief-title">
         <div class="brief-meta"><div class="eyebrow"><i class="marker"></i>Agent handoff</div>
@@ -162,11 +162,11 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
 <link rel="canonical" href="https://useless-os.github.io/${where}">
 <link rel="icon" href="${base}assets/logo.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/bricolage.woff2">
-${inline('style',(styles.slice(0,sharedEnd) + css).replaceAll('url("assets/',`url("${base}assets/`))}</head>
+${inline('style',(styles + css).replaceAll('url("assets/',`url("${base}assets/`))}</head>
 <body><a class="skip" href="#main">Skip to content</a>
-${fieldHead(base,where)}
+${siteHeader(base,where)}
 <main id="main" class="wrap">${hero}${guide?article(guide):listing()}</main>
-<footer class="wrap"><span>Useless OS · <a href="${base}LICENSE.txt">Non-commercial use</a></span><a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a></footer>
+${siteFooter(base)}
 ${inline('script',script)}</body></html>`;
     mkdirSync('dist/'+where,{recursive:true});
     write(where+'index.html',page);

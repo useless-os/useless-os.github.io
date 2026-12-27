@@ -1,3 +1,4 @@
+import {withNavigation} from './navigation.mjs';
 // Build an isolated guided preview from a reviewed, pinned Useless OS checkout.
 // The live console's transport, login and device settings never enter the build.
 import assert from 'node:assert/strict';
@@ -121,12 +122,16 @@ write('console/index.html', frame);
 // from Markdown into the page.
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const styles = readFileSync('public/style.css', 'utf8');
+const [reset, homepage] = readFileSync('public/style.css', 'utf8').split('/* navigation */');
+assert(reset && homepage, 'Keep the shared navigation after the site reset');
+const sharedStyles = reset + readFileSync('navigation.css','utf8');
+const styles = sharedStyles + homepage;
+write('style.css', styles);
 // The edited conversation is a static article. Only its public source links
 // and bundled stylesheet are resolved at build time.
 const storyStyle = styles.replaceAll('url("assets/', 'url("../assets/') +
   '\n' + readFileSync('story/style.css','utf8');
-const story = readFileSync('story/index.html','utf8')
+const story = withNavigation(readFileSync('story/index.html','utf8'), '../', 'story/')
   .replace('<!-- styles -->', () => inline('style', storyStyle))
   .replaceAll('@@repo@@',repo);
 assert(!story.includes('@@') && story.includes('<style>'));
@@ -134,10 +139,10 @@ mkdirSync('dist/story', {recursive:true});
 write('story/index.html', story);
 mkdirSync('dist/skills', { recursive:true });
 const navigation = readFileSync('navigation.js', 'utf8');
-const referenceFiles = buildReferences({current, write, repo, escape, inline, styles});
-const howTos = buildHowTos({current, write, repo, escape, inline, styles});
+const referenceFiles = buildReferences({current, write, repo, escape, inline, styles:sharedStyles});
+const howTos = buildHowTos({current, write, repo, escape, inline, styles:sharedStyles});
 const catalog = buildSkills({source, client, repo, read, write, escape, inline, styles, navigation});
-let home = readFileSync('public/index.html', 'utf8')
+let home = withNavigation(readFileSync('public/index.html', 'utf8'), '', '')
   .replaceAll('@@guideCount@@', String(howTos.count))
   .replaceAll('@@total@@', String(catalog.total))
   .replaceAll('@@clients@@', String(catalog.clients))
@@ -145,7 +150,7 @@ let home = readFileSync('public/index.html', 'utf8')
 assert(!home.includes('@@'), 'Missing homepage data');
 // Keep the interactive example tied to actions actually exercised by the live check.
 const project = section(home, 'id="deploy"', 'id="uses"');
-const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py') + current('scripts/factory_benchmark.py') + current('scripts/controller_smoke.py');
+const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py') + current('scripts/factory_benchmark.py') + current('scripts/controller_smoke.py') + current('scripts/continuity_smoke.py') + current('scripts/service_smoke.py');
 const benchmark = JSON.parse(current('docs/validation/controller.json'));
 assert(benchmark.scripted && !benchmark.independent && benchmark.physical_devices === 0);
 assert.equal(benchmark.projects.length,4);
@@ -159,6 +164,16 @@ assert(programs.scripted && programs.hosts===1 && programs.physical_trials===0);
 assert.deepEqual(programs.activated_and_invoked,['go','make','node','python','rust']);
 for (const check of ['two_repositories','partial_group_rejected','failed_probe_recovery','scoped_metrics']) {
   assert(programs.passed.includes(check),'Review program evidence for '+check);
+}
+const continuity = JSON.parse(current('docs/validation/continuity.json'));
+assert(continuity.scripted && !continuity.external_writes && continuity.physical_trials===0);
+const evidence = continuity.checks.flatMap(({script,passed})=>{
+  assert(current(script).length);
+  return passed;
+});
+for (const result of ['continuous_baseline','serve_during_build','approved_cross_revision_rollback',
+  'fault_rollback','one_approved_repair','agent_service_start','duplicate_write','failed_health_rollback']) {
+  assert(evidence.includes(result), 'Review service and recovery evidence for '+result);
 }
 const factory = current('src/factory.rs');
 const policies = ['trusted', 'image'].map(dir => JSON.parse(current(dir + '/policy.json')).actions);
@@ -186,6 +201,7 @@ const extras = [...howTos.links];
 const aliases = {
   'ISOLATION.md': 'microVM Firecracker Kata microkernel sandbox gateway routing container factory.onboard',
   'VALIDATION.md': 'validation tracker results live hardware physical Raspberry Pi conformance',
+  'FACTORY_CONTINUITY.md': 'continuous deployment canary gated approval service API rollback snapshots budgets SQLite storage cleanup health repair incidents maintenance',
   'FACTORY_AUTONOMY.md': 'factory.negotiate factory.objective factory.progress factory.rollout factory.memory factory.schedule programs specialists maintenance canary shared builds',
   'FACTORY_OPERATIONS.md': 'factory.metrics Prometheus dashboards extraction gauges factory.prepare offline wheel cache coverage reviews controller scheduling deployment promotion rollback worker health device pool queue',
   'FACTORY_HOWTOS.md': 'how-to recipes sandbox recovery factory.resume --recover Go Node Rust issue draft observability collector isolation',

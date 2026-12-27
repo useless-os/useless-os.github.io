@@ -15,7 +15,8 @@ function load(t, route) {
   for (const link of doc.querySelectorAll('a, img, use, link[rel=icon]')) {
     const url = new URL(link.getAttribute('href') || link.getAttribute('src'), doc.URL);
     if (url.origin !== origin) {
-      assert.ok(url.href.startsWith('https://github.com/rpgeeganage/useless_os/'));
+      assert.ok(url.href==='https://github.com/useless-os' ||
+        /^https:\/\/github\.com\/rpgeeganage\/useless_os(?:\/|$)/.test(url.href),url.href);
       continue;
     }
     const local='dist'+url.pathname+(url.pathname.endsWith('/')?'index.html':'');
@@ -30,7 +31,7 @@ function load(t, route) {
 
 test('how-to directory is navigable with or without category filtering', t=>{
   const doc=load(t,'/how-to/');
-  for (const [label,count] of [['Run',7],['Automate',9],['Inspect',5],['All',21]]) {
+  for (const [label,count] of [['Run',7],['Automate',11],['Inspect',5],['All',23]]) {
     doc.querySelector('[data-filter="'+label+'"]').click();
     assert.equal(doc.querySelector('[aria-pressed=true]').textContent,label);
     assert.equal(doc.querySelectorAll('[data-category]:not([hidden])').length,count);

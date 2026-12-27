@@ -139,6 +139,10 @@ factoryData = {total:5, observed_ms:sampleTime, jobs:[
 renderPrograms([{caller:'builder',program:'refunds',name:'refund-repair',status:'completed',
   submitted_ms:sampleTime-60000,health:'passed',percent:10,
   stages:[{job:'fix-refunds',stage:'verify-refunds',status:'completed',duration_ms:6100}]}]);
+renderDelivery([{caller:'builder',program:'refunds',health:'passed',percent:10,checked_ms:sampleTime-5000,
+  schedule_enabled:true,service:"active",service_observed_ms:sampleTime-18000,decision:'soaking',samples:24,failed:0,slow:0,
+  budget:{objectives:1,calls:4,cost_micros:4800},
+  incidents:[{cause:'output_mismatch',recovery:'rolled_back',status:'repaired',detected_ms:sampleTime-83000,verified_ms:sampleTime-60000}]}]);
 renderAnalytics({window:5,terminal:4,verified_clear:3,queue:{p95_ms:200},
   execution:{p95_ms:Math.max(...factoryData.jobs.filter(j=>j.finished_ms).map(j=>j.finished_ms-j.started_ms))},
   recovered:1,retried:1,cleanup_pending:0,export_attention:1,estimated_cost_micros:4800,

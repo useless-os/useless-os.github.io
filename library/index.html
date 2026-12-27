@@ -22,26 +22,17 @@
   <symbol id="shield" viewBox="0 0 72 60"><path fill="#ffd8a4" d="M36 4Q25 11 11 11q0 34 25 45 25-11 25-45Q48 11 36 4Z"/><path fill="#93e7a5" d="M36 11q-10 6-18 6 0 23 18 32 18-10 18-32-9 0-18-6Z"/><path stroke-width="4" d="m27 30 7 6 12-15"/></symbol>
   <symbol id="report" viewBox="0 0 72 60"><path fill="#ffbe77" d="M13 9h37v46H13Z"/><path fill="#fff9ee" d="M18 4h28l9 10v36H18Z"/><path d="M25 16h17M25 24h23M25 32h12"/><circle cx="52" cy="41" r="13" fill="#92ebab"/><path stroke-width="3" d="m46 41 4 4 8-9"/></symbol>
 </svg>
-<header class="topbar">
-  <div class="wrap head">
-    <a class="brand" href="../"><img src="../assets/logo-banner.svg" alt="Useless OS home" width="188" height="50"></a>
-    <nav aria-label="Skills" class="menu">
-      <a href="#flow"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#path"/></svg><span>Workflows</span></a>
-      <a href="#builds"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#disk"/></svg><span>Builds</span></a>
-      <a href="#catalog"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#toolbox"/></svg><span>All skills</span></a>
-      <a href="../how-to/"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#path"/></svg><span>How-tos</span></a>
-      <a href="../#docs"><svg class="menu-icon" aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#book"/></svg><span>Docs</span></a>
-      <svg class="menu-paw" aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#paw"/></svg>
-    </nav>
-    <a class="github" href="@@skill:useless-os@@">SKILL.md <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
-  </div>
-</header>
+<!-- navigation -->
 <main class="wrap">
   <section class="shelf-head">
     <div>
       <div class="eyebrow"><span class="marker"></span> Field guide · Useless OS</div>
       <h1>The skills library.</h1>
       <p>From setting up a workspace to checking yesterday’s results, follow an agent through a task or <a href="#catalog">search all @@total@@ skills</a>.</p>
+      <nav class="shelf-links" aria-label="In the skills library">
+        <a href="#flow">Workflows</a><a href="#builds">Builds</a><a href="#catalog">All skills</a>
+        <a class="root-skill" href="@@skill:useless-os@@">SKILL.md ↗</a>
+      </nav>
     </div>
     <svg viewBox="0 0 340 205" class="shelf-art" aria-hidden="true">
       <ellipse fill="#efd2a2" cx="174" cy="184" rx="143" ry="10"/>
@@ -125,7 +116,11 @@
           <li><svg class="sketch" aria-hidden="true"><use href="#shield"/></svg><strong>Send one job</strong>Use <code>factory.submit</code> for a project or <code>sandbox.run</code> for Python when enabled. For a small Python goal with tests and an expected answer, use <code>factory.solve</code>.<a href="@@skill:software-factory@@">Factory skill ↗</a></li>
           <li><svg class="sketch" aria-hidden="true"><use href="#report"/></svg><strong>Check the work</strong>Poll <code>factory.status</code>. Check verification and cleanup. For a repair, collect the signed evidence with <code>factory.artifacts</code>.<a href="@@skill:verify-change@@">Verify a patch ↗</a></li>
         </ol>
-        <p><strong>Experimental on main.</strong> Choose a <a href="../how-to/">guide for your agent</a> or read the <a href="../how-to/tasks.json">JSON task index</a>. Use <a href="@@skill:github-issue@@">GitHub issue intake</a>, <a href="@@skill:incident-intake@@">alert intake</a>, <a href="@@skill:factory-observability@@">job diagnostics</a> or <a href="@@skill:check-isolation@@">isolation checks</a>. Check the <a href="@@repo@@docs/FEATURES.md">device limits</a>. <a href="../how-to/prepare/">Inspect source</a> with <code>factory.prepare</code>. Choose Docker, OpenShell or an experimental gVisor or Kata adapter. A paired controller can <a href="../how-to/pool/">schedule jobs</a> and <a href="../how-to/delivery/">roll back a worker</a>. <a href="@@skill:repair-project@@">Repair a project</a> with a device pipeline. <a href="@@repo@@docs/GUIDE.md#monitor-the-factory">Follow jobs in the console</a>. Python generation needs a model and device opt-in. <a href="@@repo@@docs/SOFTWARE_FACTORY.md#define-a-role">Roles</a> use the configured model. Native workers share service permissions. For a long-running service, use the <a href="@@repo@@docs/AGENT_DEPLOYMENT.md">local deployment guide ↗</a></p>
+        <div class="handoff-notes">
+          <div><h3>Start on main</h3>Choose a <a href="../how-to/">how-to</a> or the <a href="../how-to/tasks.json">JSON task index</a>. Check <a href="@@repo@@docs/FEATURES.md">device limits</a>, <a href="@@skill:check-isolation@@">isolation</a> and <a href="../how-to/prepare/">repository approval</a>. Python generation and <a href="@@repo@@docs/SOFTWARE_FACTORY.md#define-a-role">model roles</a> need configured inference.</div>
+          <div><h3>Send the work</h3>Start with <a href="@@skill:github-issue@@">a GitHub issue</a> or <a href="@@skill:incident-intake@@">an alert</a>. <a href="@@skill:repair-project@@">Repair the project</a>, <a href="../how-to/pool/">schedule jobs</a> and <a href="../how-to/delivery/">roll back a worker</a>. Use the <a href="../isolation/">approved runtime</a>.</div>
+          <div><h3>Operate the service</h3><a href="../how-to/service/">Run a stateful API</a> or <a href="../how-to/maintenance/">check recovery</a>. Inspect <a href="@@skill:factory-observability@@">job diagnostics</a> in the <a href="@@repo@@docs/GUIDE.md#monitor-the-factory">console</a>. A <a href="@@repo@@docs/AGENT_DEPLOYMENT.md">native service</a> shares service permissions.</div>
+        </div>
       </article>
     </div>
   </section>
@@ -164,9 +159,7 @@
     <button id="more" class="button" type="button" hidden>Show more skills</button>
   </section>
 </main>
-<footer class="wrap foot"><a class="brand" href="../"><img src="../assets/logo-banner.svg" alt="Useless OS home" width="180" height="48"></a>
-  <div><a href="../story/">Why Useless?</a><a href="../#demo">Try the console</a><a href="@@repo@@docs/SKILLS.md">Skills guide</a><a href="@@repo@@docs/POLICY.md">Permissions</a><a href="../LICENSE.txt">Non-commercial license</a></div>
-</footer>
+<!-- footer -->
 <!-- script -->
 </body>
 </html>

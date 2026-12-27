@@ -1,3 +1,4 @@
+import {withNavigation} from './navigation.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
@@ -76,7 +77,7 @@ export function buildSkills({source, client, repo, read, write, escape, inline, 
     </li>`).join('');
   const filters = ['Setup','Images','Deployment',...Object.values(groups)].map(label => '<option>' + escape(label) + '</option>').join('');
   const homeStyles = styles.replaceAll('url("assets/', 'url("../assets/');
-  const page = file('index.html')
+  const page = withNavigation(file('index.html'), '../', 'skills/')
     .replace('<!-- styles -->', () => inline('style',homeStyles + '\n' + file('style.css')))
     .replace('<!-- script -->', () => inline('script',file('app.js') + '\n' + navigation))
     .replace('<!-- entries -->', () => entries)

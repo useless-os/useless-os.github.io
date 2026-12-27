@@ -7,6 +7,7 @@
   const sections = Array.from(menu.querySelectorAll('a[href^="#"]'), link => ({
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);
+  const page = menu.querySelector('a[aria-current]');
   let active;
   let hover;
   let scheduled = false;
@@ -15,14 +16,19 @@
     scheduled = false;
     const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
     const line = Math.min(180, window.innerHeight / 2);
-    const current = sections.filter(item => bottom || item.section.getBoundingClientRect().top <= line).at(-1)?.link;
+    const current = sections.find(item => {
+      if (bottom) return item.link.hash === '#docs';
+      const start = item.section.getBoundingClientRect();
+      const end = item.link.hash === '#deploy' ? document.getElementById('continuity')?.getBoundingClientRect() : start;
+      return start.top <= line && (end || start).bottom > line;
+    })?.link;
     if (active !== current) {
       active?.removeAttribute('aria-current');
       active = current;
       active?.setAttribute('aria-current', 'location');
     }
 
-    const link = menu.querySelector('a:focus-visible') || hover || active;
+    const link = menu.querySelector('a:focus-visible') || hover || active || page;
     if (!link?.offsetWidth || link.getAttribute('href') === 'story/') {
       paw.classList.remove('visible');
       return;
@@ -31,6 +37,7 @@
     const width = paw.getBoundingClientRect().width;
     const x = Math.min(center + width * .68, menu.offsetWidth - width);
     paw.style.setProperty('--paw-x', x + 'px');
+    paw.style.setProperty('--paw-y', link.offsetTop + 'px');
     paw.classList.add('visible');
   }
   function schedule() {

@@ -21,15 +21,15 @@ try {
         }
       };
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-      const menuFits = () => page.locator('.menu a:visible').evaluateAll(links =>
-        links.length >= 4 && links.every(link =>
+      const menuFits = () => page.locator('.topbar .menu a:visible').evaluateAll(links =>
+        links.length === 8 && links.every(link =>
           link.offsetHeight >= 44 && link.querySelector('span').getClientRects().length === 1 &&
           link.querySelector('use').getBBox().width > 0));
       const pawFollows = href => page.waitForFunction(target => {
         const link = document.querySelector('.menu a[href="' + target + '"]').getBoundingClientRect();
         const paw = document.querySelector('.menu-paw.visible')?.getBoundingClientRect();
         const offset = paw && paw.left - (link.left + link.width / 2);
-        return paw && offset >= 0 && offset < paw.width;
+        return paw && Math.abs(paw.top - link.top) < 11 && offset >= 0 && offset < paw.width;
       }, href);
       await capture('.hero', 'hero');
       assert.ok(await fits(), 'Homepage overflows at ' + width);
@@ -47,7 +47,7 @@ try {
           dog.bottom <= area.bottom + 2 && getComputedStyle(img).objectFit === 'contain';
       }), 'Incomplete dog at ' + width);
       const probes = width === 1440 ?
-        [366,375,396,476,551,761,901,981,1051,1081,1131,1221,1261,1366,width] : [width];
+        [366,375,396,476,551,620,621,760,761,901,981,1051,1081,1131,1221,1261,1366,width] : [width];
       for (const probe of probes) {
         if (probes.length > 1) await page.setViewportSize({width:probe,height:940});
         assert.ok(await page.locator('.pitch .button').evaluateAll(
@@ -190,6 +190,7 @@ try {
         ['workflow',['first-fix','repaired']],
         ['delivery',['run-preparation','run-queue','run-checks','run-rollback']],
         ['deploy', ['board', 'server']],
+        ['continuity', ['service-write','service-retry','service-upgrade']],
         ['openshell', ['tests-pass', 'tests-fail']],
         ['factory-request', ['resident-job', 'external-job']]
       ]) {
@@ -232,9 +233,10 @@ try {
       await page.locator('#review').waitFor();
       await page.evaluate(() => document.fonts.ready);
       assert.ok(await menuFits(),'Skills menu at ' + width);
-      await page.locator('.menu a[href="#flow"][aria-current="location"]').waitFor();
+      await page.locator('.menu a[href="../skills/"][aria-current="page"]').waitFor();
       await page.mouse.move(0,0);
-      await pawFollows('#flow');
+      await pawFollows('../skills/');
+      assert.equal(await page.locator('.shelf-links a').count(),4);
       await capture('.shelf-head','skills');
       await capture('#flow','review');
       await capture('#builds','coverage');
@@ -270,7 +272,7 @@ try {
       await page.locator('[data-scope="Open"]').click();
       assert.equal(await page.locator('article[data-state="Passed"]:visible').count(),0);
       assert.ok(await page.locator('#physical-hardware').isVisible());
-      await page.locator('.field-head a[href="../isolation/"]').click();
+      await page.locator('.topbar a[href="../isolation/"]').click();
       await page.evaluate(()=>document.fonts.ready);
       for (const choice of ['managed','container','gateway','gvisor','microvm']) {
         await page.locator('[aria-controls="route-'+choice+'"]').click();
@@ -280,7 +282,7 @@ try {
       }
       await capture('.field-intro','isolation');
       await capture('#choose','route');
-      await page.locator('.field-head a[href="../how-to/"]').click();
+      await page.locator('.topbar a[href="../how-to/"]').click();
       await page.evaluate(()=>document.fonts.ready);
       assert.ok(await fits(),'How-to index overflow at ' + width);
       await capture('.field-intro','field');
@@ -291,6 +293,15 @@ try {
         await page.goto(url);
         await page.evaluate(()=>document.fonts.ready);
         assert.ok(await fits(),url+' overflow at '+width);
+        assert.ok(await menuFits(),url+' menu at '+width);
+        assert.ok(await page.locator('.topbar [aria-current=true][href="../../how-to/"]').isVisible());
+        if (url.endsWith('/service/')) {
+          await page.locator('a[href="#step-1"]').click();
+          await page.waitForFunction(() => {
+            const top = document.getElementById('step-1').getBoundingClientRect().top;
+            return top >= document.querySelector('.topbar').getBoundingClientRect().bottom - 1 && top < innerHeight;
+          });
+        }
         assert.ok(await page.locator('.drawing use').evaluate(s=>s.getBBox().width>0));
         if (url.endsWith('/metrics/')) await capture('.field-intro','metrics');
         if (url.endsWith('/program/')) await capture('.field-intro','program');

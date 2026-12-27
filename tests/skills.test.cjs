@@ -27,7 +27,7 @@ function openPage(t, path = 'skills/', hash = '') {
 test('catalog links point to current guides and distinguish client and device skills', t => {
   const doc = openPage(t);
   const base = 'https://github.com/rpgeeganage/useless_os/blob/';
-  const pin = doc.querySelector('.github').href.slice(base.length).split('/')[0];
+  const pin = doc.querySelector('.root-skill').href.slice(base.length).split('/')[0];
   assert.equal(pin,'main');
   assert.equal(doc.querySelectorAll('.recipes [data-group=client]').length,20);
   assert.equal(doc.querySelectorAll('.recipes [data-group=device]').length,101);

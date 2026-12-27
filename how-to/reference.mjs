@@ -1,13 +1,6 @@
+import {siteHeader, siteFooter} from '../navigation.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync, readFileSync} from 'node:fs';
-
-// The guide directory, individual tasks and both reference pages share navigation.
-export function fieldHead(base, active) {
-  const pages = [['how-to/', 'How-tos'], ['skills/', 'Skills'], ['isolation/', 'Isolation'],
-                 ['validation/', 'Validation'], ['#docs', 'Docs']];
-  return `<header class="wrap field-head"><a href="${base}" class="brand"><img src="${base}assets/logo-banner.svg" width="188" height="50" alt="Useless OS home"></a>
-<nav aria-label="Main">${pages.map(([path,label])=>`<a href="${base}${path}"${active.startsWith(path)?` aria-current="${active===path?'page':'true'}"`:''}>${label}</a>`).join('')}</nav></header>`;
-}
 
 function matrix(source) {
   const sections = source.split(/^## /m).slice(1);
@@ -28,9 +21,9 @@ function matrix(source) {
 
 export function buildReferences({current,write,repo,escape,inline,styles}) {
   const files = [];
-  const css = styles.slice(0,styles.indexOf('.head,.foot')) + readFileSync('how-to/style.css','utf8') +
+  const css = styles + readFileSync('how-to/style.css','utf8') +
               readFileSync('how-to/reference.css','utf8');
-  const script = readFileSync('how-to/app.js','utf8') + '\n' + readFileSync('how-to/reference.js','utf8');
+  const script = readFileSync('navigation.js','utf8') + '\n' + readFileSync('how-to/app.js','utf8') + '\n' + readFileSync('how-to/reference.js','utf8');
   function page(slug,title,headline,intro,art,links,body) {
     const where = slug+'/';
     const path = where+'index.html';
@@ -48,13 +41,13 @@ export function buildReferences({current,write,repo,escape,inline,styles}) {
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/bricolage.woff2">
 ${inline('style',css.replaceAll('url("assets/','url("../assets/'))}</head>
 <body><a class="skip" href="#main">Skip to content</a>
-${fieldHead('../',where)}
+${siteHeader('../',where)}
 <main id="main" class="wrap">
 <section class="field-intro"><div>
 <div class="eyebrow"><i class="marker"></i>${title} <span>· Experimental on main</span></div>
 <h1>${headline}</h1><p>${escape(intro)}</p><div class="task-links">${links}</div></div>${art}</section>
 ${body}</main>
-<footer class="wrap"><span>Useless OS · <a href="../LICENSE.txt">Non-commercial use</a></span><a href="https://github.com/rpgeeganage/useless_os/releases/latest">Latest release ↗</a></footer>
+${siteFooter('../')}
 ${inline('script',script)}</body></html>`);
     files.push(path);
   }

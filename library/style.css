@@ -85,7 +85,6 @@
   .library .lead{font-size:17px}
   .recipe{padding:19px 20px 21px}
   .recipe strong{margin:10px 0 8px}
-  .library .foot>div{gap:12px 20px}
 }
 @media(max-width:495px){
   .filters .search,.filters select{flex:1 1 100%;width:100%}
@@ -94,7 +93,15 @@
   .panels .sketch{width:48px;height:42px}
   .panels li:not(:last-child):before{left:23px;top:56px}
   .panels li:not(:last-child):after{left:18px}
-  .library .github{padding:7px 9px}
   .skill-links{font-size:13px}
-  .library .head nav{font-size:13px}
 }
+.shelf-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;margin-top:16px;font-size:16px;font-weight:650}
+.shelf-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#c85211}
+.shelf-links a:hover{color:#993c09}
+@media(max-width:460px){
+  .shelf-links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+}
+.handoff-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:26px 4%;background:#ffe7bf;border-top:1px solid #e0bb86;border-radius:0 0 18px 18px;font-size:16px;color:var(--muted)}
+.handoff-notes h3{font-size:20px;color:var(--ink);margin-bottom:8px}
+.handoff-notes a{text-decoration-color:#c85211}
+@media(max-width:820px){.handoff-notes{grid-template-columns:1fr;gap:18px}}
