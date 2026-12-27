@@ -129,13 +129,16 @@ factoryData = {total:5, observed_ms:sampleTime, jobs:[
       ['implement','completed',600],start,['test','passed',900],cleanup,start,['holdout','failed',450],cleanup,
       ['implement','completed',800],start,['test','passed',880],cleanup,start,['holdout','passed',420],cleanup,
       ['review','completed',500],['attest','signed',30]]),
-    verification:'passed', coverage_percent:92, review_votes:[true], attempt:2, max_attempts:2, stage:'attest', telemetry:'exported', agent_calls:4, estimated_cost_micros:4800, dependency_count:0, inventory_partial:true},
+    verification:'passed', quality:{slowest_case_ms:420,integration_passed:2,mutations_killed:1}, coverage_percent:92, review_votes:[true], attempt:2, max_attempts:2, stage:'attest', telemetry:'exported', agent_calls:4, estimated_cost_micros:4800, dependency_count:0, inventory_partial:true},
   jobExample('sample-build','log-reviewer','running','factory.submit',5000,[start,build]),
   {...jobExample('sample-test','broken-suite','failed','factory.submit',30000,
     [start,build,['factory.test','failed',920],cleanup]), attention:['inspect_job']},
   {...jobExample('sample-export','queued-export','completed','sandbox.run',42000,
     [start,['run','passed',120],cleanup]), telemetry:'queued', attention:['export_queued']}
 ]};
+renderPrograms([{caller:'builder',program:'refunds',name:'refund-repair',status:'completed',
+  submitted_ms:sampleTime-60000,health:'passed',percent:10,
+  stages:[{job:'fix-refunds',stage:'verify-refunds',status:'completed',duration_ms:6100}]}]);
 renderAnalytics({window:5,terminal:4,verified_clear:3,queue:{p95_ms:200},
   execution:{p95_ms:Math.max(...factoryData.jobs.filter(j=>j.finished_ms).map(j=>j.finished_ms-j.started_ms))},
   recovered:1,retried:1,cleanup_pending:0,export_attention:1,estimated_cost_micros:4800,

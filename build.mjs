@@ -58,6 +58,7 @@ const files = section(markup, '<div class="panel is-on" data-panel="files"', '<d
 const factoryPanel = section(markup, '<div class="panel" data-panel="factory"', '<div class="panel" data-panel="agents"')
   .replace(/<div class="factory-tools">[\s\S]*?<\/div>/, '')
   .replace(/<label id="route-picker"[\s\S]*?<\/label>/, '')
+  .replace(/<button id="metrics-export".*?<\/button>/, '')
   .replace(/<button id="engine-check".*?<\/button>/, '')
   .replace(/<button type="button" id="job-action"[\s\S]*?<\/div>/, '')
   .replace('Checking device jobs…', 'Sample jobs · Read only')
@@ -74,7 +75,7 @@ const renderers = [
   section(script, 'function uiNode(', 'function closeConfirmation()'),
   section(script, 'function renderJob(', '  const control = get("job-action")')
     .replace(/^  if \(pendingAction .*$/m, '') + '}\n',
-  section(script, 'function renderAnalytics(a)', 'function updateFactoryNote()'),
+  section(script, 'function renderPrograms(rows = [])', 'function updateFactoryNote()'),
   section(script, 'function escapeHtml(', 'function setStatus('),
   section(script, 'function fileButtons(', 'async function previewFile('),
   section(script, 'function growPrompt(', 'promptBox.addEventListener("input"')
@@ -144,7 +145,7 @@ let home = readFileSync('public/index.html', 'utf8')
 assert(!home.includes('@@'), 'Missing homepage data');
 // Keep the interactive example tied to actions actually exercised by the live check.
 const project = section(home, 'id="deploy"', 'id="uses"');
-const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py') + current('scripts/factory_benchmark.py');
+const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py') + current('scripts/factory_benchmark.py') + current('scripts/controller_smoke.py');
 const benchmark = JSON.parse(current('docs/validation/controller.json'));
 assert(benchmark.scripted && !benchmark.independent && benchmark.physical_devices === 0);
 assert.equal(benchmark.projects.length,4);
@@ -153,6 +154,12 @@ assert(benchmark.pool.profiles===2 && benchmark.pool.requests===6 && benchmark.p
 assert(benchmark.coverage_gate_rejected && benchmark.original_regression_blocked);
 assert(benchmark.delivery.promotions===2 && benchmark.delivery.rollback && benchmark.delivery.health==='passed');
 assert(current('src/factory/docker.rs').includes('--runtime=runsc') && current('src/capacity.rs').includes('factory-gvisor'));
+const programs = JSON.parse(current('docs/validation/programs.json'));
+assert(programs.scripted && programs.hosts===1 && programs.physical_trials===0);
+assert.deepEqual(programs.activated_and_invoked,['go','make','node','python','rust']);
+for (const check of ['two_repositories','partial_group_rejected','failed_probe_recovery','scoped_metrics']) {
+  assert(programs.passed.includes(check),'Review program evidence for '+check);
+}
 const factory = current('src/factory.rs');
 const policies = ['trusted', 'image'].map(dir => JSON.parse(current(dir + '/policy.json')).actions);
 const guide = current('docs/FACTORY_HOWTOS.md') + current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md') + current('docs/FACTORY_WORKFLOWS.md');
@@ -173,11 +180,14 @@ assert(refund.includes('input: "50 -8"') && refund.includes('expect: "42"') &&
   'Recheck the scripted refund repair and independent acceptance case');
 assert(current('src/factory/docker.rs').includes('--runtime=kata') && guide.includes('kata_runtime_unavailable')
   && current('src/capacity.rs').includes('factory-kata'), 'Recheck Kata and device requirements');
+assert(current('src/factory/jobs/metrics.rs').includes('useless_factory_') &&
+  current('src/web.rs').includes('/a2c/metrics'), 'Review metric extraction and access controls');
 const extras = [...howTos.links];
 const aliases = {
   'ISOLATION.md': 'microVM Firecracker Kata microkernel sandbox gateway routing container factory.onboard',
   'VALIDATION.md': 'validation tracker results live hardware physical Raspberry Pi conformance',
-  'FACTORY_OPERATIONS.md': 'factory.prepare offline wheel cache coverage reviews controller scheduling deployment promotion rollback worker health device pool queue',
+  'FACTORY_AUTONOMY.md': 'factory.negotiate factory.objective factory.progress factory.rollout factory.memory factory.schedule programs specialists maintenance canary shared builds',
+  'FACTORY_OPERATIONS.md': 'factory.metrics Prometheus dashboards extraction gauges factory.prepare offline wheel cache coverage reviews controller scheduling deployment promotion rollback worker health device pool queue',
   'FACTORY_HOWTOS.md': 'how-to recipes sandbox recovery factory.resume --recover Go Node Rust issue draft observability collector isolation',
   'FACTORY_WORKFLOWS.md': 'factory.discover factory.execute factory.event factory.artifacts factory.publish factory.yaml pipeline verified patch repair incident regression private checks signed evidence CycloneDX SBOM GitHub draft PR A2A OpenTelemetry OTLP',
   'FEATURES.md': 'features.json hardware flags limitations CPU RAM container quota cgroup capacity.read queue parallel jobs Debian microVM Kata',

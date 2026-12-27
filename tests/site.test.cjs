@@ -226,15 +226,15 @@ test('homepage leads to the skills library and copies only the selected starter'
   const find = mount(t);
   const hero = find('.pitch .primary');
   assert.equal(hero.href, app + 'skills/');
-  assert.match(hero.textContent,/Explore 120 skills/);
+  assert.match(hero.textContent,/Explore 121 skills/);
   assert.doesNotMatch(find('.pitch p').textContent,/Docker|OpenShell|Python/);
   assert.ok(find('.field-call a[href="how-to/tasks.json"]'));
   assert.match(find('#openshell').textContent,/Docker, OpenShell or an experimental gVisor or Kata adapter/);
   assert.ok(find('a[href$="GUIDE.md#monitor-the-factory"]'));
-  assert.match(find('.skill-key').textContent,/20 client skills on main.*100 device skills on main/);
+  assert.match(find('.skill-key').textContent,/20 client skills on main.*101 device skills on main/);
   const doc = hero.ownerDocument;
   const catalog = new JSDOM(read('skills/index.html')).window.document;
-  assert.equal(catalog.querySelectorAll('.recipe').length,120);
+  assert.equal(catalog.querySelectorAll('.recipe').length,121);
   let copied = '';
   doc.defaultView.navigator.clipboard = {writeText:async text => {copied = text;}};
   for (const [name,match,hash] of [
@@ -312,6 +312,9 @@ for (const [id, file, answer] of [
     assert.match(find('#factory-budget').textContent,/2 parallel jobs/);
     assert.match(find('#job-window-note').textContent,/3 of 4 finished jobs verified/);
     assert.match(find('#job-breakdown').textContent,/factory.test/);
+    assert.match(find('#program-timeline').textContent,/refunds.*Canary 10%/);
+    assert.match(find('#program-trend').textContent,/verify/);
+    assert.equal(body.querySelector('#metrics-export'),null);
     [...body.querySelectorAll('#factory-jobs button')].find(button=>button.textContent.includes('fix-refunds')).click();
     assert.match(find('#job-report').textContent,/Independent checkspassed/);
     assert.match(find('#job-report').textContent,/Worker line coverage92%/);
@@ -375,7 +378,7 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
   assert.match(find('#openshell .button').href,/OPENSHELL\.md#agent-workflow$/);
   assert.match(find('#tests-fail').textContent,/sandbox.remove/);
   assert.doesNotMatch(find('#tests-fail').textContent,/Completed/);
-  assert.ok(find('#deploy .button').href.endsWith('/docs/SOFTWARE_FACTORY.md'));
+  assert.ok(find('#deploy .button').href.endsWith('/how-to/program/'));
   assert.match(find('#openclaw').textContent,/live Gateway run is still unverified/);
   assert.equal(find('#deploy .inline').href,app + 'skills/#handoff');
 });
@@ -384,7 +387,9 @@ test('agent software factory requests match across callers and copy only the exa
   const find = mount(t);
   assert.match(find('#deploy').textContent, /Agent software factory · Experimental on main/);
   assert.match(find('#factory-request').textContent, /factory\.solve.*one fix/s);
-  assert.match(find('#deploy').textContent,/factory\.discover.*four jobs/s);
+  assert.match(find('#deploy').textContent,/factory\.negotiate.*factory\.objective.*four jobs/s);
+  assert.match(find('#openshell').textContent,/Prometheus.*factory\.metrics.*factory\.progress/s);
+  assert.ok(find('#delivery a[href="how-to/rollout/"]'));
   assert.match(find('#workflow').textContent,/factory\.execute.*factory\.artifacts.*factory\.event.*factory\.publish/s);
   assert.match(find('#workflow').textContent,/Incident jobs cannot publish/);
   assert.match(find('#workflow').textContent,/scripted agents/);

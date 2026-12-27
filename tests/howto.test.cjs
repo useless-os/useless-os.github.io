@@ -30,7 +30,7 @@ function load(t, route) {
 
 test('how-to directory is navigable with or without category filtering', t=>{
   const doc=load(t,'/how-to/');
-  for (const [label,count] of [['Run',7],['Automate',7],['Inspect',4],['All',18]]) {
+  for (const [label,count] of [['Run',7],['Automate',9],['Inspect',5],['All',21]]) {
     doc.querySelector('[data-filter="'+label+'"]').click();
     assert.equal(doc.querySelector('[aria-pressed=true]').textContent,label);
     assert.equal(doc.querySelectorAll('[data-category]:not([hidden])').length,count);

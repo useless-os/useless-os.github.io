@@ -91,6 +91,8 @@
       <a href="how-to/isolation/"><svg aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#lens"/></svg><span><strong>Check sandbox isolation</strong>Run two jobs and check what carries over.</span><span aria-hidden="true">→</span></a>
     </div>
     <div class="field-links">
+      <a href="how-to/program/">Run a factory program</a>
+      <a href="how-to/metrics/">Export metrics</a>
       <a href="#delivery">See a local factory run</a>
       <a href="how-to/model/">Try a local model</a>
       <a href="how-to/observability/">Trace a job</a>
@@ -430,10 +432,11 @@
     <div class="feature-copy">
       <div class="eyebrow"><span class="marker"></span>Agent software factory · Experimental on main</div>
       <h2 id="deploy-title">One factory.<br><span>Your hardware.</span></h2>
-      <p>An agent checks a task with <code>factory.onboard</code> or lists approved workflows with <code>factory.discover</code>. Useless OS checks CPU, memory, storage and container limits. A paired controller can <a href="how-to/pool/">route work across devices</a>. A larger host can run up to four jobs in parallel.</p>
+      <p>Give the computer <a href="how-to/program/">one goal across approved projects</a>. Your agent checks access with <code>factory.negotiate</code> and sends <code>factory.objective</code>. Useless OS can pick a builder and reviewers, check the changes together and sign each passing patch.</p>
+      <p class="fine">For a single task, check <code>factory.onboard</code> or list projects with <code>factory.discover</code>. A paired controller can <a href="how-to/pool/">place work across devices</a> using CPU, memory, disk space and expected run time. Larger hosts can run up to four jobs at once.</p>
       <p class="fine"><a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FEATURES.md">Set feature limits</a> on the device. Ask <code>factory.plan</code> how to <a href="how-to/roles/">add a role from <code>SKILL.md</code></a> or use a reviewed worker.</p>
       <div class="feature-links">
-        <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/SOFTWARE_FACTORY.md">Try the factory <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="button primary" href="how-to/program/">Run a program <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="inline" href="skills/#handoff">See the steps <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <p class="fine">Projects need approval. An agent can <a href="isolation/">require a container, gateway, gVisor or microVM</a>. An unavailable route stops the job. The optional Kata adapter needs a configured large host. <a href="validation/#runtime-coverage">Live gVisor and microVM trials are pending.</a> Native workers share service permissions.</p>
@@ -467,6 +470,7 @@
           <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#verify-a-live-deployment">Reproduce the test <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
         <p class="fine">Build <a href="how-to/build/">Python, Make, Rust, Go or Node.js</a> from GitHub or a staged Git archive. Agents check <code>factory.status</code>. Operators can <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/GUIDE.md#monitor-the-factory">follow each stage in Factory</a>, check a specific isolation route, open dashboards and spot pending cleanup or <a href="how-to/observability/">telemetry problems</a>.</p>
+        <p class="fine">Track queue delays, retries and release checks. <a href="how-to/metrics/">Export JSON or Prometheus gauges</a> with <code>factory.metrics</code> or follow a program through <code>factory.progress</code>.</p>
       </div>
       <div class="build-example">
         <div class="build-head">
@@ -613,6 +617,7 @@
       <div class="eyebrow"><span class="marker"></span>Local benchmark · Scripted jobs</div>
       <h2 id="delivery-title">Will it run?<br><span>Can it roll back?</span></h2>
       <p>Two paired services shared one Docker engine. The controller placed six jobs, reopened its queue and checked each result. Then it put two signed Python workers through a health check and restored the first one.</p>
+      <p>A separate local trial ran verified workers from all five builders. Useless OS held back a two-project update when one check failed. On a later rollout it <a href="how-to/rollout/">tested the fallback before switching back</a>.</p>
       <p class="fine">Each call gets a fresh sandbox. <a href="validation/#onboarding-and-reliability">See the evidence</a> and the tests still needed on separate computers.</p>
     </div>
     <div class="run-book">

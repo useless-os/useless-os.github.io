@@ -285,13 +285,15 @@ try {
       assert.ok(await fits(),'How-to index overflow at ' + width);
       await capture('.field-intro','field');
       await page.locator('[data-filter="Inspect"]').click();
-      assert.equal(await page.locator('[data-category]:visible').count(),4);
+      assert.equal(await page.locator('[data-category]:visible').count(),5);
       const destinations = await page.locator('[data-category]').evaluateAll(cards=>cards.map(c=>c.href));
       for (const url of destinations) {
         await page.goto(url);
         await page.evaluate(()=>document.fonts.ready);
         assert.ok(await fits(),url+' overflow at '+width);
         assert.ok(await page.locator('.drawing use').evaluate(s=>s.getBBox().width>0));
+        if (url.endsWith('/metrics/')) await capture('.field-intro','metrics');
+        if (url.endsWith('/program/')) await capture('.field-intro','program');
         if (url.endsWith('/repair/')) {
           await capture('.field-intro','howto');
           await capture('.agent-brief','agent-brief');
