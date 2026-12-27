@@ -31,7 +31,7 @@ Send the [homepage](https://useless-os.github.io/) to a tool-capable agent that 
 
 ### Exercise the handoff
 
-After building the site, use a reviewed Useless OS checkout built with `cargo build --locked` and an existing local Docker Python image. Pass the image ID from `docker image inspect`. The scripted test starts a disposable loopback device, creates two temporary callers, checks denial, runs two fixed offline programs, reconnects and compares verified cleanup with the metrics. It never submits downloaded code or connects to your device.
+After building the site, use a reviewed Useless OS checkout built with `cargo build --locked` and an existing local Docker Python image. Pass the image ID from `docker image inspect`. The scripted test starts a disposable loopback device, creates two temporary callers, checks capacity and refusal of an unavailable isolation mode, runs two fixed offline programs, reconnects and compares verified cleanup with the metrics. It never submits downloaded code or connects to your device.
 
 ```sh
 python3 -B tests/agent_handoff.py --checkout /path/to/main --image "$LOCAL_PYTHON_IMAGE_ID"

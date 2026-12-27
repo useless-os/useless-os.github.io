@@ -38,6 +38,8 @@ def discover(public):
 
     page = Homepage()
     page.feed(read(SITE)[:2048])
+    if not page.directory:
+        raise RuntimeError('Homepage has no JSON directory in its first 2 KB. Check the build or cached page.')
     directory = json.loads(read(page.directory))
     assert directory['read_only'] is True
     start = read(directory['start_url'])
@@ -46,6 +48,8 @@ def discover(public):
     assert directory['decisions']['ambiguous_target'].startswith('Ask')
     assert directory['device']['discovery'] == 'GET /a2c/tools'
     assert directory['device']['transport'] == 'POST /a2c'
+    skills = json.loads(read(directory['skills_url']))
+    assert any(s['name'] == 'capacity-notice' and s['group'] == 'device' for s in skills)
     records = {}
     # This scripted client recognizes specific goals, without a language model.
     for goal in ['Verify your first job', 'Run code in a sandbox', 'Export factory metrics']:
@@ -107,6 +111,18 @@ def run(options, root, tasks):
     path = factory / 'runtime.json'
     path.write_text(json.dumps({**json.loads(path.read_text()), 'inline_python': True}))
     with web_service(binary) as origin:
+        device = Device(origin, tokens['builder'])
+        tools = {t['name'] for t in device.request('/a2c/tools')['tools']}
+        assert {'capacity.read', 'sandbox.status', 'factory.onboard', 'factory.jobs'} <= tools
+        capacity = device.call('capacity.read')
+        runtime = device.call('sandbox.status')
+        for key in ['queue_capacity', 'parallel_jobs']:
+            assert capacity[key] == runtime[key]
+        # This fixture has only a container. A stricter requirement must stop.
+        denied = device.call('factory.onboard', target='sandbox', text='{"isolation":"microvm"}')
+        assert denied['ready'] is False and denied['blocked'] and denied['native_fallback'] is False
+        assert device.call('factory.jobs')['jobs'] == []
+        print('Capacity matches runtime. Unavailable isolation blocked without fallback.', flush=True)
         for task, code, expected in [('first-run', 'print(6 * 7)', '42'),
                                      ('sandbox', 'print(sum([12, 7, 5]))', '24')]:
             device = Device(origin, tokens['builder'])
