@@ -85,6 +85,7 @@ export function taskFiles(guides, repo, source, write) {
       schema_url:schema, start_url:site+'agents/start.md', task:url, category, ...entry, boundary, preflight:gate,
       steps:steps.map(s=>s.split('\n',1)[0]), verify:verdict('Check'), stop:verdict('Stop')
     };
+    Object.assign(entry,{verify:record.verify,stop:record.stop,boundary});
     write(root+'task.json',JSON.stringify(record,null,2)+'\n');
     const setup = [
       '# '+title,
@@ -93,6 +94,7 @@ export function taskFiles(guides, repo, source, write) {
       ...(modes.length ? ['[Sandbox goals and example inputs]('+entry.sandbox_url+') · [Sandbox instructions]('+site+'agents/sandbox.md)'] : []),
       'Client skill ['+task.client+']('+entry.client_skill_url+'). Resident skill ['+task.device+']('+entry.device_skill_url+').',
       task.inputs+' Required actions include '+task.actions.join(', ')+'.',
+      task.instruction,
       'Check factory.onboard for `'+url+'` on the enrolled device. '+scopeHint(task.onboard_scope)+' Require ready=true and no blockers. Run examples only from a reviewed checkout with the intended caller.',
       body
     ];
@@ -137,6 +139,7 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
       pending:'Reconnect to the original operation. Never infer completion from submission.',
       complete:'Report the result, evidence, cleanup and remaining limitations. Redact private inputs.'
     },
+    monitoring_url:site+'agents/monitoring.json',
     task_index_url:site+'how-to/tasks.json', task_schema_url:schema,
     setup_skill_url:site+'SKILL.md', skills_url:site+'skills/index.json', docs_url:site+'docs/index.json',
     validation_url:site+'validation/checks.json', markdown_index_url:site+'llms.txt',
@@ -170,6 +173,7 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
       ['Task JSON Schema',schema],
       ['Client and resident skills',directory.skills_url],
       ['Documentation catalog',directory.docs_url],
+      ['Read-only console examples and monitoring checks',directory.monitoring_url],
       ['Validation results and pending trials',directory.validation_url],
       ['Pairing and setup',directory.device.setup_url],
       ['Device API',directory.device.api_url],

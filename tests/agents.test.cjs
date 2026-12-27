@@ -122,7 +122,11 @@ test('task JSON, Markdown, skill metadata and rendered checks agree for every gu
     const doc=dom.window.document;
     assert.equal(doc.querySelector('link[rel=alternate][type="application/json"]').href,task_url);
     assert.equal(doc.querySelector('link[rel=alternate][type="text/markdown"]').href,row.markdown_url);
-    assert.ok(doc.querySelector('.agent-brief pre code').textContent.includes(task_url));
+    const text=doc.querySelector('.agent-brief pre code').textContent;
+    for (const requirement of [task_url,row.inputs,row.instruction,row.verify,row.stop,row.client,row.device,...row.actions]) {
+      assert.ok(text.includes(requirement),task+' guide missing '+requirement);
+    }
+    assert.ok(read(row.markdown_url).includes(row.instruction),task+' missing Markdown instruction');
     const markdown=read(row.markdown_url);
     assert.ok(read('llms.txt').includes('('+row.markdown_url+')'));
     assert.ok(markdown.startsWith('# '+title+'\n'));
@@ -174,6 +178,9 @@ test('handoff picker distinguishes a goal from an access check and changes every
     assert.match(copied,/Complete the authorized work/);
     assert.ok(copied.includes(row.title) && copied.includes(row.task_url));
     assert.ok(copied.includes(row.inputs) && copied.includes('[describe the result'));
+    const guide=html(row.guide);
+    assert.equal(guide.window.document.querySelector('.agent-brief pre code').textContent,copied,name);
+    guide.window.close();
     doc.querySelector('input[value=check]').click();
     assert.equal(doc.querySelector('#guide').href,row.guide+'?mode=check');
     await copy();
@@ -433,6 +440,7 @@ test('human and agent switches keep each goal, example and access limit, includi
     const human=open(link);
     const guide=human.window.document;
     const handoff=guide.querySelector('.agent-brief pre code').textContent;
+    assert.equal(handoff,before,params+' must use the same handoff in both views');
     if(check){
       assert.match(handoff,/without submitting work/);
       assert.doesNotMatch(handoff,/Complete the authorized/);
@@ -444,8 +452,10 @@ test('human and agent switches keep each goal, example and access limit, includi
   for(const {id} of directory.sandbox_goals) {
     for(const check of [false,true]) roundtrip('goal='+id,check);
   }
-  for(const lang of Object.keys(json(directory.sandbox_url).examples)) roundtrip('goal=run-code&example='+lang,true);
-  for(const task of ['repair','sandbox','first-run']) roundtrip('task='+task,true);
+  for(const lang of Object.keys(json(directory.sandbox_url).examples)) {
+    for (const check of [false,true]) roundtrip('goal=run-code&example='+lang,check);
+  }
+  for(const task of Object.keys(tasks)) roundtrip('task='+task,true);
 });
 
 test('the optional browser tool sees the same selected read-only brief as its user',async t=>{
@@ -463,4 +473,50 @@ test('the optional browser tool sees the same selected read-only brief as its us
   assert.equal(result.selection.brief,doc.querySelector('#request').textContent);
   doc.querySelector('[aria-controls=pairing]').click();
   assert.equal((await tool.execute({query:'sandbox'})).selection.pairing,true);
+});
+
+test('monitoring examples, limitations, evidence and actions agree in HTML, JSON and both handoffs',()=>{
+  const monitor=json(directory.monitoring_url);
+  assert.equal(monitor.read_only,true);
+  assert.equal(monitor.simulated,true);
+  assert.equal(monitor.device_connected,false);
+  assert.match(monitor.scope,/32 recent jobs.*64 across callers/);
+  assert.ok(read(directory.markdown_index_url).includes(directory.monitoring_url));
+  const sandbox=json(directory.sandbox_url);
+  const frame=html('console/');
+  frame.window.eval(frame.window.document.querySelector('script').textContent);
+  const outcomes=frame.window.document.querySelector('#program-outcomes').textContent;
+  const gauges=monitor.sample_gauges;
+  assert.ok(outcomes.includes(gauges.objectives_accepted+' of '+gauges.objectives_finished));
+  assert.ok(outcomes.includes('USD '+(gauges.cost_per_accepted_change_micros/1e6).toFixed(6)));
+  frame.window.close();
+  for (const path of ['/?mode=check#demo','agents/?from=demo&mode=check#monitoring']) {
+    const dom=html(path);
+    const doc=dom.window.document;
+    dom.window.eval(doc.querySelector('script').textContent);
+    const section=doc.querySelector('#monitoring');
+    assert.ok(section.textContent.includes(monitor.boundary) && section.textContent.includes(monitor.scope));
+    assert.equal(section.querySelector('[type="application/json"]').href,directory.monitoring_url);
+    if(path.startsWith('agents/')) assert.equal(doc.querySelector('.human-view').href,site+'?mode=check#demo');
+    const links=section.querySelectorAll('[data-monitor]');
+    assert.equal(links.length,monitor.steps.length);
+    monitor.steps.forEach((step,i)=>{
+      const link=links[i], url=new URL(link.href);
+      const row=json(step.task_url);
+      const source=step.goal?sandbox.goals[step.goal]:row;
+      assert.equal(row.task,step.task);
+      assert.ok(link.textContent.includes(step.title) && link.textContent.includes(step.example));
+      for (const field of ['verify','stop','instruction','inputs']) assert.equal(step[field],source[field]);
+      assert.deepEqual(step.actions,step.goal?[source.action]:source.actions);
+      assert.equal(url.searchParams.get('mode'),'check');
+      assert.equal(url.pathname,path.startsWith('agents/')?'/agents/':'/how-to/'+step.task+'/');
+      if (step.goal) assert.equal(url.searchParams.get('goal'),step.goal);
+      const target=html(link.href);
+      const brief=target.window.document;
+      target.window.eval(brief.querySelector('script').textContent);
+      assert.match(brief.querySelector('#request,.agent-brief pre code').textContent,/without submitting work/);
+      target.window.close();
+    });
+    dom.window.close();
+  }
 });

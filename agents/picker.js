@@ -34,37 +34,27 @@
     if (check) context.set('mode','check');
     const query = context.size ? '?'+context.toString() : '';
     const human = task ? base : location.hash==='#sandbox' ? '../' : section;
-    find('.human-view').href = human+query+(!task && location.hash==='#sandbox' ? '#factory-request' : '');
+    const demo = !task && (location.hash==='#monitoring' || origin==='demo');
+    find('.human-view').href = human+query+(demo?'#demo':!task && location.hash==='#sandbox' ? '#factory-request' : '');
+    for (const link of document.querySelectorAll('[data-monitor]')) {
+      link.href='?'+link.dataset.monitor+(check?'&mode=check':'')+'#brief';
+    }
     find('#guide').href = base+query;
     find('#guide').textContent = task ? 'Open guide' : 'All guides';
     find('#json').href = json;
     find('#json').textContent = goal ? 'Sandbox JSON' : task ? 'Task JSON' : 'Task index';
     find('#md').href = goal ? 'sandbox.md' : task ? base+'index.md' : 'start.md';
 
-    const sample = example.value && example.selectedOptions[0].textContent;
-    const inputs = sample ? 'The selected example and an approved sandbox for '+example.value+'.'
-      : choice.dataset.inputs || 'The result you want, the intended target and how to verify success.';
-    find('#inputs').textContent = inputs;
-    find('#input-line').textContent = 'Required inputs — '+inputs;
-    const outcome = sample ? 'verify the '+sample+' example.' : '[describe the result you want in chat].';
-    const readiness = check || goal==='choose-runtime';
-    find('#goal-line').textContent = 'Use Useless OS to '+(readiness ? 'check readiness for' : 'complete')+' this goal — '+outcome;
-    let title = task ? 'Task — '+choice.textContent+'.' : 'Use my current goal.';
-    if (goal) title = choice.textContent+' (goal '+goal+').';
-    if (sample) title = 'Use goal run-code, example '+example.value+'. Expect 42.';
-    find('#task-title').textContent = title;
-    find('#task-url').textContent = new URL(task ? json : 'start.md',canonical).href;
-    let intent = 'Complete the authorized work on my trusted device. Verify the result and report evidence.';
-    if (check) {
-      intent = 'Check readiness on my trusted device without submitting work. Report blockers, required inputs and what would prove success.';
-    } else if (goal==='choose-runtime') {
-      intent = 'Check approved routes on my trusted device. Report the matching isolation and backend or blockers. Do not start a job.';
-    } else if (goal) {
-      const {action,verify,options} = choice.dataset;
-      const settings = options==='{}' ? '' : ' with '+options;
-      intent = 'Check factory.onboard for '+task+settings+' on my trusted device. Only use '+action+' if authorized and ready. '+verify;
-    }
-    find('#intent').textContent = (sample ? '' : 'If the goal is missing, ask me before acting. ')+intent;
+    const spec = JSON.parse(choice.dataset.spec || 'null') || {
+      url:new URL('start.md',canonical).href,inputs:'The result you want, the intended target and how to verify success.'
+    };
+    const brief = briefFor(spec,check,example.value);
+    find('#inputs').textContent = brief.needed;
+    find('#input-line').textContent = brief.required;
+    find('#goal-line').textContent = brief.heading;
+    find('#task-title').textContent = brief.task;
+    find('#task-url').textContent = brief.url;
+    find('#intent').textContent = brief.intent;
     copy.textContent = label;
     for (const card of document.querySelectorAll('[data-goal-link]')) {
       card.href = '?goal='+card.dataset.goalLink+(check?'&mode=check':'')+'#brief';

@@ -1,3 +1,4 @@
+import {monitoring,previewGauges,walkthrough} from './agents/monitoring.mjs';
 import {buildDirectory, discovery} from './agents/catalog.mjs';
 import {sandboxExample} from './agents/sandbox.mjs';
 import {buildHandoff} from './agents/page.mjs';
@@ -71,14 +72,14 @@ const talk = section(markup, '<div class="shell">', '<div class="panel" data-pan
 const files = section(markup, '<div class="panel is-on" data-panel="files"', '<div class="panel" data-panel="features"')
   .replace('Operator workspace', 'Sample workspace')
   .replace('<button id="preview-refresh" type="button">Refresh</button>', '<span>Read only</span>');
-// The Factory preview reuses the job list and detail renderers only.
+// Import only read-only presentation and filter handlers. No device transport.
 const factoryPanel = section(markup, '<div class="panel" data-panel="factory"', '<div class="panel" data-panel="agents"')
   .replace(/<div class="factory-tools">[\s\S]*?<\/div>/, '')
   .replace(/<label id="route-picker"[\s\S]*?<\/label>/, '')
   .replace(/<button id="metrics-export".*?<\/button>/, '')
   .replace(/<button id="engine-check".*?<\/button>/, '')
   .replace(/<button type="button" id="job-action"[\s\S]*?<\/div>/, '')
-  .replace('Checking device jobs…', 'Sample jobs · Read only')
+  .replace('Checking device jobs…', 'Sample data · Read only · No device connected')
   .replace('Checking…', 'Docker')
   .replace('<p id="factory-budget"></p>', '<p id="factory-budget">Large · 2 parallel jobs · 8 total including queued</p>')
   .replace('Connection unchecked', 'Simulated connection')
@@ -108,7 +109,8 @@ for (const [id, log, report] of [
     answer: read('examples/bench/expected/' + report) };
 }
 const preview = "'use strict';\nconst samples = " + JSON.stringify(samples) + ';\n' +
-  renderers + readFileSync('preview.js', 'utf8') + '\n' +
+  'const previewGauges = '+JSON.stringify(previewGauges)+';\n'+renderers + readFileSync('preview.js', 'utf8') + '\n' +
+  section(script, 'function renderQuickViews(', 'function renderEngine(') +
   section(script, 'get("job-find").addEventListener', 'get("job-action").addEventListener');
 assert(!/\bfetch\s*\(|XMLHttpRequest|\/api\/|localStorage|sessionStorage|sendBeacon/.test(preview));
 write('console/demo.js', preview);
@@ -131,7 +133,7 @@ ${inline('script', preview)}
 </body></html>`;
 assert(!/type="password"|<iframe|\/api\/|id="login"|Connecting|id="preview-refresh"/.test(frame));
 assert.deepEqual([...frame.matchAll(/<button [^>]*id="tab-([a-z]+)"/g)].map(m=>m[1]),['talk','factory','files']);
-assert(!/id="(?:engine-route|engine-check|job-action|job-confirm|factory-refresh)"/.test(frame));
+assert(!/id="(?:engine-route|engine-check|job-action|job-confirm|job-apply|factory-refresh|factory-pause|metrics-export)"/.test(frame));
 write('console/index.html', frame);
 
 // Index only guide titles and headings. Never put private device state or HTML
@@ -141,7 +143,7 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 const [reset, homepage] = readFileSync('public/style.css', 'utf8').split('/* navigation */');
 assert(reset && homepage, 'Keep the shared navigation after the site reset');
 const sharedStyles = reset + readFileSync('navigation.css','utf8');
-const styles = sharedStyles + homepage;
+const styles = sharedStyles + homepage + readFileSync('agents/monitoring.css','utf8');
 write('style.css', styles);
 // The edited conversation is a static article. Only its public source links
 // and bundled stylesheet are resolved at build time.
@@ -159,7 +161,9 @@ buildReferences({current, write, repo, escape, inline, styles:sharedStyles, navi
 const howTos = buildHowTos({current, write, repo, escape, inline, styles:sharedStyles, navigation});
 const catalog = buildSkills({source, client, repo, read, write, escape, inline, styles, navigation});
 const sample = sandboxExample(escape);
+const monitor = monitoring(howTos.index);
 let home = withNavigation(readFileSync('public/index.html', 'utf8'), '', '')
+  .replace('@@monitoring@@', () => walkthrough(monitor))
   .replace('@@languageRadios@@', () => sample.radios)
   .replace('@@residentSource@@', () => sample.resident)
   .replace('@@externalSource@@', () => sample.external)
@@ -305,7 +309,8 @@ ${app}
 // Check every generated page including metadata, copied text and hidden search entries.
 const pages = [...written.filter(path=>path.endsWith('index.html') && !path.startsWith('console/')), 'agents/index.html'];
 buildDirectory({write,current,tasks:howTos.index,skills:catalog.entries,docs:references,pages});
-buildHandoff({write,tasks:howTos.index,escape,styles:sharedStyles,inline,navigation,repo});
+write('agents/monitoring.json',JSON.stringify(monitor,null,2)+'\n');
+buildHandoff({write,tasks:howTos.index,escape,styles:sharedStyles,inline,navigation,repo,monitor});
 for (const path of written) {
   const page = readFileSync(join('dist', path), 'utf8');
   const pinned = page.replace(/\sd="[^"]+"/g, '').match(/\bv\d+\.\d+\b|(?<![\w.])\d+\.\d+\.\d+(?![\w.])|\b[a-f0-9]{40}\b|\/releases\/tag\/|\/commit\//i);

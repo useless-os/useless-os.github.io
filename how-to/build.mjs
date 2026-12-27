@@ -1,3 +1,4 @@
+import {briefFor,briefSpec} from '../agents/brief.mjs';
 import {goals,examples,sandboxTopics} from '../agents/sandbox.mjs';
 import {taskFiles, scopeHint} from '../agents/catalog.mjs';
 import {siteHeader, siteFooter} from '../navigation.mjs';
@@ -82,7 +83,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles, navig
   const index = taskFiles(guides,repo,path,write);
   const files = [];
   const css = readFileSync('how-to/style.css','utf8');
-  const script = navigation + '\n' + readFileSync('how-to/app.js','utf8');
+  const script = briefFor.toString() + '\n' + navigation + '\n' + readFileSync('how-to/app.js','utf8');
   const icon = (prefix,id) => `<svg aria-hidden="true" viewBox="0 0 44 40"><use href="${prefix}assets/menu.svg#${id}"/></svg>`;
   function render(guide) {
     const base = guide ? '../../' : '../';
@@ -135,15 +136,13 @@ export function buildHowTos({current, write, repo, escape, inline, styles, navig
         <p>${escape(g.intro)}</p></a>`).join('')}</div>`;
     }
     function brief({task}) {
-      const {client,device,inputs,actions,instruction}=task;
-      const request = [task.client==='github-issue'?'Use Useless OS to verify a fix for the selected GitHub issue. Leave publication off unless separately authorized.':`Use Useless OS to ${title[0].toLowerCase()+title.slice(1)}.`,
-        `Read ${index[guide.url].task_url} for the steps and verification criteria.`,
-        `Use the ${client} client skill in the reviewed checkout or load ${device} with skill.read for the device steps.`,
-        `Check factory.onboard for ${guide.url} as the intended caller. ${scopeHint(task.onboard_scope)} You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
-        'Stop on missing inputs or authority. Report the result and evidence.'].join(' ');
-      const variants = (index[guide.url].sandbox_goals || []).map(key=>[key,goals[key].title]);
+      const {client,device,actions}=task;
+      const spec = id => briefSpec(guide.url,index[guide.url],scopeHint(task.onboard_scope),id,goals[id]);
+      const primary = spec();
+      const request = briefFor(primary,false).text;
+      const variants = (index[guide.url].sandbox_goals || []).map(id=>spec(id));
       const samples = guide.url==='sandbox' ? Object.keys(examples) : [];
-      return `<section class="agent-brief" aria-labelledby="brief-title" data-goals="${escape(JSON.stringify(variants))}" data-samples="${samples.join(' ')}">
+      return `<section class="agent-brief" aria-labelledby="brief-title" data-spec="${escape(JSON.stringify(primary))}" data-goals="${escape(JSON.stringify(variants))}" data-samples="${samples.join(' ')}">
         <div class="brief-meta"><div class="eyebrow"><i class="marker"></i>Agent handoff</div>
           <h2 id="brief-title">Give your agent <br>the task.</h2>
           <dl><dt>Client skill</dt><dd><a href="${repo}skills/${client}/SKILL.md">${client} ↗</a></dd>

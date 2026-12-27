@@ -1,15 +1,18 @@
+import {walkthrough} from './monitoring.mjs';
 import {readFileSync} from 'node:fs';
 import {siteHeader,siteFooter} from '../navigation.mjs';
 import {goals,examples,sandboxTopics} from './sandbox.mjs';
-import {site,onboarding} from './catalog.mjs';
+import {briefFor,briefSpec} from './brief.mjs';
+import {site,onboarding,scopeHint} from './catalog.mjs';
 
-export function buildHandoff({write,tasks,escape,styles,inline,navigation,repo}) {
+export function buildHandoff({write,tasks,escape,styles,inline,navigation,repo,monitor}) {
   const file = path => readFileSync(path,'utf8');
-  const css = styles + file('how-to/style.css') + file('agents/style.css');
+  const css = styles + file('how-to/style.css') + file('agents/style.css') + file('agents/monitoring.css');
+  const spec = (id,goal) => escape(JSON.stringify(briefSpec(id,tasks[id],scopeHint(tasks[id].onboard_scope),goal,goals[goal])));
   const choices = Object.entries(tasks).map(([slug,task])=>
-    `<option value="${slug}" data-task-id="${slug}" data-inputs="${escape(task.inputs)}" data-topics="${escape([task.client,task.device,sandboxTopics(slug),...task.actions].join(' '))}">${escape(task.title)}</option>`).join('');
+    `<option value="${slug}" data-task-id="${slug}" data-spec="${spec(slug)}" data-inputs="${escape(task.inputs)}" data-topics="${escape([task.client,task.device,sandboxTopics(slug),...task.actions].join(' '))}">${escape(task.title)}</option>`).join('');
   const options = Object.entries(goals).map(([id,g])=>
-    `<option value="goal-${id}" data-goal="${id}" data-inputs="${escape(g.inputs)}" data-target="${g.task}" data-action="${g.action}" data-verify="${escape(g.verify)}" data-options="${escape(JSON.stringify(g.options))}">${escape(g.title)}</option>`).join('');
+    `<option value="goal-${id}" data-goal="${id}" data-spec="${spec(g.task,id)}" data-inputs="${escape(g.inputs)}" data-target="${g.task}" data-action="${g.action}" data-verify="${escape(g.verify)}" data-options="${escape(JSON.stringify(g.options))}">${escape(g.title)}</option>`).join('');
   const samples = Object.entries(examples).map(([id,example])=>
     `<option value="${id}">6 × 7 in ${example.label}</option>`).join('');
   const cards = Object.entries(goals).map(([id,g])=>
@@ -28,7 +31,7 @@ export function buildHandoff({write,tasks,escape,styles,inline,navigation,repo})
   const resources = links.map(([icon,label,url,summary])=>`<a href="${url}" type="${url.endsWith('.txt')?'text/plain':'application/json'}">
     <svg aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#${icon}"/></svg>
     <span><strong>${label}</strong>${summary}</span><b aria-hidden="true">→</b></a>`).join('');
-  const script = [navigation, file('how-to/app.js'), file('agents/picker.js')].join('\n');
+  const script = [briefFor.toString(), navigation, file('how-to/app.js'), file('agents/picker.js')].join('\n');
   write('agents/index.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -101,6 +104,7 @@ Use my existing profile or ask for the verified device address. Request pairing 
     </div>
   </section>
 </section>
+${walkthrough(monitor,true)}
 <section class="report" id="sample-report" aria-labelledby="report-title">
   <div><div class="eyebrow"><i class="marker"></i>Sample final report</div>
   <h2 id="report-title">What comes back?</h2>

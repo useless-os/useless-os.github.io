@@ -2,7 +2,7 @@
 
 [Visit the site](https://useless-os.github.io/) · [Source code](https://github.com/rpgeeganage/useless_os) · [Documentation](https://github.com/rpgeeganage/useless_os/blob/main/docs/INDEX.md)
 
-The site lives in `public/`. The guided preview uses the device's Talk, Factory and Files views with public benchmark logs and scripted job summaries. The factory sample includes program activity, a canary, stage history and attention filters. Keep the metric download only in the live console. The how-to directory searches titles, tasks, skills and actions from the device task index. Use the same checked sources as the agent clients. The application, planning, storage and transfer guides follow `docs/FACTORY_APPLICATIONS.md`. Check database choices and the isolated restore drill against `scripts/database_smoke.py` and `scripts/service_smoke.py`. Keep private profiles off the website. A failed test and a completed job with queued telemetry illustrate the difference between execution and export delivery. Keep the three working tabs. Runtime probes, credentials and operator controls stay on the device. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
+The site lives in `public/`. The guided preview uses the device's Talk, Factory and Files views with public benchmark logs and scripted job summaries. The factory sample includes active work, job and export issues, delivery alerts, an accepted change, stage history and comparisons across two simulated runtimes. Keep the metric download only in the live console. The how-to directory searches titles, tasks, skills and actions from the device task index. Use the same checked sources as the agent clients. The application, planning, storage and transfer guides follow `docs/FACTORY_APPLICATIONS.md`. Check database choices and the isolated restore drill against `scripts/database_smoke.py` and `scripts/service_smoke.py`. Keep private profiles off the website. A failed test and a completed job with queued telemetry illustrate the difference between execution and export delivery. Keep the three working tabs. Runtime probes, credentials and operator controls stay on the device. The preview runs in a sandboxed frame with no connection to a device or inference service. Auth forms, settings and live API requests are excluded.
 
 Read the [website style guide](STYLE_GUIDE.md) before changing copy, illustration, navigation or interaction. It also covers which product claims to verify.
 
@@ -20,6 +20,12 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
 Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node tests/layout.mjs` in another terminal. This checks the interactive illustrations and both factory outcomes, the resident and paired agent examples, all console examples, the two action paths, starter prompts, skills and the story at desktop and phone widths. Review the screenshots in `checks/`. CI keeps them for three days. A push to `main` publishes only `dist/` after the checks pass.
+
+## Walk through Factory
+
+Open the [demo](https://useless-os.github.io/#demo) and select **Factory**. The four shortcuts filter the local sample. Compare a failed tests-only project under **Job issues** with a verified Node.js result under **Export issues**. **Program activity** explains cost per accepted change. Follow the stage to see its job. **Factory health** compares sample counts, means and p95 values. A retained session is open for another use. The sample data cannot establish live performance or isolation.
+
+The [Agent view](https://useless-os.github.io/agents/?from=demo#monitoring) and [monitoring JSON](https://useless-os.github.io/agents/monitoring.json) share the walkthrough. Use the named caller on a trusted device for its actual history. A paired agent can run `python3 -B examples/factory/submit.py --runtime-history` from a reviewed product checkout. The device operator can see up to 64 recent jobs across callers. An agent can see up to 32 of its own. Resource samples count measured disposable sandboxes. Missing counters and unpriced changes are unknown.
 
 ## Give an agent a goal
 

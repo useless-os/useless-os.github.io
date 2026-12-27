@@ -121,32 +121,69 @@ const jobExample = (id, name, state, tool, offset, steps) => {
 const start = ['sandbox.create','created',800];
 const build = ['factory.build','built',400];
 const cleanup = ['sandbox.remove','removed',400];
-factoryData = {total:5, observed_ms:sampleTime, jobs:[
-  jobExample('sample-run','answer-demo','completed','sandbox.run',3000,
+factoryData = {observed_ms:sampleTime, jobs:[
+  {...jobExample('sample-run','answer-demo','completed','sandbox.run',3000,
     [start,['upload','passed',120],['run','passed',100],cleanup]),
+    language:'python',resource_samples:[{cpu_usec:31000,memory_peak_bytes:8388608}]},
   {...jobExample('sample-fix','fix-refunds','completed','factory.execute',55000,
     [start,['inspect','completed',200],['reproduce','confirmed',300],cleanup,
       ['implement','completed',600],start,['test','passed',900],cleanup,start,['holdout','failed',450],cleanup,
       ['implement','completed',800],start,['test','passed',880],cleanup,start,['holdout','passed',420],cleanup,
       ['review','completed',500],['attest','signed',30]]),
-    verification:'passed', quality:{slowest_case_ms:420,integration_passed:2,mutations_killed:1}, coverage_percent:92, review_votes:[true], attempt:2, max_attempts:2, stage:'attest', telemetry:'exported', agent_calls:4, estimated_cost_micros:4800, dependency_count:0, inventory_partial:true},
-  jobExample('sample-build','log-reviewer','running','factory.submit',5000,[start,build]),
+    resource_samples:[{cpu_usec:52000,memory_peak_bytes:16777216},{cpu_usec:82000,memory_peak_bytes:20971520}],
+    verification:'passed', quality:{slowest_case_ms:420,integration_passed:2,mutations_killed:1}, coverage_percent:92, review_votes:[true], attempt:2, max_attempts:2, stage:'attest', telemetry:'exported', agent_calls:4, estimated_cost_micros:previewGauges.cost_per_accepted_change_micros, dependency_count:0, inventory_partial:true},
+  {...jobExample('sample-build','log-reviewer','running','factory.submit',5000,[start,build]),
+    backend:'gvisor',isolation:'gvisor'},
   {...jobExample('sample-test','broken-suite','failed','factory.submit',30000,
-    [start,build,['factory.test','failed',920],cleanup]), attention:['inspect_job']},
+    [start,['factory.build','prepared',400],['factory.test','failed',920],cleanup]),
+    backend:'gvisor',isolation:'gvisor',test_only:true,attention:['inspect_job']},
   {...jobExample('sample-export','queued-export','completed','sandbox.run',42000,
-    [start,['run','passed',120],cleanup]), telemetry:'queued', attention:['export_queued']}
+    [['sandbox.create','failed',450],start,['upload','passed',100],['run','passed',120],cleanup]),
+    language:'node',provision_retries:1,telemetry:'queued',attention:['export_queued']},
+  {...jobExample('sample-session','reused-workspace','completed','sandbox.run',67000,
+    [start,['upload','passed',110],['run','passed',100]]),
+    language:'go',cleanup:'retained'}
 ]};
-renderPrograms([{caller:'builder',program:'refunds',name:'refund-repair',status:'completed',
-  submitted_ms:sampleTime-60000,health:'passed',percent:10,
-  stages:[{job:'fix-refunds',stage:'verify-refunds',status:'completed',duration_ms:6100}]}]);
-renderDelivery([{caller:'builder',program:'refunds',health:'passed',percent:10,checked_ms:sampleTime-5000,
-  schedule_enabled:true,schedule_kind:"invoke",schedule_status:"completed",backup_operation:"service-verify",backup_ms:sampleTime-64000,service:"active",environment:"testing",storage:"sqlite",restore_drill:"passed",service_observed_ms:sampleTime-18000,decision:'soaking',samples:24,failed:0,slow:0,
-  budget:{objectives:1,calls:4,cost_micros:4800},
-  incidents:[{cause:'output_mismatch',recovery:'rolled_back',status:'repaired',detected_ms:sampleTime-83000,verified_ms:sampleTime-60000}]}]);
-renderAnalytics({window:5,terminal:4,verified_clear:3,queue:{p95_ms:200},
-  execution:{p95_ms:Math.max(...factoryData.jobs.filter(j=>j.finished_ms).map(j=>j.finished_ms-j.started_ms))},
-  recovered:1,retried:1,cleanup_pending:0,export_attention:1,estimated_cost_micros:4800,
+factoryData.total=factoryData.jobs.length;
+factoryData.operations=[{caller:'builder',program:'refunds',name:'refund-repair',action:'factory.objective',status:'completed',
+  submitted_ms:sampleTime-60000,finished_ms:sampleTime-30000,health:'passed',percent:10,
+  stages:[{job:'fix-refunds',job_id:'sample-fix',stage:'verify-refunds',status:'completed',duration_ms:6100}]}];
+factoryData.metrics={gauges:previewGauges};
+factoryData.overview=[{caller:'builder',program:'refunds',health:'passed',percent:10,checked_ms:sampleTime-5000,
+  schedule_blocked:true,blocker:'schedule_changed',next_action:'renegotiate',backup_operation:"service-verify",backup_ms:sampleTime-64000,service:"active",environment:"testing",storage:"sqlite",restore_drill:"passed",service_observed_ms:sampleTime-18000,decision:'soaking',samples:24,failed:0,slow:0,
+  budget:{objectives:1,calls:4,cost_micros:previewGauges.cost_per_accepted_change_micros},
+  incidents:[{cause:'output_mismatch',recovery:'rolled_back',status:'repaired',detected_ms:sampleTime-83000,verified_ms:sampleTime-60000}]}];
+factoryData.program_count=factoryData.overview.length;
+// Illustrative statistics are derived from the jobs on screen, never live measurements.
+function distribution(values) {
+  if (!values.length) return null;
+  const ordered=values.slice().sort((a,b)=>a-b);
+  return {samples:values.length,mean:Math.floor(values.reduce((a,b)=>a+b,0)/values.length),
+    p95:ordered[Math.ceil(.95*values.length)-1]};
+}
+const jobs=factoryData.jobs;
+const finished=jobs.filter(j=>j.finished_ms);
+const durations=rows=>rows.filter(j=>j.finished_ms).map(j=>j.finished_ms-j.started_ms);
+const verified=j=>j.status==='completed' && j.verified && j.cleanup==='clear';
+const retried=finished.filter(j=>j.attempt>1 || j.provision_retries);
+const runtimes={};
+for (const backend of new Set(jobs.map(j=>j.backend))) {
+  const group=jobs.filter(j=>j.backend===backend);
+  const samples=group.flatMap(j=>j.resource_samples||[]);
+  runtimes[backend]={jobs:group.length,verified_clear:group.filter(verified).length,
+    execution_ms:distribution(durations(group)),cpu_usec:distribution(samples.map(s=>s.cpu_usec)),
+    memory_peak_bytes:distribution(samples.map(s=>s.memory_peak_bytes))};
+}
+renderPrograms(factoryData.operations);
+renderDelivery(factoryData.overview);
+renderQuickViews(factoryData);
+renderAnalytics({runtimes,window:jobs.length,terminal:finished.length,verified_clear:finished.filter(verified).length,
+  queue:{p95_ms:distribution(jobs.map(j=>j.started_ms-j.submitted_ms)).p95},
+  execution:{p95_ms:distribution(durations(jobs)).p95},
+  recovered:retried.filter(verified).length,retried:retried.length,cleanup_pending:0,
+  export_attention:jobs.filter(jobKinds.export).length,estimated_cost_micros:jobs.reduce((n,j)=>n+(j.estimated_cost_micros||0),0),
   failure_stages:{'factory.test':1},unpriced_agent_jobs:0});
-label('engine-count','1 registered');
-get('engine-list').append(uiNode('li','Temporary job · builder · Docker · testing'));
+label('engine-count','Docker · 2 registered');
+get('engine-list').append(uiNode('li','Temporary job · builder · gVisor via Docker · testing'),
+  uiNode('li','Retained session · builder · Docker · ready'));
 renderJobs();

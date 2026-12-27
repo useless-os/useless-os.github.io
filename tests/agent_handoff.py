@@ -84,6 +84,12 @@ def discover(public):
     observer = json.loads(read(comparison['task_url']))
     assert observer['task'] == observer['preflight']['target'] == 'observability'
     assert observer['preflight']['tool'] == 'factory.onboard' and 'factory.jobs' in observer['actions']
+    monitor = json.loads(read(directory['monitoring_url']))
+    assert monitor['read_only'] and monitor['simulated'] and not monitor['device_connected']
+    for example in monitor['steps']:
+        route = records.get(example['task'], observer if example['task'] == 'observability' else None)
+        assert route and example['task_url'] == route['task_url']
+        assert set(example['actions']) <= set(route['actions'])
     records['observability'] = observer
     print('Homepage → directory → current goal, sandbox and metrics guides', flush=True)
     return records
@@ -111,7 +117,7 @@ def check(device, task, *, blocked=False, language=None):
 def run(options, root, tasks):
     sys.path.insert(0, str(options.checkout.resolve()))
     from scripts.language_smoke import setup, web_service
-    from examples.factory.submit import Device
+    from examples.factory.submit import Device, runtime_history, summary
 
     options.binary = options.checkout / 'target/debug/useless'
     options.backend, options.gateway = 'docker', None
@@ -173,6 +179,9 @@ def run(options, root, tasks):
             assert result['status'] == 'completed' and result['verified'] is True, result['status']
             assert result['backend'] == 'docker' and result['cleanup'] == 'clear'
             assert result['name'] == name and result['output'].strip() == inputs['expect']
+            brief = summary(result)
+            assert brief['language'] == (language or 'python') and brief['cleanup'] == 'clear'
+            assert not {'name', 'session', 'output', 'code', 'source'} & brief.keys()
             print(task, language or 'python', '→', inputs['expect'], 'verified after reconnect, cleanup clear', flush=True)
         check(device, tasks['metrics'])
         gauges = device.call('factory.metrics')['gauges']
@@ -180,6 +189,8 @@ def run(options, root, tasks):
         check(device, tasks['observability'])
         history = device.call('factory.jobs')
         assert len(history['jobs']) == len(jobs)
+        assert runtime_history(device) == {'window': len(jobs), 'runtimes': history['analytics']['runtimes']}
+        assert runtime_history(Device(origin, tokens['observer'])) == {'window': 0, 'runtimes': {}}
         data = history['analytics']['runtimes']['docker']
         assert data['jobs'] == data['verified_clear'] == data['execution_ms']['samples'] == len(jobs)
         for field in ['execution_ms', 'cpu_usec', 'memory_peak_bytes']:

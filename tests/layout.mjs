@@ -201,12 +201,33 @@ try {
         await frame.locator('#source-lines').filter({hasText:text}).waitFor();
         await frame.locator('#tab-factory').click();
         await frame.locator('#panel-factory').waitFor();
+        if (key==='27') {
+          await frame.locator('#factory-quick').waitFor();
+          assert.equal(new URL(await page.locator('.agent-view').evaluate(link=>link.href)).searchParams.get('from'),'demo');
+          assert.ok(await page.locator('#monitoring').evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+          if (width===1440 || width===390 || width===320) await page.screenshot({path:'checks/monitor-'+width+'.png'});
+          await frame.locator('[data-view=export]').click();
+          await frame.locator('#job-report').filter({hasText:'Provisioning retries'}).waitFor();
+          await frame.locator('[data-view=delivery]').click();
+          await frame.locator('#delivery-list').filter({hasText:'Maintenance paused'}).waitFor();
+          await frame.locator('#delivery-window summary').click();
+          await frame.locator('#program-window summary').click();
+          await frame.locator('#program-outcomes').filter({hasText:'0.004800'}).waitFor();
+          await frame.locator('#program-timeline button').click();
+          await frame.locator('#job-report').filter({hasText:'fix-refunds'}).waitFor();
+          await frame.locator('#job-window summary').click();
+          assert.ok(await frame.locator('#runtime-history').evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+          assert.equal(await frame.locator('#runtime-samples li').count(),2);
+          await frame.locator('[data-view=work]').click();
+          await frame.locator('#job-report').filter({hasText:'Tests only'}).waitFor();
+        }
         await frame.locator('[data-jobs=attention]').click();
         await frame.locator('#job-report').filter({hasText:'broken-suite'}).waitFor();
         assert.ok(await frame.locator('#panel-factory').evaluate(node=>node.scrollWidth<=node.clientWidth+1));
         await frame.locator('#tab-talk').click();
         await frame.getByLabel('Replay example').click();
       }
+      await capture('#monitoring','monitoring-guides');
       for (const mode of ['direct', 'delegate']) {
         await page.locator('[data-path="' + mode + '"]').click();
         assert.equal(await page.locator('#journey').getAttribute('data-mode'), mode);

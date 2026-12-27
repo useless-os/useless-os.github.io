@@ -5,30 +5,31 @@
   const param = new URLSearchParams(location.search);
   const checkOnly = param.getAll('mode').includes('check');
   const guide = document.querySelector('.agent-brief');
-  const goal = JSON.parse(guide?.dataset.goals || '[]').find(([key])=>key===param.get('goal'));
-  if (view && (checkOnly || goal)) {
+  const variant = JSON.parse(guide?.dataset.goals || '[]').find(item=>item.goal===param.get('goal'));
+  if (view && (checkOnly || variant)) {
     const destination = new URL(view.href);
     const query = destination.searchParams;
     const sample = param.get('example');
-    if (goal) {
+    if (variant) {
       query.delete('task');
-      query.set('goal',goal[0]);
-      if (goal[0]==='run-code' && sample && guide.dataset.samples.split(' ').includes(sample)) {
+      query.set('goal',variant.goal);
+      if (variant.goal==='run-code' && sample && guide.dataset.samples.split(' ').includes(sample)) {
         query.set('example',sample);
       }
     }
     if (checkOnly) query.set('mode','check');
     view.href = destination.href;
     if (guide) {
-      const scope = checkOnly ? 'Check access only. Report readiness without submitting work.' :
-        goal[0]==='choose-runtime' ? 'Check approved routes only. Do not start a job.' : 'Use only the authorized scope and verify the result.';
-      const title = goal ? goal[1] : document.querySelector('h1').textContent;
-      const url = new URL(destination.search+'#brief','https://useless-os.github.io/agents/');
-      guide.querySelector('.snippet span').textContent = checkOnly ? 'Check access only' : title;
-      guide.querySelector('.snippet pre code').textContent = [
-        title, scope, 'Read '+url.href+' and use the selected brief. If the goal is missing, ask before acting.'
-      ].join('\n');
+      const spec = variant || JSON.parse(guide.dataset.spec);
+      const brief = briefFor(spec,checkOnly,query.get('example') || '');
+      guide.querySelector('.snippet span').textContent = checkOnly ? 'Check access only' : spec.title;
+      guide.querySelector('.snippet pre code').textContent = brief.text;
     }
+  }
+  if (checkOnly) for (const link of document.querySelectorAll('[data-monitor]')) {
+    const target = new URL(link.href);
+    target.searchParams.set('mode','check');
+    link.href = target.href;
   }
   const menu = document.querySelector('.topbar .menu');
   const paw = menu?.querySelector('.menu-paw');
@@ -60,7 +61,13 @@
     if (active !== current) {
       active?.removeAttribute('aria-current');
       active = current;
-      if (view && sandbox) view.href = 'agents/'+(checkOnly?'?mode=check':'')+(inSandbox?'#sandbox':'');
+      if (view && sandbox) {
+        const demo = current?.hash==='#demo';
+        const params = new URLSearchParams();
+        if (demo) params.set('from','demo');
+        if (checkOnly) params.set('mode','check');
+        view.href = 'agents/'+(params.size?'?'+params:'')+(demo?'#monitoring':inSandbox?'#sandbox':'');
+      }
       active?.setAttribute('aria-current', 'location');
     }
 
