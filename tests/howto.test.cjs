@@ -30,7 +30,7 @@ function load(t, route) {
 
 test('how-to directory is navigable with or without category filtering', t=>{
   const doc=load(t,'/how-to/');
-  for (const [label,count] of [['Run',6],['Automate',4],['Inspect',4],['All',14]]) {
+  for (const [label,count] of [['Run',7],['Automate',7],['Inspect',4],['All',18]]) {
     doc.querySelector('[data-filter="'+label+'"]').click();
     assert.equal(doc.querySelector('[aria-pressed=true]').textContent,label);
     assert.equal(doc.querySelectorAll('[data-category]:not([hidden])').length,count);
@@ -92,10 +92,23 @@ test('each guide has real steps, check and stop conditions, and copies only visi
   }
 });
 
+test('the local run links to each operational guide and explains the environment', t=>{
+  const home = new JSDOM(readFileSync('dist/index.html','utf8'), {url: origin});
+  t.after(()=>home.window.close());
+  const panel = home.window.document.querySelector('#delivery');
+  assert.match(panel.textContent,/one Docker engine/);
+  assert.match(panel.textContent,/Scripted jobs/);
+  assert.deepEqual(Array.from(panel.querySelectorAll('.run-card a'), link=>link.pathname),
+    ['prepare','pool','quality','delivery'].map(slug=>'/how-to/'+slug+'/'));
+  for (const button of panel.querySelectorAll('button[aria-controls]')) {
+    assert.ok(panel.querySelector('#'+button.getAttribute('aria-controls')+' a'));
+  }
+});
+
 test('each isolation option carries the same boundary from readiness through execution', t=>{
   const doc = load(t,'/isolation/');
   const options = doc.querySelectorAll('.routes button');
-  assert.equal(options.length,4);
+  assert.equal(options.length,5);
   for (const option of options) {
     option.click();
     const route = doc.querySelector('.boundary:not([hidden])');
@@ -107,6 +120,7 @@ test('each isolation option carries the same boundary from readiness through exe
     assert.equal(status,'do factory.status check-box');
     for(const command of [probe,demo]) assert.ok(command.includes('--isolation '+key));
   }
+  assert.match(doc.querySelector('#route-gvisor').textContent,/runsc/);
   assert.match(doc.querySelector('#route-microvm').textContent,/independently/);
 });
 

@@ -25,6 +25,10 @@ Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node
 
 The [factory how-tos](https://useless-os.github.io/how-to/) are generated from `docs/FACTORY_HOWTOS.md` in the reviewed main checkout. Use [the writing guide](STYLE_GUIDE.md#write-a-factory-how-to). The [agent task index](https://useless-os.github.io/how-to/tasks.json) and every handoff use `src/factory/tasks.json` from that same checkout. The build checks client and device skill names, both action policies, titles, destinations, task examples, action names and public version labels. The browser test visits each route, checks the drawings and records the directory, repair introduction and first step.
 
+## Refresh the local factory example
+
+The homepage reads the controller benchmark in `docs/validation/controller.json` from the reviewed product checkout. The build checks the recorded outcomes before publishing the example. Keep the placement, delivery and rollback claims limited to the environment in that report. When the benchmark changes, review the four panels under `#delivery`, their guide links and the matching assertions in `build.mjs`. Check the read-only Factory health sample against the actual console fields.
+
 ## Refresh validation results and isolation guidance
 
 Edit [the validation tracker](https://github.com/rpgeeganage/useless_os/blob/main/docs/VALIDATION.md) or [the isolation guide](https://github.com/rpgeeganage/useless_os/blob/main/docs/ISOLATION.md) in the product repository first. Review the evidence and push the product change. Keep the five tracker columns and link only public, sanitized reports. Each release of the site builds the [validation page](https://useless-os.github.io/validation/), [checks for agents](https://useless-os.github.io/validation/checks.json) and [runtime selector](https://useless-os.github.io/isolation/) from the reviewed main checkout.

@@ -104,17 +104,17 @@ ${inline('script',script)}</body></html>`);
 
   const architecture = current('docs/ISOLATION.md');
   const [{rows}] = matrix(architecture);
-  assert.deepEqual(rows.map(([key])=>key),['managed','container','gateway','microvm']);
+  assert.deepEqual(rows.map(([key])=>key),['managed','container','gateway','gvisor','microvm']);
   const examples = [...architecture.matchAll(/\x60{3}(text|sh)\n([^\x60]+)\n\x60{3}/g)];
   assert.equal(examples.length,2);
   const snippet = (caption,code)=>`<div class="snippet"><div><span>${caption}</span><button type="button" data-copy hidden aria-live="polite">Copy</button></div><pre tabindex="0"><code>${escape(code)}</code></pre></div>`;
-  const labels = ['Device default','Container','Gateway','MicroVM'];
+  const labels = ['Device default','Container','Gateway','gVisor','MicroVM'];
   const selector = `<div class="routes" hidden role="group" aria-label="Choose isolation">${rows.map(([key],i)=>`<button type="button" aria-controls="route-${key}" aria-pressed="${i===0}">${labels[i]}</button>`).join('')}</div>`;
   const routes = rows.map(([key,backend,workload,limit])=>{
     const [inspect,run,poll] = examples[0][2].replaceAll('container',key).split('\n');
     const [check,demo] = examples[1][2].replaceAll('container',key).split('\n');
     assert(inspect.includes('factory.onboard') && run.includes('sandbox.run') && poll.includes('factory.status'));
-    const tested = {container:'Local Docker on Apple silicon',gateway:'OpenShell gateway',microvm:'Kata microVM'}[key];
+    const tested = {container:'Local Docker on Apple silicon',gateway:'OpenShell gateway',gvisor:'gVisor runtime',microvm:'Kata microVM'}[key];
     const record = tested && checks.find(c=>c.name===tested);
     if (tested) assert(record,tested);
     const state = record ? `<p data-state="${record.status}"><span class="badge">${record.status}</span> ${escape(tested)}</p>` : '';

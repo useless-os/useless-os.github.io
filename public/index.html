@@ -91,6 +91,7 @@
       <a href="how-to/isolation/"><svg aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#lens"/></svg><span><strong>Check sandbox isolation</strong>Run two jobs and check what carries over.</span><span aria-hidden="true">→</span></a>
     </div>
     <div class="field-links">
+      <a href="#delivery">See a local factory run</a>
       <a href="how-to/model/">Try a local model</a>
       <a href="how-to/observability/">Trace a job</a>
       <a href="isolation/">Compare isolation options</a>
@@ -429,13 +430,13 @@
     <div class="feature-copy">
       <div class="eyebrow"><span class="marker"></span>Agent software factory · Experimental on main</div>
       <h2 id="deploy-title">One factory.<br><span>Your hardware.</span></h2>
-      <p>An agent checks one task with <code>factory.onboard</code> or lists approved workflows with <code>factory.discover</code>. Useless OS checks CPU, memory, storage and container limits. A small device can send work to a gateway. A larger host can run up to four jobs in parallel.</p>
+      <p>An agent checks a task with <code>factory.onboard</code> or lists approved workflows with <code>factory.discover</code>. Useless OS checks CPU, memory, storage and container limits. A paired controller can <a href="how-to/pool/">route work across devices</a>. A larger host can run up to four jobs in parallel.</p>
       <p class="fine"><a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FEATURES.md">Set feature limits</a> on the device. Ask <code>factory.plan</code> how to <a href="how-to/roles/">add a role from <code>SKILL.md</code></a> or use a reviewed worker.</p>
       <div class="feature-links">
         <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/SOFTWARE_FACTORY.md">Try the factory <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="inline" href="skills/#handoff">See the steps <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <p class="fine">Projects need approval. An agent can <a href="isolation/">require a container, gateway or microVM</a>. An unavailable route stops the job. The optional Kata adapter needs a configured large host. <a href="validation/#runtime-coverage">Live microVM testing is pending.</a> Native workers share service permissions.</p>
+      <p class="fine">Projects need approval. An agent can <a href="isolation/">require a container, gateway, gVisor or microVM</a>. An unavailable route stops the job. The optional Kata adapter needs a configured large host. <a href="validation/#runtime-coverage">Live gVisor and microVM trials are pending.</a> Native workers share service permissions.</p>
     </div>
     <div class="machines">
       <div class="switch" role="group" aria-label="Choose a deployment example">
@@ -460,7 +461,7 @@
       <div class="feature-copy">
         <div class="eyebrow"><span class="marker"></span>Sandbox runtimes · Experimental on main</div>
         <h2 id="openshell-title">Build. Test.<br><span>Then run.</span></h2>
-        <p>Send an approved project and a test log with <code>factory.submit</code>. Useless OS builds the worker in a fresh sandbox using Docker, OpenShell or the experimental Kata adapter. Only a passing worker gets to read the log. The device then removes the worker and sandbox.</p>
+        <p>Send an approved project and a test log with <code>factory.submit</code>. Useless OS builds the worker in a fresh sandbox using Docker, OpenShell or an experimental gVisor or Kata adapter. Only a passing worker gets to read the log. The device then removes the worker and sandbox.</p>
         <div class="feature-links">
           <a class="button primary" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#agent-workflow">Build a worker <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
           <a class="inline" href="https://github.com/rpgeeganage/useless_os/blob/main/docs/OPENSHELL.md#verify-a-live-deployment">Reproduce the test <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
@@ -604,6 +605,46 @@
       <div><h3><a href="how-to/incidents/">Start with an alert →</a></h3><p>A monitor can send <code>factory.event</code> a short incident report. A planner and builder can propose a fix. Incident jobs cannot publish.</p></div>
       <div><h3><a href="how-to/recovery/">Recover a job →</a></h3><p>With recovery enabled, ask <code>factory.resume</code> to recheck an interrupted candidate. The original time and call limits still apply.</p></div>
       <div><h3><a href="how-to/github/">Send it for review →</a></h3><p>For an approved change, <code>factory.publish</code> can create a Git branch or draft GitHub pull request. <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/FACTORY_WORKFLOWS.md#publish-for-review">Publication needs permission</a>. Nothing merges automatically.</p></div>
+    </div>
+  </section>
+
+  <section id="delivery" class="wrap feature-pair" aria-labelledby="delivery-title" data-picker>
+    <div class="feature-copy">
+      <div class="eyebrow"><span class="marker"></span>Local benchmark · Scripted jobs</div>
+      <h2 id="delivery-title">Will it run?<br><span>Can it roll back?</span></h2>
+      <p>Two paired services shared one Docker engine. The controller placed six jobs, reopened its queue and checked each result. Then it put two signed Python workers through a health check and restored the first one.</p>
+      <p class="fine">Each call gets a fresh sandbox. <a href="validation/#onboarding-and-reliability">See the evidence</a> and the tests still needed on separate computers.</p>
+    </div>
+    <div class="run-book">
+      <div class="run-head"><svg width="44" height="40" aria-hidden="true" viewBox="0 0 44 40"><use href="assets/menu.svg#gears"/></svg>Inside the run<span>Offline</span></div>
+      <div class="run-nav" role="group" aria-label="Explore the local factory test">
+        <button type="button" aria-pressed="true" aria-controls="run-preparation">Inspect</button>
+        <button type="button" aria-pressed="false" aria-controls="run-queue">Queue</button>
+        <button type="button" aria-pressed="false" aria-controls="run-checks">Test</button>
+        <button type="button" aria-pressed="false" aria-controls="run-rollback">Restore</button>
+      </div>
+      <div class="run-card" aria-live="polite">
+        <div id="run-preparation">
+          <h3>Four small repositories</h3>
+          <p><code>factory.prepare</code> checked the builder, tools and offline dependencies. The agent received a plan tied to the exact archive.</p>
+          <a href="how-to/prepare/">Inspect your repository →</a>
+        </div>
+        <div id="run-queue" hidden>
+          <h3>Six jobs, two profiles</h3>
+          <p>The controller saved each destination before sending the job. After reopening the queue it asked the same device for the result.</p>
+          <a href="how-to/pool/">Schedule across devices →</a>
+        </div>
+        <div id="run-checks" hidden>
+          <h3>Two reasons to stop</h3>
+          <p>One test caught a sign error. Another change left a line untested. The factory blocked both and checked the fix against a private example.</p>
+          <a href="how-to/quality/">Add regression tests →</a>
+        </div>
+        <div id="run-rollback" hidden>
+          <h3>Back to a healthy worker</h3>
+          <p>The controller checked each signature and ran the worker on the destination. Before switching back, it tested the previous worker again.</p>
+          <a href="how-to/delivery/">Promote and roll back a worker →</a>
+        </div>
+      </div>
     </div>
   </section>
 

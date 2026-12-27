@@ -8,9 +8,13 @@ const routes = [
   ['sandbox', 'Run code in a sandbox', 'Run', 'terminal', 'sandbox.run', '6 × 7', '42'],
   ['solve', 'Generate a tested worker', 'Run', 'idea', 'factory.solve', 'Goal + tests', 'Worker'],
   ['runtime', 'Connect a runtime', 'Run', 'chip', 'sandbox.status', 'Device', 'Runtime'],
+  ['prepare', 'Inspect a repository before building', 'Run', 'lens', 'factory.prepare', 'Repository', 'Build plan'],
   ['build', 'Build a project offline', 'Run', 'gears', 'factory.submit', '5 builders', 'Build + test'],
   ['repair', 'Repair a refund bug', 'Run', 'toolbox', 'factory.execute', '50 − 8', '42'],
   ['model', 'Delegate a fix to a local model', 'Automate', 'chip', 'A2A', '3 roles', '1 local model'],
+  ['quality', 'Guard a change with regression tests', 'Automate', 'toolbox', 'factory.execute', 'Examples', 'Test suite'],
+  ['pool', 'Schedule work across devices', 'Automate', 'chip', 'factory.jobs', 'Queue', 'One owner'],
+  ['delivery', 'Promote and roll back a worker', 'Automate', 'rocket', 'sandbox.run', 'Signed code', 'Health check'],
   ['roles', 'Add a reviewer role', 'Automate', 'paw', 'factory.plan', 'SKILL.md', 'Reviewer'],
   ['github', 'Turn an issue into a draft', 'Automate', 'path', 'factory.publish', 'Issue', 'Draft PR'],
   ['incidents', 'Turn an alert into a proposal', 'Automate', 'idea', 'factory.event', 'Alert', 'Proposal only'],
@@ -29,7 +33,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
   assert.equal(chapters.length, routes.length, 'Review how-to routes');
   const actions = current('src/factory.rs');
   const tasks = JSON.parse(current('src/factory/tasks.json'));
-  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py','onboard.py']) {
+  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py','onboard.py','regression.py','pool.py','project.py','release.py']) {
     current('examples/factory/'+file);
   }
   current('examples/verify_factory.rs');
@@ -54,7 +58,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
     assert(!method.includes('.') || actions.includes('"' + method + '"'), method);
     for (const [, file] of chapter.matchAll(/\b((?:examples\/factory|scripts)\/[\w-]+\.(?:py|yaml))\b/g)) current(file);
     for (const [, action] of chapter.matchAll(/\b((?:factory|sandbox)\.[a-z]+)\b/g)) {
-      if (['factory.yaml','factory.issue','factory.events','factory.isolation','factory.role'].includes(action)) continue;
+      if (['factory.yaml','factory.issue','factory.events','factory.isolation','factory.role','factory.regression','factory.pool','factory.project','factory.release'].includes(action)) continue;
       assert(actions.includes('"'+action+'"'), 'Unknown guide action ' + action);
     }
     return {url, task, title, intro, i, steps, category, icon, method, from, to};
@@ -96,7 +100,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       assert(!source.includes('\x60\x60\x60') && !source.includes('\n'),source);
       return `<p>${words(source)}</p>`;
     }
-    const heading = guide ? title.replace(/(first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
+    const heading = guide ? title.replace(/(before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
     const art = guide ? `<div class="sample-card">
       <div><span>Example</span><code>${guide.method}</code></div>
       <div class="drawing">${icon(base,guide.icon)}<svg class="trail" aria-hidden="true" viewBox="0 0 92 45"><path d="M3 29C9 6 56 3 49 24S21 22 40 14Q63 4 87 30m-2-16 2 16-17 2"/></svg><img src="${base}assets/test-box.svg" alt=""></div>

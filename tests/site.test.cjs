@@ -229,7 +229,7 @@ test('homepage leads to the skills library and copies only the selected starter'
   assert.match(hero.textContent,/Explore 120 skills/);
   assert.doesNotMatch(find('.pitch p').textContent,/Docker|OpenShell|Python/);
   assert.ok(find('.field-call a[href="how-to/tasks.json"]'));
-  assert.match(find('#openshell').textContent,/Docker, OpenShell or the experimental Kata adapter/);
+  assert.match(find('#openshell').textContent,/Docker, OpenShell or an experimental gVisor or Kata adapter/);
   assert.ok(find('a[href$="GUIDE.md#monitor-the-factory"]'));
   assert.match(find('.skill-key').textContent,/20 client skills on main.*100 device skills on main/);
   const doc = hero.ownerDocument;
@@ -310,8 +310,12 @@ for (const [id, file, answer] of [
     assert.equal(body.querySelectorAll('#engine-check, #job-action, #job-confirm, #factory-refresh').length,0);
     assert.match(find('#job-report').textContent,/Matched/);
     assert.match(find('#factory-budget').textContent,/2 parallel jobs/);
+    assert.match(find('#job-window-note').textContent,/3 of 4 finished jobs verified/);
+    assert.match(find('#job-breakdown').textContent,/factory.test/);
     [...body.querySelectorAll('#factory-jobs button')].find(button=>button.textContent.includes('fix-refunds')).click();
     assert.match(find('#job-report').textContent,/Independent checkspassed/);
+    assert.match(find('#job-report').textContent,/Worker line coverage92%/);
+    assert.match(find('#job-report').textContent,/Reviewer votesApprove/);
     assert.match(find('#job-report').textContent,/2 of 2/);
     find('[data-jobs=attention]').click();
     assert.match(find('#job-report').textContent,/broken-suite/);
@@ -365,7 +369,7 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
   }
   assert.match(find('#deploy').textContent,/Experimental on main/);
   assert.match(find('#deploy').textContent,/Projects need approval/);
-  assert.match(find('#deploy').textContent,/require a container, gateway or microVM/);
+  assert.match(find('#deploy').textContent,/require a container, gateway, gVisor or microVM/);
   assert.ok(find('#deploy a[href="isolation/"]') && find('#deploy a[href="validation/#runtime-coverage"]'));
   assert.match(find('#openshell').textContent,/Experimental on main/);
   assert.match(find('#openshell .button').href,/OPENSHELL\.md#agent-workflow$/);
@@ -384,7 +388,7 @@ test('agent software factory requests match across callers and copy only the exa
   assert.match(find('#workflow').textContent,/factory\.execute.*factory\.artifacts.*factory\.event.*factory\.publish/s);
   assert.match(find('#workflow').textContent,/Incident jobs cannot publish/);
   assert.match(find('#workflow').textContent,/scripted agents/);
-  assert.match(find('#deploy').textContent,/Live microVM testing is pending/);
+  assert.match(find('#deploy').textContent,/Live gVisor and microVM trials are pending/);
   assert.match(find('#openshell').textContent, /factory\.submit/);
   assert.match(find('#tests-pass').textContent, /sandbox\.remove/);
   assert.match(find('#factory-request').textContent, /inline_python/);

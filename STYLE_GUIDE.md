@@ -14,6 +14,10 @@ Keep the headline **Every AI agent deserves its own computer.** The next sentenc
 - Keep the personality in the dog, the drawings and the headings. Write errors, approvals and experimental limits plainly. Place the limit beside the relevant action.
 - Write **Useless OS**, **OpenClaw**, **OpenShell**, **Raspberry Pi**, **A2A** and **A2C** consistently. Use monospace for exact files, endpoints, commands and action names. Use descriptive link text such as “Try the factory” or “Check the report”.
 
+## Keep outcomes reproducible
+
+Pair each new factory task with a guide, its skill names and the JSON task index. Include a concrete request, what to verify and when to stop. Use `docs/VALIDATION.md` for status and a reviewed evidence file for any numbers in an interactive example. Distinguish a local fixture, a separate device and an independent trial. When a route changes, update the selector, the console preview and the route tests together. Keep release numbers and commit IDs out of public text, scripts, metadata and examples. Use “Latest release” for release links.
+
 ## Keep the paper and ink
 
 | Use | Existing style |

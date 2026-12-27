@@ -74,7 +74,7 @@ const renderers = [
   section(script, 'function uiNode(', 'function closeConfirmation()'),
   section(script, 'function renderJob(', '  const control = get("job-action")')
     .replace(/^  if \(pendingAction .*$/m, '') + '}\n',
-  section(script, 'function renderJobs()', 'function updateFactoryNote()'),
+  section(script, 'function renderAnalytics(a)', 'function updateFactoryNote()'),
   section(script, 'function escapeHtml(', 'function setStatus('),
   section(script, 'function fileButtons(', 'async function previewFile('),
   section(script, 'function growPrompt(', 'promptBox.addEventListener("input"')
@@ -144,7 +144,15 @@ let home = readFileSync('public/index.html', 'utf8')
 assert(!home.includes('@@'), 'Missing homepage data');
 // Keep the interactive example tied to actions actually exercised by the live check.
 const project = section(home, 'id="deploy"', 'id="uses"');
-const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py');
+const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py') + current('scripts/factory_benchmark.py');
+const benchmark = JSON.parse(current('docs/validation/controller.json'));
+assert(benchmark.scripted && !benchmark.independent && benchmark.physical_devices === 0);
+assert.equal(benchmark.projects.length,4);
+assert(benchmark.projects.every(job=>job.verified && job.cleanup==='clear'));
+assert(benchmark.pool.profiles===2 && benchmark.pool.requests===6 && benchmark.pool.journal_reopened);
+assert(benchmark.coverage_gate_rejected && benchmark.original_regression_blocked);
+assert(benchmark.delivery.promotions===2 && benchmark.delivery.rollback && benchmark.delivery.health==='passed');
+assert(current('src/factory/docker.rs').includes('--runtime=runsc') && current('src/capacity.rs').includes('factory-gvisor'));
 const factory = current('src/factory.rs');
 const policies = ['trusted', 'image'].map(dir => JSON.parse(current(dir + '/policy.json')).actions);
 const guide = current('docs/FACTORY_HOWTOS.md') + current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md') + current('docs/FACTORY_WORKFLOWS.md');
@@ -169,6 +177,7 @@ const extras = [...howTos.links];
 const aliases = {
   'ISOLATION.md': 'microVM Firecracker Kata microkernel sandbox gateway routing container factory.onboard',
   'VALIDATION.md': 'validation tracker results live hardware physical Raspberry Pi conformance',
+  'FACTORY_OPERATIONS.md': 'factory.prepare offline wheel cache coverage reviews controller scheduling deployment promotion rollback worker health device pool queue',
   'FACTORY_HOWTOS.md': 'how-to recipes sandbox recovery factory.resume --recover Go Node Rust issue draft observability collector isolation',
   'FACTORY_WORKFLOWS.md': 'factory.discover factory.execute factory.event factory.artifacts factory.publish factory.yaml pipeline verified patch repair incident regression private checks signed evidence CycloneDX SBOM GitHub draft PR A2A OpenTelemetry OTLP',
   'FEATURES.md': 'features.json hardware flags limitations CPU RAM container quota cgroup capacity.read queue parallel jobs Debian microVM Kata',

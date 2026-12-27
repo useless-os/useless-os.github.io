@@ -188,6 +188,7 @@ try {
         ['idea', ['ask-agent', 'ask-files', 'ask-health', 'ask-jobs']],
         ['openclaw', ['claw-read','claw-save','claw-check']],
         ['workflow',['first-fix','repaired']],
+        ['delivery',['run-preparation','run-queue','run-checks','run-rollback']],
         ['deploy', ['board', 'server']],
         ['openshell', ['tests-pass', 'tests-fail']],
         ['factory-request', ['resident-job', 'external-job']]
@@ -271,7 +272,7 @@ try {
       assert.ok(await page.locator('#physical-hardware').isVisible());
       await page.locator('.field-head a[href="../isolation/"]').click();
       await page.evaluate(()=>document.fonts.ready);
-      for (const choice of ['managed','container','gateway','microvm']) {
+      for (const choice of ['managed','container','gateway','gvisor','microvm']) {
         await page.locator('[aria-controls="route-'+choice+'"]').click();
         assert.equal(await page.locator('.boundary:visible').count(),1);
         assert.ok(await page.locator('#route-'+choice).isVisible());

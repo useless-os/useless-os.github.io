@@ -673,3 +673,21 @@ code{font-family:var(--mono);font-size:.91em}
   .field-links a{padding:10px 0}.more-links{display:grid;grid-template-columns:1fr 1fr;text-align:center}
   .task-cards svg{width:33px}.task-cards a{padding:14px 12px;gap:10px}
 }
+
+/* The local run uses recorded outcomes from the controller benchmark. */
+#delivery{border-bottom:1px solid var(--line)}
+.run-book{min-width:0;padding:clamp(16px,3vw,32px);background:#ffe6bb;border:2px solid var(--ink);border-radius:20px;box-shadow:5px 6px var(--ink)}
+.run-head{display:flex;align-items:center;gap:11px;font:800 clamp(21px,2vw,28px)/1.1 var(--display);letter-spacing:-.035em}
+.run-head svg{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.run-head span{margin-left:auto;font:700 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.run-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 12px}
+.run-nav button{color:var(--ink);background:transparent;padding:8px 3px;border-radius:9px;min-height:44px;border:2px solid var(--ink);font:700 16px/1 var(--display);cursor:pointer}
+.run-nav button[aria-pressed=true]{background:var(--orange);box-shadow:2px 3px var(--ink)}
+.run-nav button[aria-pressed=false]:hover{background:#fff5e2}
+.run-card{background:#fffbf3;border:1.5px solid var(--ink);border-radius:12px;padding:clamp(16px,2vw,24px)}
+.run-card>div:not([hidden]){display:flex;flex-direction:column;min-height:198px;align-items:start}
+.run-card h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.04em}
+.run-card p{margin:10px 0 18px;color:var(--muted);font-size:16px;line-height:1.5}
+.run-card code{font:600 .88em var(--mono);color:var(--ink)}
+.run-card a{font-size:16px;font-weight:720;margin-top:auto;color:#993c09}
+@media(max-width:520px){.run-nav{grid-template-columns:repeat(2,1fr)}.run-head svg{width:32px}.run-head span{font-size:10px}.run-head{gap:6px}}
