@@ -140,7 +140,7 @@ renderPrograms([{caller:'builder',program:'refunds',name:'refund-repair',status:
   submitted_ms:sampleTime-60000,health:'passed',percent:10,
   stages:[{job:'fix-refunds',stage:'verify-refunds',status:'completed',duration_ms:6100}]}]);
 renderDelivery([{caller:'builder',program:'refunds',health:'passed',percent:10,checked_ms:sampleTime-5000,
-  schedule_enabled:true,service:"active",service_observed_ms:sampleTime-18000,decision:'soaking',samples:24,failed:0,slow:0,
+  schedule_enabled:true,schedule_kind:"invoke",schedule_status:"completed",backup_operation:"service-verify",backup_ms:sampleTime-64000,service:"active",service_observed_ms:sampleTime-18000,decision:'soaking',samples:24,failed:0,slow:0,
   budget:{objectives:1,calls:4,cost_micros:4800},
   incidents:[{cause:'output_mismatch',recovery:'rolled_back',status:'repaired',detected_ms:sampleTime-83000,verified_ms:sampleTime-60000}]}]);
 renderAnalytics({window:5,terminal:4,verified_clear:3,queue:{p95_ms:200},

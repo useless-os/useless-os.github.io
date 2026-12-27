@@ -9,11 +9,13 @@ const routes = [
   ['solve', 'Generate a tested worker', 'Run', 'idea', 'factory.solve', 'Goal + tests', 'Worker'],
   ['runtime', 'Connect a runtime', 'Run', 'chip', 'sandbox.status', 'Device', 'Runtime'],
   ['prepare', 'Inspect a repository before building', 'Run', 'lens', 'factory.prepare', 'Repository', 'Build plan'],
+  ['templates', 'Start from an application template', 'Run', 'toolbox', 'factory.prepare', 'Starter', 'Owner review'],
   ['build', 'Build a project offline', 'Run', 'gears', 'factory.submit', '5 builders', 'Build + test'],
   ['repair', 'Repair a refund bug', 'Run', 'toolbox', 'factory.execute', '50 − 8', '42'],
   ['program', 'Run a factory program', 'Automate', 'gears', 'factory.objective', 'One goal', 'Verified set'],
   ['rollout', 'Check and advance a release', 'Automate', 'rocket', 'factory.rollout', 'Canary', 'Healthy release'],
   ['service', 'Run a stateful service', 'Automate', 'terminal', 'factory.rollout', 'Stable release', 'Saved state'],
+  ['backup', 'Verify a service backup', 'Automate', 'disk', 'factory.rollout', 'Saved records', 'Signed copy'],
   ['maintenance', 'Monitor and recover a program', 'Automate', 'lens', 'factory.schedule', 'Paused timer', 'Recovery'],
   ['model', 'Delegate a fix to a local model', 'Automate', 'chip', 'A2A', '3 roles', '1 local model'],
   ['quality', 'Guard a change with regression tests', 'Automate', 'toolbox', 'factory.execute', 'Examples', 'Test suite'],
@@ -25,6 +27,7 @@ const routes = [
   ['evidence', 'Inspect the signed patch', 'Inspect', 'lens', 'factory.artifacts', 'Patch', 'Signed evidence'],
   ['recovery', 'Recover an interrupted job', 'Inspect', 'disk', 'factory.resume', 'Saved change', 'Fresh checks'],
   ['metrics', 'Export factory metrics', 'Inspect', 'lens', 'factory.metrics', 'Scoped jobs', 'Gauges'],
+  ['targets', 'Check service targets', 'Inspect', 'lens', 'factory.metrics', 'Samples', 'Alert'],
   ['observability', 'Follow a job across stages', 'Inspect', 'book', 'factory.monitor', 'Job', 'Logs + traces'],
   ['isolation', 'Check sandbox isolation', 'Inspect', 'home', 'sandbox.status', 'Two workers', 'Clean start']
 ];
@@ -38,7 +41,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
   assert.equal(chapters.length, routes.length, 'Review how-to routes');
   const actions = current('src/factory.rs');
   const tasks = JSON.parse(current('src/factory/tasks.json'));
-  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py','onboard.py','regression.py','pool.py','project.py','release.py','program.py','metrics.py']) {
+  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py','onboard.py','regression.py','pool.py','project.py','release.py','program.py','metrics.py','scaffold.py','health.py']) {
     current('examples/factory/'+file);
   }
   current('examples/verify_factory.rs');
@@ -63,11 +66,13 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
     assert(!method.includes('.') || actions.includes('"' + method + '"'), method);
     for (const [, file] of chapter.matchAll(/\b((?:examples\/factory|scripts)\/[\w-]+\.(?:py|yaml))\b/g)) current(file);
     for (const [, action] of chapter.matchAll(/\b((?:factory|sandbox)\.[a-z]+)\b/g)) {
-      if (['factory.yaml','factory.issue','factory.events','factory.isolation','factory.role','factory.regression','factory.pool','factory.project','factory.release','factory.program'].includes(action)) continue;
+      if (['factory.yaml','factory.issue','factory.events','factory.isolation','factory.role','factory.regression','factory.pool','factory.project','factory.release','factory.program','factory.scaffold','factory.health'].includes(action)) continue;
       assert(actions.includes('"'+action+'"'), 'Unknown guide action ' + action);
     }
     return {url, task, title, intro, i, steps, category, icon, method, from, to};
   });
+  const topics = guide => [guide.url,guide.task.client,guide.task.device,...guide.task.actions,
+    guide.task.inputs,guide.task.instruction,guide.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'')].join(' ').replace(/\s+/g,' ');
   const files = [];
   const css = readFileSync('how-to/style.css','utf8');
   const script = readFileSync('navigation.js','utf8') + '\n' + readFileSync('how-to/app.js','utf8');
@@ -103,7 +108,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       assert(!source.includes('\x60\x60\x60') && !source.includes('\n'),source);
       return `<p>${words(source)}</p>`;
     }
-    const heading = guide ? title.replace(/(a stateful service|recover a program|factory metrics|a factory program|a release|before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
+    const heading = guide ? title.replace(/(an application template|a service backup|service targets|a stateful service|recover a program|factory metrics|a factory program|a release|before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
     const art = guide ? `<div class="sample-card">
       <div><span>Example</span><code>${guide.method}</code></div>
       <div class="drawing">${icon(base,guide.icon)}<svg class="trail" aria-hidden="true" viewBox="0 0 92 45"><path d="M3 29C9 6 56 3 49 24S21 22 40 14Q63 4 87 30m-2-16 2 16-17 2"/></svg><img src="${base}assets/test-box.svg" alt=""></div>
@@ -116,8 +121,9 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       </div>${art}</section>`;
     function listing() {
       const filters=['All','Run','Automate','Inspect'];
-      return `<div class="filters" hidden role="group" aria-label="Filter guides">${filters.map(f=>`<button type="button" data-filter="${f}" aria-pressed="${f==='All'}">${f}</button>`).join('')}<span role="status">${guides.length} guides</span></div>
-        <div class="guide-grid">${guides.map(g=>`<a href="${g.url}/" data-category="${g.category}">
+      return `<div class="filters" hidden role="group" aria-label="Filter guides">${filters.map(f=>`<button type="button" data-filter="${f}" aria-pressed="${f==='All'}">${f}</button>`).join('')}<label class="task-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></svg><input type="search" autocomplete="off" aria-label="Find guides by task, skill or API" placeholder="Find a task, skill or API"></label><span role="status">${guides.length} guides</span></div>
+        <p hidden class="no-guides">No guides match. Try another word or <button type="button">clear the filters</button>.</p>
+        <div class="guide-grid">${guides.map(g=>`<a href="${g.url}/" data-category="${g.category}" data-topics="${escape(topics(g))}">
         <div>${icon(base,g.icon)}<span>${g.method}</span>${arrow}</div><h2>${g.title}</h2>
         <p>${escape(g.intro)}</p></a>`).join('')}</div>`;
     }
@@ -125,7 +131,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       const {client,device,inputs,actions,instruction}=task;
       const request = [task.client==='github-issue'?'Use Useless OS to verify a fix for the selected GitHub issue. Leave publication off unless separately authorized.':`Use Useless OS to ${title[0].toLowerCase()+title.slice(1)}.`,
         `Use the ${client} client skill in the reviewed checkout or load ${device} with skill.read for the device steps.`,
-        `Check factory.onboard for ${guide.url} as the intended caller.${['program','rollout','service','maintenance'].includes(guide.url)?' Supply the approved program and its exact isolation.':''} ${task.actions.includes('sandbox.status')?'Preserve the requested isolation on submission. ':''}You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
+        `Check factory.onboard for ${guide.url} as the intended caller.${['program','rollout','service','backup','maintenance'].includes(guide.url)?' Supply the approved program and its exact isolation.':''} ${task.actions.includes('sandbox.status')?'Preserve the requested isolation on submission. ':''}You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
         'Stop on missing inputs or authority. Report the result and evidence.'].join(' ');
       return `<section class="agent-brief" aria-labelledby="brief-title">
         <div class="brief-meta"><div class="eyebrow"><i class="marker"></i>Agent handoff</div>
@@ -180,6 +186,6 @@ ${inline('script',script)}</body></html>`;
     device_skill_url:`https://raw.githubusercontent.com/rpgeeganage/useless_os/main/trusted/skills/${task.device}/SKILL.md`
   }]));
   write('how-to/tasks.json',JSON.stringify(index,null,2)+'\n');
-  const links = guides.map(g => `      <a hidden data-extra data-search="how-to ${g.method} ${g.task.client} ${g.task.device} ${escape(g.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'').replace(/\s+/g,' '))}" href="how-to/${g.url}/">${g.title} <span>→</span></a>`);
+  const links = guides.map(g => `      <a hidden data-extra data-search="how-to ${g.method} ${escape(topics(g))}" href="how-to/${g.url}/">${g.title} <span>→</span></a>`);
   return {files,links,count:guides.length};
 }

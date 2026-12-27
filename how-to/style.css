@@ -21,7 +21,18 @@
 .filters button{border:1.5px solid transparent;border-radius:25px;line-height:1.2;min-height:44px;padding:7px 20px;font-weight:650;font-size:16px}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .filters button:hover:not([aria-pressed=true]){background:var(--sun)}
-.filters [role]{margin-left:auto;color:var(--muted)}
+.filters [role]{color:var(--muted);text-align:right;min-width:10ch}
+.task-search{margin-left:auto;display:flex;align-items:center;gap:9px;border:1.5px solid var(--ink);border-radius:11px;padding:0 13px;background:#fffdf7}
+.task-search svg{width:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.task-search input{background:none;border:0;font:500 16px/1.3 var(--display);width:min(24vw,290px);min-height:44px;color:var(--ink)}
+.task-search input::placeholder{color:var(--muted)}
+.task-search:focus-within{outline:3px solid var(--rust);outline-offset:2px}
+.task-search input:focus{outline:none}
+.no-guides{margin-top:32px;text-align:center}.no-guides button{color:var(--rust);font-weight:700;text-decoration:underline;min-height:44px}
+@media(max-width:970px){
+  .filters{flex-wrap:wrap;row-gap:12px}
+  .task-search{order:-1;width:100%;margin:0}.task-search input{flex:1;min-width:0}
+}
 .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:36px 0 75px}
 .guide-grid a{padding:21px 25px 26px;background:#fffdf7;border:2px solid var(--ink);border-radius:18px;box-shadow:3px 4px;transition:transform .18s,box-shadow .18s}
 .guide-grid a:hover{transform:translate(-2px,-3px);box-shadow:5px 7px;background:#fff1d9}
@@ -120,7 +131,7 @@ pre code{color:#a7f1ba;font:14px/1.68 var(--mono)}
 }
 @media(max-width:620px){
  .guide-grid{grid-template-columns:1fr;gap:20px;padding:25px 0 46px}
- .filters{justify-content:space-between;gap:2px}.filters button{font-size:15px;padding:5px 11px}.filters [role]{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ .filters{justify-content:space-between;gap:14px 2px}.filters button{font-size:15px;padding:5px 11px}.filters [role]{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
  .sample-card .labels{padding:0 0 19px}.sample-card .drawing{padding-top:16px}
  .sample-card>div:first-child{padding:12px 17px}.sample-card code{font-size:13px}
  .eyebrow{font-size:11px;letter-spacing:.044em;gap:6px}.marker{width:19px}

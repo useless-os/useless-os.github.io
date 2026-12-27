@@ -17,7 +17,7 @@ Keep the headline **Every AI agent deserves its own computer.** The next sentenc
 
 ## Keep outcomes reproducible
 
-Pair each new factory task with a guide, its skill names and the JSON task index. Include a concrete request, what to verify and when to stop. Use `docs/VALIDATION.md` for status and a reviewed evidence file for any numbers in an interactive example. Distinguish a local fixture, a separate device and an independent trial. When a route changes, update the selector, the console preview and the route tests together. Keep release numbers and commit IDs out of public text, scripts, metadata and examples. Use “Latest release” for release links.
+Pair each new factory task with a guide, its skill names and the JSON task index. Keep the guide discoverable from the homepage and directory search by task, skill and API. Test the combined category and search filters. Include a concrete request, what to verify and when to stop. Use `docs/VALIDATION.md` for status and a reviewed evidence file for any numbers in an interactive example. Distinguish a local fixture, a separate device and an independent trial. When a route changes, update the selector, the console preview and the route tests together. Keep release numbers and commit IDs out of public text, scripts, metadata and examples. Use “Latest release” for release links.
 
 ## Keep the paper and ink
 

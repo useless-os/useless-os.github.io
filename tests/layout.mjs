@@ -190,7 +190,7 @@ try {
         ['workflow',['first-fix','repaired']],
         ['delivery',['run-preparation','run-queue','run-checks','run-rollback']],
         ['deploy', ['board', 'server']],
-        ['continuity', ['service-write','service-retry','service-upgrade']],
+        ['continuity', ['service-write','service-retry','service-restore','service-upgrade']],
         ['openshell', ['tests-pass', 'tests-fail']],
         ['factory-request', ['resident-job', 'external-job']]
       ]) {
@@ -286,8 +286,15 @@ try {
       await page.evaluate(()=>document.fonts.ready);
       assert.ok(await fits(),'How-to index overflow at ' + width);
       await capture('.field-intro','field');
+      const search = page.getByRole('searchbox', {name:'Find guides by task, skill or API'});
+      await search.fill('factory.rollout backup');
+      assert.equal(await page.locator('[data-category]:visible').count(),1);
+      assert.ok(await page.locator('[href="backup/"]').isVisible());
+      await capture('.filters','task-search');
+      await search.fill('absent-action');
+      await page.locator('.no-guides button').click();
       await page.locator('[data-filter="Inspect"]').click();
-      assert.equal(await page.locator('[data-category]:visible').count(),5);
+      assert.equal(await page.locator('[data-category]:visible').count(),6);
       const destinations = await page.locator('[data-category]').evaluateAll(cards=>cards.map(c=>c.href));
       for (const url of destinations) {
         await page.goto(url);

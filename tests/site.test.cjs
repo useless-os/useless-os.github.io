@@ -215,6 +215,9 @@ test('guide index is searchable and resets to six starting points', t => {
     assert.ok(search(term).some(href => href.endsWith(guide + '.md')),term);
   }
   assert.ok(search('approval').length);
+  assert.ok(search('failover').includes(app+'how-to/pool/'));
+  assert.ok(search('templates').includes(app+'how-to/templates/'));
+  assert.ok(search('backup').includes(app+'how-to/backup/'));
   assert.ok(search('backup').some(href => href.endsWith('STATE.md')));
   assert.ok(search('evaluation').some(href => href.endsWith('ONLINE_EVAL.md')));
   assert.equal(search('not-in-the-catalog').length, 0);
@@ -313,6 +316,7 @@ for (const [id, file, answer] of [
     assert.match(find('#delivery-list').textContent,/10% canary/);
     assert.match(find('#delivery-list').textContent,/24 sampled/);
     assert.match(find('#delivery-list').textContent,/Last service status active at/);
+    assert.match(find('#delivery-list').textContent,/Last backup activity/);
     assert.match(find('#delivery-list').textContent,/Reserved today/);
     assert.match(find('#delivery-list').textContent,/rolled back/i);
     assert.match(find('#job-window-note').textContent,/3 of 4 finished jobs verified/);
@@ -365,7 +369,7 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
     ['openclaw', {'claw-read':'run-27.log','claw-save':'file.write','claw-check':'shell call'}],
     ['factory-request', {'resident-job':'do sandbox.run','external-job':'POST /a2c'}],
     ['openshell', {'tests-pass':'test_total','tests-fail':'Blocked'}],
-    ['continuity', {'service-write':'POST','service-retry':'GET','service-upgrade':'pending'}],
+    ['continuity', {'service-write':'POST','service-retry':'GET','service-restore':'signature','service-upgrade':'pending'}],
     ['workflow', {'first-fix':'58.00',repaired:'42.00'}],
     ['deploy', {board:'Physical boot',server:'existing Debian VM'}]
   ]) {

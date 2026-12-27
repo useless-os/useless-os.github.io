@@ -150,7 +150,7 @@ let home = withNavigation(readFileSync('public/index.html', 'utf8'), '', '')
 assert(!home.includes('@@'), 'Missing homepage data');
 // Keep the interactive example tied to actions actually exercised by the live check.
 const project = section(home, 'id="deploy"', 'id="uses"');
-const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py') + current('scripts/factory_benchmark.py') + current('scripts/controller_smoke.py') + current('scripts/continuity_smoke.py') + current('scripts/service_smoke.py');
+const smoke = current('scripts/factory_smoke.py') + current('scripts/workflow_smoke.py') + current('scripts/factory_benchmark.py') + current('scripts/controller_smoke.py') + current('scripts/continuity_smoke.py') + current('scripts/service_smoke.py') + current('scripts/maturity_smoke.py');
 const benchmark = JSON.parse(current('docs/validation/controller.json'));
 assert(benchmark.scripted && !benchmark.independent && benchmark.physical_devices === 0);
 assert.equal(benchmark.projects.length,4);
@@ -172,7 +172,10 @@ const evidence = continuity.checks.flatMap(({script,passed})=>{
   return passed;
 });
 for (const result of ['continuous_baseline','serve_during_build','approved_cross_revision_rollback',
-  'fault_rollback','one_approved_repair','agent_service_start','duplicate_write','failed_health_rollback']) {
+  'fault_rollback','one_approved_repair','agent_service_start','duplicate_write','failed_health_rollback',
+  'compatible_upstream_reconciliation','signed_record_restore','active_restore_refused','tampered_backup_refused',
+  'canary_request_deduplication','low_traffic_rollback','prepared_owner_draft','scheduled_invoke',
+  'offline_dependency_update','unavailable_dependency_blocked','api_starter','escaped_html_starter','batch_starter','scheduled_starter']) {
   assert(evidence.includes(result), 'Review service and recovery evidence for '+result);
 }
 const factory = current('src/factory.rs');
@@ -201,6 +204,7 @@ const extras = [...howTos.links];
 const aliases = {
   'ISOLATION.md': 'microVM Firecracker Kata microkernel sandbox gateway routing container factory.onboard',
   'VALIDATION.md': 'validation tracker results live hardware physical Raspberry Pi conformance',
+  'FACTORY_MATURITY.md': 'templates starter app scheduled job API upstream changes backup restore SQLite alert SLO targets thresholds device failover offline dependency upgrade',
   'FACTORY_CONTINUITY.md': 'continuous deployment canary gated approval service API rollback snapshots budgets SQLite storage cleanup health repair incidents maintenance',
   'FACTORY_AUTONOMY.md': 'factory.negotiate factory.objective factory.progress factory.rollout factory.memory factory.schedule programs specialists maintenance canary shared builds',
   'FACTORY_OPERATIONS.md': 'factory.metrics Prometheus dashboards extraction gauges factory.prepare offline wheel cache coverage reviews controller scheduling deployment promotion rollback worker health device pool queue',
