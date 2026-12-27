@@ -27,6 +27,7 @@ Send the [homepage](https://useless-os.github.io/) to a tool-capable agent that 
 
 - Start with the [instructions](https://useless-os.github.io/agents/start.md), mirrored from `docs/AGENT_HANDOFF.md`. Every public page links to the [directory](https://useless-os.github.io/agents/index.json) via `rel=describedby`. The [Markdown list](https://useless-os.github.io/llms.txt) follows the [llms.txt proposal](https://llmstxt.org/). All three work without JavaScript.
 - Resolve a goal through `how-to/tasks.json` or `skills/index.json`. Each guide links to its own `task.json` and `index.md`. Read the inputs, caller actions, readiness options, verification and stop conditions. The [task schema](https://useless-os.github.io/agents/task.schema.json) describes the record. `docs/index.json`, `validation/checks.json` and `SKILL.md` cover further reading, recorded trials and setup.
+- Pick a [sandbox task](https://useless-os.github.io/agents/#sandbox) or open the [code example](https://useless-os.github.io/#factory-request). The [sandbox catalog](https://useless-os.github.io/agents/sandbox.json) maps six goals to the existing `sandbox`, `build` and `observability` tasks. Follow each `task_url` for its skills and readiness schema. The [sandbox guide](https://useless-os.github.io/agents/sandbox.md) comes from `docs/SANDBOX_JOBS.md`. A selected example is public. Keep actual job names, code, source details and device URLs out of the page address.
 - The caller checks its own device over A2C. A resident agent can use `factory.discover` and `skill.read`. Never use this website as the API origin. The console here is a simulation. Optional [WebMCP](https://developer.chrome.com/docs/ai/webmcp/imperative-api) tools only search or read public page content in supporting browsers. Keep static links usable independently of the [evolving browser API](https://webmachinelearning.github.io/webmcp/).
 
 ### Exercise the handoff
@@ -35,6 +36,12 @@ After building the site, use a reviewed Useless OS checkout built with `cargo bu
 
 ```sh
 python3 -B tests/agent_handoff.py --checkout /path/to/main --image "$LOCAL_PYTHON_IMAGE_ID"
+```
+
+With the preloaded toolchain image, also verify the Node.js, Go and Rust examples against the paired device. The test compares all four public requests to fixed local inputs before executing only the reviewed fixtures.
+
+```sh
+python3 -B tests/agent_handoff.py --checkout /path/to/main --image "$LOCAL_TOOLCHAIN_IMAGE_ID" --toolchains
 ```
 
 Add `--public` to read the published homepage and guides instead of `dist/`. This checks the client protocol and specific tasks. Independent agents still need trials with their own tools and goals.

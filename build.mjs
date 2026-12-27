@@ -1,4 +1,5 @@
 import {buildDirectory, discovery} from './agents/catalog.mjs';
+import {sandboxExample} from './agents/sandbox.mjs';
 import {buildHandoff} from './agents/page.mjs';
 import {withNavigation} from './navigation.mjs';
 // Build an isolated guided preview from a reviewed, pinned Useless OS checkout.
@@ -154,7 +155,11 @@ const navigation = readFileSync('navigation.js', 'utf8') + '\n' + readFileSync('
 buildReferences({current, write, repo, escape, inline, styles:sharedStyles, navigation});
 const howTos = buildHowTos({current, write, repo, escape, inline, styles:sharedStyles, navigation});
 const catalog = buildSkills({source, client, repo, read, write, escape, inline, styles, navigation});
+const sample = sandboxExample(escape);
 let home = withNavigation(readFileSync('public/index.html', 'utf8'), '', '')
+  .replace('@@languageRadios@@', () => sample.radios)
+  .replace('@@residentSource@@', () => sample.resident)
+  .replace('@@externalSource@@', () => sample.external)
   .replaceAll('@@guideCount@@', String(howTos.count))
   .replaceAll('@@total@@', String(catalog.total))
   .replaceAll('@@clients@@', String(catalog.clients))

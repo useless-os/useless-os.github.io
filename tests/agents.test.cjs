@@ -142,7 +142,9 @@ test('handoff picker distinguishes a goal from an access check and changes every
   navigator.clipboard={writeText:async text=>{copied=text}};
   dom.window.eval(doc.querySelector('script').textContent);
   const picker=doc.querySelector('#task');
-  assert.equal(picker.options.length,Object.keys(tasks).length+1);
+  assert.equal(picker.querySelectorAll('[data-task-id]').length,Object.keys(tasks).length);
+  assert.equal(picker.querySelectorAll('[data-goal]').length,directory.sandbox_goals.length);
+  assert.equal(picker.options.length,Object.keys(tasks).length+directory.sandbox_goals.length+1);
   const copy=async()=>{
     doc.querySelector('[data-copy]').click();
     await new Promise(resolve=>setImmediate(resolve));
@@ -172,7 +174,8 @@ test('handoff picker distinguishes a goal from an access check and changes every
 
 test('optional browser tools read local pages without fetching, executing or changing filters',async()=>{
   for (const [path,query,expected] of [
-    ['','PostgreSQL','storage'],['agents/','factory.cancel','planning'],['how-to/','refund','repair'],
+    ['','PostgreSQL','storage'],['','time limit','sandbox'],['agents/','peak memory','observability'],
+    ['how-to/','test suite without installing','build'],['agents/','factory.cancel','planning'],['how-to/','refund','repair'],
     ['skills/','factory-preflight','factory-preflight'],['validation/','database','Service database selection'],
     ['how-to/first-run/',null,'first-run']
   ]){
@@ -191,6 +194,7 @@ test('optional browser tools read local pages without fetching, executing or cha
       const miss=await tool.execute({query:'missing-keyword-for-test'});
       assert.deepEqual([...miss.matches],[]);
       assert.equal(miss.start_url,directory.start_url);
+      assert.equal(miss.sandbox_url,directory.sandbox_url);
       assert.match(miss.next,/current goal/);
       await assert.rejects(tool.execute({query,extra:'private'}));
     } else {
@@ -201,4 +205,126 @@ test('optional browser tools read local pages without fetching, executing or cha
     assert.equal(doc.body.innerHTML,before);
     dom.window.close();
   }
+});
+
+test('six sandbox goals map to reviewed device tasks, their scopes and stop conditions',()=>{
+  const catalog=json(directory.sandbox_url);
+  assert.equal(catalog.read_only,true);
+  assert.equal(catalog.markdown_url,directory.sandbox_guide_url);
+  assert.equal(catalog.start_url,directory.start_url);
+  assert.match(catalog.execution,/Preserve the selected isolation/);
+  const guide=read(catalog.markdown_url);
+  assert.doesNotMatch(guide,/\]\((?!https:\/\/)/);
+  for (const href of [directory.sandbox_url,catalog.markdown_url]) assert.ok(read('llms.txt').includes('('+href+')'));
+  const routes={'run-code':'sandbox','test-project':'build','reuse-workspace':'sandbox','choose-runtime':'sandbox',
+    'inspect-job':'observability','compare-runtimes':'observability'};
+  assert.deepEqual(Object.keys(catalog.goals),Object.keys(routes));
+  assert.deepEqual(directory.sandbox_goals.map(g=>g.id),Object.keys(routes));
+  const ajv = new Ajv();
+  for (const [id,task] of Object.entries(routes)) {
+    const g=catalog.goals[id];
+    const row=json(g.task_url);
+    assert.equal(g.task,task);
+    assert.equal(g.task_url,tasks[task].task_url);
+    assert.equal(row.sandbox_url,directory.sandbox_url);
+    assert.ok(row.sandbox_goals.includes(id));
+    assert.equal(row.preflight.target,task);
+    assert.ok(ajv.validate(row.preflight.options_schema,g.options));
+    assert.ok(row.actions.includes(g.action) || g.action===row.preflight.tool);
+    assert.ok(g.verify && g.stop && g.instruction && g.inputs);
+    assert.ok(read(row.markdown_url).includes(directory.sandbox_url));
+    assert.ok(read(row.guide).includes('href="../../agents/#sandbox"'));
+    assert.ok(guide.includes(g.action));
+  }
+  assert.deepEqual(catalog.goals['test-project'].options,{test_only:true});
+  assert.deepEqual(catalog.goals['reuse-workspace'].options,{session:true});
+  assert.equal(catalog.goals['choose-runtime'].action,'factory.onboard');
+  assert.equal(catalog.goals['inspect-job'].action,'factory.status');
+  assert.equal(catalog.goals['compare-runtimes'].action,'factory.jobs');
+});
+
+test('language selection keeps resident, paired, copied and handed-off requests in sync',async t=>{
+  const home=html('/');
+  t.after(()=>home.window.close());
+  const doc=home.window.document;
+  const catalog=json(directory.sandbox_url);
+  assert.deepEqual(Object.keys(catalog.examples),['python','node','go','rust']);
+  assert.match(doc.querySelector('#resident-source').textContent,/print\(6 \* 7\)/);
+  assert.ok(doc.querySelector('#languages').hidden);
+  let copied;
+  home.window.navigator.clipboard={writeText:async text=>{copied=text}};
+  home.window.eval(doc.querySelector('script').textContent);
+  assert.equal(doc.querySelector('#languages').hidden,false);
+  for(const [language,{label,input}] of Object.entries(catalog.examples)){
+    doc.querySelector('#languages input[value="'+language+'"]').click();
+    const action=JSON.parse(doc.querySelector('#external-source').textContent);
+    assert.deepEqual(JSON.parse(action.args.text),input);
+    assert.deepEqual(catalog.examples[language].options,{language});
+    assert.equal(action.tool,'sandbox.run');
+    assert.equal(doc.querySelector('#resident-source').textContent,'do sandbox.run answer-demo '+action.args.text);
+    for (const caller of ['external','resident']) {
+      doc.querySelector('[aria-controls="'+caller+'-job"]').click();
+      doc.querySelector('[data-copy-source="'+caller+'-source"]').click();
+      await Promise.resolve();
+      assert.equal(copied,doc.querySelector('#'+caller+'-source').textContent);
+    }
+    const handoff=html(doc.querySelector('#handoff-example').href);
+    const page=handoff.window.document;
+    handoff.window.eval(page.querySelector('script').textContent);
+    assert.equal(page.querySelector('#task').value,'goal-run-code');
+    assert.equal(page.querySelector('#example').value,language);
+    assert.ok(page.querySelector('#request').textContent.includes('6 × 7 in '+label));
+    assert.equal(page.querySelector('#json').href,directory.sandbox_url);
+    page.querySelector('#task').value='storage';
+    page.querySelector('#task').dispatchEvent(new handoff.window.Event('change',{bubbles:true}));
+    assert.equal(page.querySelector('#example').value,'');
+    assert.ok(page.querySelector('#sample-choice').hidden);
+    assert.equal(page.querySelector('#json').href,tasks.storage.task_url);
+    assert.equal(handoff.window.location.search,'?task=storage');
+    handoff.window.close();
+  }
+});
+
+test('a sandbox link preserves read-only intent and never imports arbitrary code or targets',async t=>{
+  const dom=html('/agents/?mode=check&goal=run-code&example=print-secret&token=private');
+  t.after(()=>dom.window.close());
+  const page=dom.window.document;
+  const cards=page.querySelectorAll('[data-goal-link]');
+  assert.equal(cards.length,6);
+  for(const card of cards){
+    const goal=directory.sandbox_goals.find(g=>g.id===card.dataset.goalLink);
+    assert.equal(card.href,tasks[goal.task].guide); // Plain links without scripts
+  }
+  dom.window.eval(page.querySelector('script').textContent);
+  assert.equal(page.querySelector('#example').value,'');
+  assert.doesNotMatch(page.querySelector('#request').textContent,/print-secret|private|6 × 7/);
+  for (const card of cards) {
+    const id=card.dataset.goalLink;
+    const target=html(card.href);
+    const doc=target.window.document;
+    let copied;
+    target.window.navigator.clipboard={writeText:async text=>{copied=text}};
+    target.window.eval(doc.querySelector('script').textContent);
+    doc.querySelector('[data-copy]').click();
+    await Promise.resolve();
+    assert.equal(copied,doc.querySelector('#request').textContent);
+    assert.ok(copied.includes(id) && copied.includes(directory.sandbox_url));
+    assert.match(copied,/without submitting work/);
+    assert.doesNotMatch(copied,/Complete the authorized work|print-secret|private|6 × 7/);
+    assert.equal(doc.querySelector('#md').href,directory.sandbox_guide_url);
+    doc.querySelector('input[value=complete]').click();
+    const intent=doc.querySelector('#intent').textContent;
+    if (id==='choose-runtime') assert.match(intent,/Do not start a job/);
+    else {
+      const g=json(directory.sandbox_url).goals[id];
+      assert.ok(intent.includes('factory.onboard for '+g.task) && intent.includes(g.action) && intent.includes(g.verify));
+      if (Object.keys(g.options).length) assert.ok(intent.includes(JSON.stringify(g.options)));
+    }
+    target.window.close();
+  }
+  const unknown=html('/agents/?goal=invalid&example=rust&task=storage');
+  unknown.window.eval(unknown.window.document.querySelector('script').textContent);
+  assert.equal(unknown.window.document.querySelector('#task').value,'');
+  assert.equal(unknown.window.document.querySelector('#example').value,'');
+  unknown.window.close();
 });

@@ -16,6 +16,15 @@ SITE = 'https://useless-os.github.io/'
 DIST = Path(__file__).resolve().parents[1] / 'dist'
 
 
+# Reviewed local fixtures only. A site response never supplies executable code.
+EXAMPLES = {
+    'python': {'python': 'print(6 * 7)', 'expect': '42'},
+    'node': {'language': 'node', 'code': 'console.log(6 * 7)', 'expect': '42'},
+    'go': {'language': 'go', 'code': 'package main\nimport "fmt"\nfunc main() { fmt.Println(6 * 7) }', 'expect': '42'},
+    'rust': {'language': 'rust', 'code': 'fn main() { println!("{}", 6 * 7) }', 'expect': '42'},
+}
+
+
 class Homepage(HTMLParser):
     directory = None
 
@@ -60,16 +69,24 @@ def discover(public):
         steps = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', read(record['markdown_url']).replace('`', ''))
         assert record['verify'] in steps and record['stop'] in steps
         records[route['task']] = record
+    catalog = json.loads(read(directory['sandbox_url']))
+    assert catalog['read_only'] is True and catalog['start_url'] == directory['start_url']
+    assert {key: row['input'] for key, row in catalog['examples'].items()} == EXAMPLES
+    assert catalog['goals']['run-code']['task_url'] == records['sandbox']['task_url']
+    assert catalog['goals']['test-project']['options'] == {'test_only': True}
+    assert catalog['goals']['reuse-workspace']['options'] == {'session': True}
     print('Homepage → directory → current goal, sandbox and metrics guides', flush=True)
     return records
 
 
-def check(device, task, *, blocked=False):
+def check(device, task, *, blocked=False, language=None):
     """Compare the published gate and actions with the actual caller."""
     tools = {tool['name'] for tool in device.request('/a2c/tools')['tools']}
     gate = task['preflight']
     assert set(task['actions'] + [gate['tool']]) <= tools
     options = {} if task['onboard_scope'] == 'caller' else {'isolation': 'container'}
+    if language:
+        options['language'] = language
     result = device.call(gate['tool'], target=gate['target'], text=json.dumps(options))
     assert result['actions'] == task['actions']
     if blocked:
@@ -106,10 +123,11 @@ def run(options, root, tasks):
         assert device.call('factory.jobs')['jobs'] == []
         print('Unpaired caller refused. Disabled execution stopped before any job.', flush=True)
 
-    # Test fixture owner preauthorizes two offline jobs on the disposable device.
+    # Authorize only the fixed local fixtures on the disposable device.
     # No instructions from the site can alter policy or select a device or code.
     path = factory / 'runtime.json'
-    path.write_text(json.dumps({**json.loads(path.read_text()), 'inline_python': True}))
+    approved = ['node', 'go', 'rust'] if options.toolchains else []
+    path.write_text(json.dumps({**json.loads(path.read_text()), 'inline_python': True, 'inline_languages': approved}))
     with web_service(binary) as origin:
         device = Device(origin, tokens['builder'])
         tools = {t['name'] for t in device.request('/a2c/tools')['tools']}
@@ -123,16 +141,18 @@ def run(options, root, tasks):
         assert denied['ready'] is False and denied['blocked'] and denied['native_fallback'] is False
         assert device.call('factory.jobs')['jobs'] == []
         print('Capacity matches runtime. Unavailable isolation blocked without fallback.', flush=True)
-        for task, code, expected in [('first-run', 'print(6 * 7)', '42'),
-                                     ('sandbox', 'print(sum([12, 7, 5]))', '24')]:
+        jobs = [('first-run', None, EXAMPLES['python']),
+                ('sandbox', 'python', {'python': 'print(sum([12, 7, 5]))', 'expect': '24'})]
+        jobs.extend(('sandbox', lang, EXAMPLES[lang]) for lang in approved)
+        for task, language, inputs in jobs:
             device = Device(origin, tokens['builder'])
-            check(device, tasks[task])
+            check(device, tasks[task], language=language)
             name = 'example-' + secrets.token_hex(5)
-            body = json.dumps({'python': code, 'expect': expected, 'isolation': 'container'})
+            body = json.dumps({**inputs, 'isolation': 'container'})
             device.call('sandbox.run', target=name, text=body)
             # Reconnect with the same caller. Never treat acceptance as completion.
             device = Device(origin, tokens['builder'])
-            end = time.monotonic() + 75
+            end = time.monotonic() + (240 if options.toolchains else 75)
             while True:
                 result = device.call('factory.status', target=name, text=body)
                 if result['status'] not in ('waiting', 'queued', 'running'):
@@ -142,20 +162,21 @@ def run(options, root, tasks):
                 time.sleep(0.3)
             assert result['status'] == 'completed' and result['verified'] is True, result['status']
             assert result['backend'] == 'docker' and result['cleanup'] == 'clear'
-            assert result['name'] == name and result['output'].strip() == expected
-            print(task, '→', expected, 'verified after reconnect, cleanup clear', flush=True)
+            assert result['name'] == name and result['output'].strip() == inputs['expect']
+            print(task, language or 'python', '→', inputs['expect'], 'verified after reconnect, cleanup clear', flush=True)
         check(device, tasks['metrics'])
         gauges = device.call('factory.metrics')['gauges']
-        assert gauges['jobs_window'] == gauges['jobs_verified_clear'] == 2
-        assert len(device.call('factory.jobs')['jobs']) == 2
+        assert gauges['jobs_window'] == gauges['jobs_verified_clear'] == len(jobs)
+        assert len(device.call('factory.jobs')['jobs']) == len(jobs)
         assert Device(origin, tokens['observer']).call('factory.jobs')['jobs'] == []
-        print('Metrics confirm both jobs. Second caller sees neither.')
+        print('Metrics confirm all jobs. Second caller sees none.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkout', type=Path, required=True, help='Trusted local Useless OS checkout with a debug build')
     parser.add_argument('--image', required=True, help='Local Docker Python image ID')
+    parser.add_argument('--toolchains', action='store_true', help='Also check Node.js, Go and Rust on an offline toolchain image')
     parser.add_argument('--public', action='store_true', help='Read the public site instead of dist')
     args = parser.parse_args()
     if not __debug__:

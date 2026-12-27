@@ -1,3 +1,4 @@
+import {sandboxTopics} from '../agents/sandbox.mjs';
 import {taskFiles, scopeHint} from '../agents/catalog.mjs';
 import {siteHeader, siteFooter} from '../navigation.mjs';
 import assert from 'node:assert/strict';
@@ -77,7 +78,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles, navig
     return {url, task, title, intro, i, steps, category, icon, method, from, to};
   });
   const topics = guide => [guide.url,guide.task.client,guide.task.device,...guide.task.actions,
-    guide.task.inputs,guide.task.instruction,guide.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'')].join(' ').replace(/\s+/g,' ');
+    sandboxTopics(guide.url),guide.task.inputs,guide.task.instruction,guide.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'')].join(' ').replace(/\s+/g,' ');
   const index = taskFiles(guides,repo,path,write);
   const files = [];
   const css = readFileSync('how-to/style.css','utf8');
@@ -145,7 +146,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles, navig
           <h2 id="brief-title">Give your agent <br>the task.</h2>
           <dl><dt>Client skill</dt><dd><a href="${repo}skills/${client}/SKILL.md">${client} ↗</a></dd>
           <dt>Device skill</dt><dd><a href="${repo}trusted/skills/${device}/SKILL.md">${device} ↗</a></dd></dl>
-          <div class="task-formats"><a href="task.json" type="application/json">Task JSON</a><a href="index.md" type="text/markdown">Markdown</a><a class="index-link" href="../tasks.json" type="application/json">All tasks</a></div>
+          <div class="task-formats"><a href="task.json" type="application/json">Task JSON</a><a href="index.md" type="text/markdown">Markdown</a><a class="index-link" href="../tasks.json" type="application/json">All tasks</a>${index[guide.url].sandbox_goals ? `<a href="../../agents/#sandbox">Sandbox briefs</a>` : ''}</div>
         </div>
         <div class="brief-content">
           <div class="snippet"><div><span>Agent instructions</span><button type="button" aria-live="polite" hidden data-copy>Copy task</button></div>

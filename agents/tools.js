@@ -6,7 +6,7 @@
   if (typeof context?.registerTool !== 'function') return;
   const site = 'https://useless-os.github.io/';
   const handoff = {
-    directory_url:site+'agents/index.json', start_url:site+'agents/start.md',
+    directory_url:site+'agents/index.json', start_url:site+'agents/start.md', sandbox_url:site+'agents/sandbox.json',
     next:'Use the current goal or ask for the missing outcome. Match a task or skill, check access on the trusted device and verify authorized work. No work runs on this website.'
   };
   const register = (name, description, inputSchema, execute) => {

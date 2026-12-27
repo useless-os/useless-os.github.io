@@ -39,7 +39,7 @@
     <div class="pitch">
       <a class="eyebrow version" href="#testing"><i></i> Agent-native · Experimental on main <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
       <h1 id="intro">Every AI agent<br>deserves its<br><span>own computer.<svg viewBox="0 0 500 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7b31" d="M3 16Q142 -3 373 6Q474 10 496 19Q501 22 492 23Q310 5 21 24Q9 25 3 16Z"/></svg></span></h1>
-      <p>Useless OS turns a Debian computer into an agent. Your agent can ask the <a href="#deploy">software factory</a> to fix a bug. It can change files, <a href="#openshell">run tests in a sandbox</a> and return a <a href="#workflow">verified patch</a>.</p>
+      <p>Useless OS turns a Debian computer into an agent. Your agent can ask the <a href="#deploy">software factory</a> to fix a bug. It can change files, <a href="#factory-request">run code and tests in a sandbox</a> and return a <a href="#workflow">verified patch</a>.</p>
       <div class="actions">
         <a class="button primary" href="skills/">Explore @@total@@ skills <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="button agent-view" href="agents/">
@@ -565,46 +565,44 @@
     <div class="feature-copy">
       <div class="eyebrow"><span class="marker"></span>Sandbox jobs · Experimental on main</div>
       <h2 id="request-title">Have code?<br><span>Give it a sandbox.</span></h2>
-      <p>Give <code>sandbox.run</code> Python, Node.js, Go or Rust. It runs your tests, checks the answer and cleans up. Need the same workspace twice? Request a <a href="https://github.com/rpgeeganage/useless_os/blob/main/docs/SANDBOX_JOBS.md#reuse-a-workspace-intentionally">time-limited session</a>.</p>
+      <p>Give your agent code, tests and an expected answer. It can run them in a fresh sandbox on your device, check the result and confirm cleanup.</p>
+      <p class="fine">Have a project already? <a href="agents/?goal=test-project#brief">Run just the tests</a> on an approved revision. For related jobs, <a href="agents/?goal=reuse-workspace#brief">reuse a workspace</a> with a time limit and a run budget.</p>
       <p class="fine">Starting with a goal? <a href="how-to/solve/">Give <code>factory.solve</code></a> tests and an expected answer. With a model and device opt-in, it can write a Python worker and try one fix.</p>
       <div class="feature-links">
-        <a class="button primary" href="how-to/sandbox/">Send a job <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
-        <a class="inline" href="isolation/">Choose isolation <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="button primary" href="agents/#sandbox">See sandbox tasks <svg class="icon small" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="inline" href="how-to/sandbox/">Read the guide <svg class="icon small" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
-      <p class="fine">Use <code>factory.onboard</code> to check language and isolation. This Python example needs a connected runtime with <code>inline_python</code> enabled. Jobs run on your device.</p>
+      <p class="fine">Check language and <a href="isolation/">isolation</a> with <code>factory.onboard</code>. The example uses your configured default. Pin any required isolation in both calls. Python needs <code>inline_python</code>. For Node.js, Go or Rust, check <code>inline_languages</code> and the installed tools.</p>
     </div>
     <div class="job-window">
       <div class="window-bar"><i></i>answer-demo <span>Example</span></div>
       <div class="job-body">
+        <fieldset id="languages" hidden>
+          <legend>Example language</legend>
+          <div>@@languageRadios@@</div>
+        </fieldset>
         <div class="switch" role="group" aria-label="Choose how to request the sandbox">
           <button type="button" aria-pressed="true" aria-controls="resident-job">Resident agent</button>
           <button type="button" aria-pressed="false" aria-controls="external-job">External agent</button>
         </div>
         <div aria-live="polite">
           <div id="resident-job">
-            <p>Send this as one turn in Talk or A2A.</p>
-            <pre><code id="resident-source">do sandbox.run answer-demo {"python":"print(6 * 7)","expect":"42"}</code></pre>
+            <p>Use a fresh job name. Send one turn in Talk or A2A.</p>
+            <pre><code id="resident-source">@@residentSource@@</code></pre>
             <button type="button" data-copy-source="resident-source"><svg class="icon small" aria-hidden="true"><use href="#copy"/></svg><span>Copy request</span></button>
             <p>Then ask <code>do factory.status answer-demo</code>.</p>
           </div>
           <div id="external-job" hidden>
-            <p>Send this body to <code>POST /a2c</code> with your paired token.</p>
-            <pre><code id="external-source">{
-  "type":"ACTION", "seq":1,
-  "session_id":"demo",
-  "tool_call_id":"start-1",
-  "tool":"sandbox.run",
-  "args":{
-    "target":"answer-demo",
-    "text":"{\"python\":\"print(6 * 7)\",\"expect\":\"42\"}"
-  }
-}</code></pre>
+            <p>Use fresh IDs and a new job name. Send this to <code>POST /a2c</code> on your paired device.</p>
+            <pre><code id="external-source">@@externalSource@@</code></pre>
             <button type="button" data-copy-source="external-source"><svg class="icon small" aria-hidden="true"><use href="#copy"/></svg><span>Copy request</span></button>
             <p>Poll <code>factory.status</code> with the same target and a fresh call ID each time.</p>
           </div>
         </div>
       </div>
-      <div class="job-answer"><strong>42</strong><div><b>Expected result</b>Completed · Verified · Sandbox removed</div></div>
+      <div class="job-answer"><strong>42</strong><div><b>Expected result</b>Verified · Sandbox removed</div>
+        <a href="agents/?goal=run-code&amp;example=python#brief" id="handoff-example">Hand off example <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 

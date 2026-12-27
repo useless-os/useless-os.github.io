@@ -23,6 +23,8 @@
     "schema_url": {"const": "https://useless-os.github.io/agents/task.schema.json"},
     "task_url": {"$ref": "#/$defs/site"},
     "markdown_url": {"$ref": "#/$defs/site"},
+    "sandbox_url": {"const": "https://useless-os.github.io/agents/sandbox.json"},
+    "sandbox_goals": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
     "client": {"$ref": "#/$defs/slug"},
     "device": {"$ref": "#/$defs/slug"},
     "client_skill_url": {"$ref": "#/$defs/skill"},

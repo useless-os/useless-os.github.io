@@ -55,6 +55,23 @@ for (const button of document.querySelectorAll('[data-copy-source]')) {
   enableCopy(button, byId(button.dataset.copySource));
 }
 
+// Both callers use the same serialized job. Only the language changes.
+const languages = byId('languages');
+const action = JSON.parse(byId('external-source').textContent);
+function chooseExample() {
+  const selected = languages.querySelector('input:checked');
+  action.args.text = selected.dataset.input;
+  byId('resident-source').textContent = ['do',action.tool,action.args.target,action.args.text].join(' ');
+  byId('external-source').textContent = JSON.stringify(action,null,2);
+  byId('handoff-example').href = 'agents/?goal=run-code&example='+selected.value+'#brief';
+  for (const caption of document.querySelectorAll('.job-window [data-copy-source] span')) {
+    caption.textContent = 'Copy request';
+  }
+}
+languages.addEventListener('change',chooseExample);
+languages.hidden = false;
+chooseExample();
+
 for (const group of document.querySelectorAll('[data-picker]')) {
   const buttons = group.querySelectorAll('button[aria-controls]');
   for (const button of buttons) button.addEventListener('click', () => {

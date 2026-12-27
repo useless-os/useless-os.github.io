@@ -199,10 +199,20 @@ try {
         assert.ok(await page.locator('#paths').evaluate(node => node.scrollWidth <= node.clientWidth + 1),
           'Diagram content clipped at ' + width);
       }
-      await page.locator('.pitch a[href="#openshell"]').click();
+      await page.locator('.pitch a[href="#factory-request"]').click();
+      assert.ok(await page.locator('#request-title').evaluate(node =>
+        node.getBoundingClientRect().top >= document.querySelector('.topbar').getBoundingClientRect().bottom - 1
+      ), 'Sticky header covers sandbox heading at ' + width);
+      for (const language of ['node','go','rust','python']) {
+        await page.locator('#languages input[value="'+language+'"]').check();
+        assert.ok(await fits(),language+' request overflow at '+width);
+        assert.ok(await page.locator('#languages label').evaluateAll(items =>
+          items.every(item=>item.offsetHeight>=44 && item.scrollWidth<=item.clientWidth+1)));
+      }
+      await page.evaluate(()=>document.querySelector('#openshell').scrollIntoView());
       assert.ok(await page.locator('#openshell-title').evaluate(node =>
         node.getBoundingClientRect().top >= document.querySelector('.topbar').getBoundingClientRect().bottom - 1
-      ), 'Sticky header covers OpenShell heading at ' + width);
+      ), 'Sticky header covers runtime heading at ' + width);
       for (const [section, choices] of [
         ['idea', ['ask-agent', 'ask-files', 'ask-health', 'ask-jobs']],
         ['openclaw', ['claw-read','claw-save','claw-check']],
@@ -311,6 +321,12 @@ try {
       await page.locator('input[value=check]').check();
       assert.match(await page.locator('#request').textContent(),/without submitting work/);
       assert.ok(await fits(),'Task brief overflow at '+width);
+      await page.locator('[data-goal-link=run-code]').click();
+      await page.locator('#example').selectOption('go');
+      assert.ok(await page.locator('input[value=check]').isChecked());
+      assert.match(await page.locator('#request').textContent(),/Go.*sandbox\.json/s);
+      assert.ok(await fits(),'Code brief overflow at '+width);
+      await capture('#sandbox','sandbox-tasks');
       await page.locator('.topbar a[href="../how-to/"]').click();
       await page.evaluate(()=>document.fonts.ready);
       assert.ok(await fits(),'How-to index overflow at ' + width);

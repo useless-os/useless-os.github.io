@@ -1,3 +1,4 @@
+import {goals, goalsFor, sandboxDirectory} from './sandbox.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync, readFileSync} from 'node:fs';
 
@@ -48,8 +49,9 @@ export function taskFiles(guides, repo, source, write) {
     const root = 'how-to/'+url+'/';
     mkdirSync('dist/'+root,{recursive:true});
     const page = site+root;
+    const modes = goalsFor(url);
     const entry = index[url] = {
-      ...task, guide:page, task_url:page+'task.json', markdown_url:page+'index.md',
+      ...task, ...(modes.length ? {sandbox_url:site+'agents/sandbox.json',sandbox_goals:modes} : {}), guide:page, task_url:page+'task.json', markdown_url:page+'index.md',
       client_skill_url:main+'skills/'+task.client+'/SKILL.md',
       device_skill_url:main+'trusted/skills/'+task.device+'/SKILL.md'
     };
@@ -81,6 +83,7 @@ export function taskFiles(guides, repo, source, write) {
       '# '+title,
       '> Useless OS · Experimental on main. '+boundary,
       '[Agent handoff]('+site+'agents/start.md) · [Task JSON]('+entry.task_url+') · [Human guide]('+page+') · [Device setup]('+repo+'docs/AGENT_SETUP.md)',
+      ...(modes.length ? ['[Sandbox goals and example inputs]('+entry.sandbox_url+') · [Sandbox instructions]('+site+'agents/sandbox.md)'] : []),
       'Client skill ['+task.client+']('+entry.client_skill_url+'). Resident skill ['+task.device+']('+entry.device_skill_url+').',
       task.inputs+' Required actions include '+task.actions.join(', ')+'.',
       'Check factory.onboard for `'+url+'` on the enrolled device. '+scopeHint(task.onboard_scope)+' Require ready=true and no blockers. Run examples only from a reviewed checkout with the intended caller.',
@@ -111,6 +114,8 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
     name:'Useless OS', purpose:'Public documentation and task discovery', read_only:true,
     boundary, factory:'Experimental on main', license_url:site+'LICENSE.txt',
     start_url:site+'agents/start.md', handoff_url:site+'agents/',
+    sandbox_url:site+'agents/sandbox.json', sandbox_guide_url:site+'agents/sandbox.md',
+    sandbox_goals:Object.entries(goals).map(([id,{task,title}])=>({id,task,title})),
     first_job_url:site+'how-to/first-run/task.json',
     goal:'Use the existing requirement. If the goal is missing, ask for the intended outcome. Select the matching task or skill, complete authorized work, verify and report evidence. A plan or access check stays read-only.',
     decisions:{
@@ -137,6 +142,7 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
     },
     tasks:Object.entries(tasks).map(([task,t])=>({task,title:t.title,task_url:t.task_url}))
   };
+  sandboxDirectory({site,tasks,current,boundary,write});
   emit('agents/index.json',directory);
   emit('agents/start.md',current('docs/AGENT_HANDOFF.md'));
   emit('agents/task.schema.json',readFileSync('agents/task.schema.json','utf8'));
@@ -148,6 +154,8 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
       ['Directory and device handoff',site+'agents/index.json'],
       ['Setup skill',directory.setup_skill_url],
       ['All tasks',directory.task_index_url],
+      ['Sandbox goals, checks and language examples',directory.sandbox_url],
+      ['Run code, test projects, reuse workspaces and inspect jobs',directory.sandbox_guide_url],
       ['Task JSON Schema',schema],
       ['Client and resident skills',directory.skills_url],
       ['Documentation catalog',directory.docs_url],
