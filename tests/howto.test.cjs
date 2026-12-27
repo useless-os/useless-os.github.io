@@ -31,7 +31,7 @@ function load(t, route) {
 
 test('how-to directory is navigable with or without category filtering', t=>{
   const doc=load(t,'/how-to/');
-  for (const [label,count] of [['Run',8],['Automate',12],['Inspect',6],['All',26]]) {
+  for (const [label,count] of [['Run',9],['Automate',15],['Inspect',6],['All',30]]) {
     doc.querySelector('[data-filter="'+label+'"]').click();
     assert.equal(doc.querySelector('[aria-pressed=true]').textContent,label);
     assert.equal(doc.querySelectorAll('[data-category]:not([hidden])').length,count);
@@ -47,7 +47,10 @@ test('search combines guide, skill and action names with the selected category',
     query.dispatchEvent(new doc.defaultView.Event('input'));
     return [...doc.querySelectorAll('[data-category]:not([hidden])')].map(a=>a.pathname);
   };
-  assert.deepEqual(update('backup   factory.rollout'),['/how-to/backup/']);
+  assert.ok(update('backup   factory.rollout').includes('/how-to/backup/'));
+  for (const backend of ['PostgreSQL', 'MySQL', 'SQLite']) {
+    assert.ok(update(backend).includes('/how-to/storage/'));
+  }
   assert.ok(update('failover').includes('/how-to/pool/'));
   assert.ok(update('scheduled HTML').includes('/how-to/templates/'));
   assert.ok(update('factory-observability').includes('/how-to/targets/'));
@@ -55,7 +58,7 @@ test('search combines guide, skill and action names with the selected category',
   assert.deepEqual(update('backup'),[]);
   assert.equal(doc.querySelector('.no-guides').hidden,false);
   doc.querySelector('.no-guides button').click();
-  assert.equal(doc.querySelectorAll('[data-category]:not([hidden])').length,26);
+  assert.equal(doc.querySelectorAll('[data-category]:not([hidden])').length,30);
   assert.equal(query.value,'');
   assert.equal(doc.activeElement,query);
 });

@@ -29,7 +29,11 @@ const routes = [
   ['metrics', 'Export factory metrics', 'Inspect', 'lens', 'factory.metrics', 'Scoped jobs', 'Gauges'],
   ['targets', 'Check service targets', 'Inspect', 'lens', 'factory.metrics', 'Samples', 'Alert'],
   ['observability', 'Follow a job across stages', 'Inspect', 'book', 'factory.monitor', 'Job', 'Logs + traces'],
-  ['isolation', 'Check sandbox isolation', 'Inspect', 'home', 'sandbox.status', 'Two workers', 'Clean start']
+  ['isolation', 'Check sandbox isolation', 'Inspect', 'home', 'sandbox.status', 'Two workers', 'Clean start'],
+  ['application', 'Create an application from a requirement', 'Run', 'idea', 'factory.objective', 'Requirement', 'Tested project'],
+  ['planning', 'Preview and cancel an objective', 'Automate', 'path', 'factory.negotiate', 'Constraints', 'Execution plan'],
+  ['storage', 'Choose a service database', 'Automate', 'disk', 'factory.negotiate', 'Service', 'Database'],
+  ['transfer', 'Move a verified application', 'Automate', 'rocket', 'factory.artifacts', 'Signed package', 'Fresh checks']
 ];
 const slug = title => title.toLowerCase().replaceAll(' ', '-');
 const number = n => String(n).padStart(2, '0');
@@ -41,7 +45,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
   assert.equal(chapters.length, routes.length, 'Review how-to routes');
   const actions = current('src/factory.rs');
   const tasks = JSON.parse(current('src/factory/tasks.json'));
-  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py','onboard.py','regression.py','pool.py','project.py','release.py','program.py','metrics.py','scaffold.py','health.py']) {
+  for (const file of ['role.py','reviewer.md','issue.py','events.py','submit.py','isolation.py','onboard.py','regression.py','pool.py','project.py','release.py','program.py','metrics.py','scaffold.py','health.py','application.py','provision.py','maintenance.py']) {
     current('examples/factory/'+file);
   }
   current('examples/verify_factory.rs');
@@ -66,7 +70,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
     assert(!method.includes('.') || actions.includes('"' + method + '"'), method);
     for (const [, file] of chapter.matchAll(/\b((?:examples\/factory|scripts)\/[\w-]+\.(?:py|yaml))\b/g)) current(file);
     for (const [, action] of chapter.matchAll(/\b((?:factory|sandbox)\.[a-z]+)\b/g)) {
-      if (['factory.yaml','factory.issue','factory.events','factory.isolation','factory.role','factory.regression','factory.pool','factory.project','factory.release','factory.program','factory.scaffold','factory.health'].includes(action)) continue;
+      if (['factory.yaml','factory.issue','factory.events','factory.isolation','factory.role','factory.regression','factory.pool','factory.project','factory.release','factory.program','factory.scaffold','factory.health','factory.application','factory.provision','factory.maintenance'].includes(action)) continue;
       assert(actions.includes('"'+action+'"'), 'Unknown guide action ' + action);
     }
     return {url, task, title, intro, i, steps, category, icon, method, from, to};
@@ -108,7 +112,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles}) {
       assert(!source.includes('\x60\x60\x60') && !source.includes('\n'),source);
       return `<p>${words(source)}</p>`;
     }
-    const heading = guide ? title.replace(/(an application template|a service backup|service targets|a stateful service|recover a program|factory metrics|a factory program|a release|before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
+    const heading = guide ? title.replace(/(a requirement|an objective|a service database|a verified application|an application template|a service backup|service targets|a stateful service|recover a program|factory metrics|a factory program|a release|before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
     const art = guide ? `<div class="sample-card">
       <div><span>Example</span><code>${guide.method}</code></div>
       <div class="drawing">${icon(base,guide.icon)}<svg class="trail" aria-hidden="true" viewBox="0 0 92 45"><path d="M3 29C9 6 56 3 49 24S21 22 40 14Q63 4 87 30m-2-16 2 16-17 2"/></svg><img src="${base}assets/test-box.svg" alt=""></div>

@@ -301,8 +301,9 @@ try {
       await capture('.field-intro','field');
       const search = page.getByRole('searchbox', {name:'Find guides by task, skill or API'});
       await search.fill('factory.rollout backup');
-      assert.equal(await page.locator('[data-category]:visible').count(),1);
       assert.ok(await page.locator('[href="backup/"]').isVisible());
+      await search.fill('PostgreSQL');
+      assert.ok(await page.locator('[href="storage/"]').isVisible());
       await capture('.filters','task-search');
       await search.fill('absent-action');
       await page.locator('.no-guides button').click();

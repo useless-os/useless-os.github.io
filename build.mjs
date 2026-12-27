@@ -178,6 +178,25 @@ for (const result of ['continuous_baseline','serve_during_build','approved_cross
   'offline_dependency_update','unavailable_dependency_blocked','api_starter','escaped_html_starter','batch_starter','scheduled_starter']) {
   assert(evidence.includes(result), 'Review service and recovery evidence for '+result);
 }
+const applications = JSON.parse(current('docs/validation/applications.json'));
+assert(applications.scripted && !applications.external_writes &&
+  applications.physical_trials===0 && applications.independent_trials===0);
+const outcomes = applications.checks.flatMap(check=>{
+  for (const script of check.scripts || [check.script]) assert(current(script).length);
+  return check.passed;
+});
+for (const outcome of ['approved_counter_intake','dry_run','child_cancellation','restart_reused_verified_child',
+  'scheduled_restore_drill','signed_transfer','independent_rebuild','readback_on_second_home',
+  'receipt_after_interruption','migration_rollback']) {
+  assert(outcomes.includes(outcome),'Review application evidence for '+outcome);
+}
+const storage = applications.checks.find(check=>check.engines);
+assert.deepEqual(storage.engines,['SQLite','PostgreSQL','MySQL']);
+assert(storage.remote_only.includes('no_local_fallback'));
+for (const engine of storage.engines) {
+  assert(home.includes(engine) && current('docs/FACTORY_APPLICATIONS.md').includes(engine),
+    'Review service database choices for '+engine);
+}
 const factory = current('src/factory.rs');
 const policies = ['trusted', 'image'].map(dir => JSON.parse(current(dir + '/policy.json')).actions);
 const guide = current('docs/FACTORY_HOWTOS.md') + current('docs/SOFTWARE_FACTORY.md') + current('docs/OPENSHELL.md') + current('docs/FACTORY_WORKFLOWS.md');
@@ -204,6 +223,7 @@ const extras = [...howTos.links];
 const aliases = {
   'ISOLATION.md': 'microVM Firecracker Kata microkernel sandbox gateway routing container factory.onboard',
   'VALIDATION.md': 'validation tracker results live hardware physical Raspberry Pi conformance',
+  'FACTORY_APPLICATIONS.md': 'applications requirements planning environment program lifecycle simulation cost cancellation dependency storage database SQLite PostgreSQL MySQL private profile transfer export restore drills specialist selection',
   'FACTORY_MATURITY.md': 'templates starter app scheduled job API upstream changes backup restore SQLite alert SLO targets thresholds device failover offline dependency upgrade',
   'FACTORY_CONTINUITY.md': 'continuous deployment canary gated approval service API rollback snapshots budgets SQLite storage cleanup health repair incidents maintenance',
   'FACTORY_AUTONOMY.md': 'factory.negotiate factory.objective factory.progress factory.rollout factory.memory factory.schedule programs specialists maintenance canary shared builds',

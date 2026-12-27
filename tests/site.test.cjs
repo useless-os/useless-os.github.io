@@ -235,6 +235,7 @@ test('guide index is searchable and resets to six starting points', t => {
   assert.ok(search('templates').includes(app+'how-to/templates/'));
   assert.ok(search('backup').includes(app+'how-to/backup/'));
   assert.ok(search('backup').some(href => href.endsWith('STATE.md')));
+  assert.ok(search('PostgreSQL').some(href => href.endsWith('FACTORY_APPLICATIONS.md')));
   assert.ok(search('evaluation').some(href => href.endsWith('ONLINE_EVAL.md')));
   assert.equal(search('not-in-the-catalog').length, 0);
   assert.equal(find('#no-results').hidden, false);
@@ -333,6 +334,8 @@ for (const [id, file, answer] of [
     assert.match(find('#delivery-list').textContent,/24 sampled/);
     assert.match(find('#delivery-list').textContent,/Last service status active at/);
     assert.match(find('#delivery-list').textContent,/Last backup activity/);
+    assert.match(find('#delivery-list').textContent,/SQLite/);
+    assert.match(find('#delivery-list').textContent,/Restore drill passed/);
     assert.match(find('#delivery-list').textContent,/Reserved today/);
     assert.match(find('#delivery-list').textContent,/rolled back/i);
     assert.match(find('#job-window-note').textContent,/3 of 4 finished jobs verified/);
@@ -398,6 +401,9 @@ test('examples distinguish direct tools, reviewed workers and sandbox requiremen
   }
   assert.match(find('#deploy').textContent,/Experimental on main/);
   assert.match(find('#deploy').textContent,/Projects need approval/);
+  for (const guide of ['planning','application']) assert.ok(find('#deploy a[href="how-to/'+guide+'/"]'));
+  assert.match(find('#continuity a[href="how-to/storage/"]').textContent,/SQLite, PostgreSQL or MySQL/);
+  assert.ok(find('#continuity a[href="how-to/transfer/"]'));
   assert.match(find('#deploy').textContent,/require a container, gateway, gVisor or microVM/);
   assert.ok(find('#deploy a[href="isolation/"]') && find('#deploy a[href="validation/#runtime-coverage"]'));
   assert.match(find('#openshell').textContent,/Experimental on main/);
