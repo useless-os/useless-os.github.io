@@ -17,6 +17,9 @@ assert(source && client, 'Run node build.mjs /path/to/release /path/to/main');
 const current = path => readFileSync(join(client, path), 'utf8');
 const read = path => readFileSync(join(source, path), 'utf8');
 const repo = 'https://github.com/rpgeeganage/useless_os/blob/main/';
+// The public compatibility note must be reviewed when the release gains factory support.
+assert(!JSON.parse(read('trusted/policy.json')).actions.includes('factory.onboard'),
+  'Recheck the latest release and update the factory compatibility note');
 const written = [];
 const write = (path, text) => {
   if (path.endsWith('.html') && path !== 'console/index.html') {

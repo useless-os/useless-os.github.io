@@ -156,6 +156,8 @@ try {
       const agentView = page.getByRole('link',{name:'Agent view',exact:true});
       assert.ok(await agentView.evaluate(link=>link.offsetHeight>=44),'Agent link too small at '+width);
       await agentView.click();
+      await page.locator('#setup-request').waitFor();
+      await page.locator('[aria-controls=paired]').click();
       await page.locator('#request').waitFor();
       assert.equal(new URL(page.url()).pathname,'/agents/');
       assert.ok(await page.locator('#how-to-use .instructions').isVisible());
@@ -329,6 +331,7 @@ try {
       await page.evaluate(()=>document.fonts.ready);
       assert.ok(await fits() && await menuFits(),'Handoff at '+width);
       await capture('.field-intro','agent-handoff');
+      await page.locator('[aria-controls=paired]').click();
       assert.equal(await page.locator('#task').inputValue(),'');
       await page.locator('#task').selectOption('storage');
       assert.match(await page.locator('#request').textContent(),/storage\/task.json/);

@@ -23,11 +23,13 @@ Open [localhost](http://127.0.0.1:8080/) or run `CHROME_BIN=/path/to/chrome node
 
 ## Give an agent a goal
 
-Send the [homepage](https://useless-os.github.io/) to a tool-capable agent that has your requirement and an approved device profile. “Do your thing” refers to that requirement. The website only serves public instructions. Keep the user's code, device details and credentials with the caller.
+Give a tool-capable agent the [homepage](https://useless-os.github.io/) and a clear requirement, such as “Use Useless OS to test my approved project and report failures.” A link or placeholder alone gives no goal or authority. Keep code, device details and credentials with the caller.
+
+The latest release predates the experimental factory. Use a reviewed main build. Select **No, help me pair** for [setup](https://useless-os.github.io/agents/#before-you-start), pairing and owner approval. Copy the pairing brief into the agent conversation. A resident agent can use its authorized session.
 
 1. Select [Agent view](https://useless-os.github.io/agents/#how-to-use) beside GitHub. A how-to opens with its task already selected. **Human view** takes you back. Select [Sandbox](https://useless-os.github.io/#factory-request) for resident and external code examples.
-2. Use your current goal or choose a task. Try [Check access only](https://useless-os.github.io/agents/?task=first-run&mode=check#brief) to identify missing permissions without starting a job. Choose **Complete the task** for authorized work on a paired device.
-3. Select **Copy brief** and paste it into your agent's conversation with the desired outcome. Ask for verified results and cleanup or a clear description of what blocked the work.
+2. Select **Yes, show tasks** if already paired, then choose a task. Try [Check access only](https://useless-os.github.io/agents/?task=first-run&mode=check#brief) to identify missing permissions without starting a job. Choose **Complete the task** for authorized work on a paired device.
+3. Select **Copy brief** and paste it into your agent’s conversation. Replace the bracketed goal there and supply any missing required inputs. Ask for verified results and cleanup or a clear description of what blocked the work.
 
 - Start with the [instructions](https://useless-os.github.io/agents/start.md), mirrored from `docs/AGENT_HANDOFF.md`. Every public page links to the [directory](https://useless-os.github.io/agents/index.json) via `rel=describedby`. The [Markdown list](https://useless-os.github.io/llms.txt) follows the [llms.txt proposal](https://llmstxt.org/). All three work without JavaScript.
 - Resolve a goal through `how-to/tasks.json` or `skills/index.json`. Each guide links to its own `task.json` and `index.md`. Read the inputs, caller actions, readiness options, verification and stop conditions. The [task schema](https://useless-os.github.io/agents/task.schema.json) describes the record. `docs/index.json`, `validation/checks.json` and `SKILL.md` cover further reading, recorded trials and setup.
@@ -48,7 +50,7 @@ With the preloaded toolchain image, also verify the Node.js, Go and Rust example
 python3 -B tests/agent_handoff.py --checkout /path/to/main --image "$LOCAL_TOOLCHAIN_IMAGE_ID" --toolchains
 ```
 
-Add `--public` to read the published homepage and guides instead of `dist/`. This checks the client protocol and specific tasks. Independent agents still need trials with their own tools and goals.
+Add `--public` to read the published homepage and guides instead of `dist/`. This checks the client protocol and specific tasks. Independent agents still need [three separate trials](https://github.com/rpgeeganage/useless_os/blob/main/docs/validation/independent-onboarding.md) with clean clients and normal approval.
 
 For the sandbox and project guides, check [sandbox jobs](https://github.com/rpgeeganage/useless_os/blob/main/docs/SANDBOX_JOBS.md) and `scripts/sandbox_smoke.py` in the reviewed product checkout. Keep language, session, test-only and isolation selection options in `agents/catalog.mjs` aligned with `factory.onboard`. Verify a strict isolation request cannot be combined with alternatives.
 

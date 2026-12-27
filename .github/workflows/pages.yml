@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: rpgeeganage/useless_os
-          ref: 0d81da71cde2a38ee41a567308d65e7823080bb1
+          ref: 0d67616498d65172b06a942d25cb6ac69b66313d
           path: client
           persist-credentials: false
           sparse-checkout: |

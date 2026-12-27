@@ -1,5 +1,35 @@
 // Keep normal anchors, browser history and keyboard navigation intact.
 (() => {
+  // Only preserve reviewed goal IDs, known examples and the read-only flag.
+  const view = document.querySelector('.topbar .agent-view');
+  const param = new URLSearchParams(location.search);
+  const checkOnly = param.getAll('mode').includes('check');
+  const guide = document.querySelector('.agent-brief');
+  const goal = JSON.parse(guide?.dataset.goals || '[]').find(([key])=>key===param.get('goal'));
+  if (view && (checkOnly || goal)) {
+    const destination = new URL(view.href);
+    const query = destination.searchParams;
+    const sample = param.get('example');
+    if (goal) {
+      query.delete('task');
+      query.set('goal',goal[0]);
+      if (goal[0]==='run-code' && sample && guide.dataset.samples.split(' ').includes(sample)) {
+        query.set('example',sample);
+      }
+    }
+    if (checkOnly) query.set('mode','check');
+    view.href = destination.href;
+    if (guide) {
+      const scope = checkOnly ? 'Check access only. Report readiness without submitting work.' :
+        goal[0]==='choose-runtime' ? 'Check approved routes only. Do not start a job.' : 'Use only the authorized scope and verify the result.';
+      const title = goal ? goal[1] : document.querySelector('h1').textContent;
+      const url = new URL(destination.search+'#brief','https://useless-os.github.io/agents/');
+      guide.querySelector('.snippet span').textContent = checkOnly ? 'Check access only' : title;
+      guide.querySelector('.snippet pre code').textContent = [
+        title, scope, 'Read '+url.href+' and use the selected brief. If the goal is missing, ask before acting.'
+      ].join('\n');
+    }
+  }
   const menu = document.querySelector('.topbar .menu');
   const paw = menu?.querySelector('.menu-paw');
   if (!paw || !window.requestAnimationFrame) return;
@@ -8,7 +38,6 @@
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);
   const page = menu.querySelector('a[aria-current]');
-  const view = document.querySelector('.topbar .agent-view');
   const sandbox = document.querySelector('#factory-request');
   const sandboxStart = document.getElementById('openshell') || sandbox;
   let active;
@@ -31,7 +60,7 @@
     if (active !== current) {
       active?.removeAttribute('aria-current');
       active = current;
-      if (view && sandbox) view.href = inSandbox ? 'agents/#sandbox' : 'agents/';
+      if (view && sandbox) view.href = 'agents/'+(checkOnly?'?mode=check':'')+(inSandbox?'#sandbox':'');
       active?.setAttribute('aria-current', 'location');
     }
 

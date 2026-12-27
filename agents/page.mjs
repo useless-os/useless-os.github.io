@@ -1,15 +1,15 @@
 import {readFileSync} from 'node:fs';
 import {siteHeader,siteFooter} from '../navigation.mjs';
 import {goals,examples,sandboxTopics} from './sandbox.mjs';
-import {site} from './catalog.mjs';
+import {site,onboarding} from './catalog.mjs';
 
 export function buildHandoff({write,tasks,escape,styles,inline,navigation,repo}) {
   const file = path => readFileSync(path,'utf8');
   const css = styles + file('how-to/style.css') + file('agents/style.css');
   const choices = Object.entries(tasks).map(([slug,task])=>
-    `<option value="${slug}" data-task-id="${slug}" data-topics="${escape([task.inputs,task.client,task.device,sandboxTopics(slug),...task.actions].join(' '))}">${escape(task.title)}</option>`).join('');
+    `<option value="${slug}" data-task-id="${slug}" data-inputs="${escape(task.inputs)}" data-topics="${escape([task.client,task.device,sandboxTopics(slug),...task.actions].join(' '))}">${escape(task.title)}</option>`).join('');
   const options = Object.entries(goals).map(([id,g])=>
-    `<option value="goal-${id}" data-goal="${id}" data-target="${g.task}" data-action="${g.action}" data-verify="${escape(g.verify)}" data-options="${escape(JSON.stringify(g.options))}">${escape(g.title)}</option>`).join('');
+    `<option value="goal-${id}" data-goal="${id}" data-inputs="${escape(g.inputs)}" data-target="${g.task}" data-action="${g.action}" data-verify="${escape(g.verify)}" data-options="${escape(JSON.stringify(g.options))}">${escape(g.title)}</option>`).join('');
   const samples = Object.entries(examples).map(([id,example])=>
     `<option value="${id}">6 × 7 in ${example.label}</option>`).join('');
   const cards = Object.entries(goals).map(([id,g])=>
@@ -47,36 +47,71 @@ ${siteHeader('../','agents/')}
     <h1>Give your agent <br><em>a goal.</em></h1>
     <h2>How to use Agent view</h2>
     <ol class="instructions">
-      <li><strong>Describe the outcome in your chat.</strong> If your agent already knows the goal, send it the <a href="../">homepage</a> and say “Do your thing.”</li>
-      <li><strong>Choose a task and scope.</strong> Use <strong>Check access only</strong> to see what’s available without running a job. <a href="?task=first-run&amp;mode=check#brief">Try a first job check.</a></li>
-      <li><strong>Click Copy brief</strong> and paste it into your chat. With <strong>Complete the task</strong>, your agent can run authorized work on your <a href="${repo}docs/AGENT_SETUP.md">paired device</a> and report the result.</li>
+      <li><a href="#before-you-start">Choose your connection.</a> Pair an external agent once. A resident agent can use its authorized session.</li>
+      <li><strong>Pick a task and scope.</strong> Choose <strong>Check access only</strong> to see what’s available without running a job. <a href="?task=first-run&amp;mode=check#brief">Try a first job check.</a></li>
+      <li><strong>Click Copy brief</strong> and paste it into your chat. Replace the bracketed goal and add the requested inputs there. Choose <strong>Complete the task</strong> for authorized work on your paired device.</li>
     </ol>
+    <blockquote class="goal-sample">“Use Useless OS to run my approved project’s tests and report failures. Don’t install it.”</blockquote>
     <div class="task-links"><a class="button" href="start.md" type="text/markdown">Agent instructions <span>→</span></a><a href="index.json" type="application/json">Directory · JSON</a></div>
     <a class="sandbox-jump" href="#sandbox"><svg aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#terminal"/></svg>Browse sandbox tasks <span aria-hidden="true">↓</span></a>
   </div>
   <section id="brief" class="dispatch" aria-labelledby="brief-heading">
-    <div class="dispatch-head"><img alt="" src="../assets/test-box.svg" width="89" height="78">
-      <div><div class="eyebrow">Agent handoff</div><h2 id="brief-heading">What should it do?</h2></div>
+    <div class="dispatch-head" id="before-you-start"><img alt="" src="../assets/test-box.svg" width="89" height="78">
+      <div><div class="eyebrow">Before you start</div><h2 id="brief-heading">Do you have a paired device?</h2></div>
     </div>
     <div class="dispatch-body">
-      <div class="choices" hidden>
-        <label for="task">Task<select id="task"><option value="">Use my current goal</option><optgroup label="Sandbox tasks">${options}</optgroup><optgroup label="All guides">${choices}</optgroup></select></label>
-        <label id="sample-choice" hidden for="example">Code<select id="example"><option value="">Use my supplied code</option>${samples}</select></label>
-        <fieldset><legend>Scope of work</legend>
-          <label><input type="radio" name="mode" value="complete" checked>Complete the task</label>
-          <label><input type="radio" name="mode" value="check">Check access only</label>
-        </fieldset>
+      <p class="compatibility"><strong>Factory tasks need a <a href="${onboarding.setup_url}">build from main</a>.</strong> The <a href="https://github.com/rpgeeganage/useless_os/releases/latest">latest release</a> predates the software factory.</p>
+      <div class="connection" role="group" aria-labelledby="brief-heading" hidden>
+        <button type="button" aria-pressed="false" aria-controls="paired">Yes, show tasks</button>
+        <button type="button" aria-pressed="false" aria-controls="pairing">No, help me pair</button>
       </div>
-      <noscript>Use the <a href="start.md">agent instructions</a> with your goal and scope. <a href="../how-to/">Browse all tasks</a> or <a href="sandbox.md">read the sandbox guide</a>.</noscript>
-      <div class="snippet" hidden>
-        <div><span>Brief</span><button type="button" aria-live="polite" data-copy hidden>Copy brief</button></div>
-        <pre tabindex="0" aria-live="polite"><code id="request"><span id="task-title">Use my current goal.</span> Read <span id="task-url">${site}agents/start.md</span>
-<span id="intent">Complete the authorized work on my trusted device. Verify the result and report evidence. If the goal is missing, ask me.</span></code></pre>
+      <div id="paired" hidden>
+        <div class="choices">
+          <label for="task">Task<select id="task"><option value="">Use my current goal</option><optgroup label="Sandbox tasks">${options}</optgroup><optgroup label="All guides">${choices}</optgroup></select></label>
+          <label id="sample-choice" hidden for="example">Code<select id="example"><option value="">Use my supplied code</option>${samples}</select></label>
+          <p class="needs"><strong>Required inputs</strong> <span id="inputs"></span></p>
+          <fieldset><legend>Scope of work</legend>
+            <label><input type="radio" name="mode" value="complete" checked>Complete the task</label>
+            <label><input type="radio" name="mode" value="check">Check access only</label>
+          </fieldset>
+        </div>
+        <div class="snippet">
+          <div><span>Task brief</span><button type="button" aria-live="polite" data-copy hidden>Copy brief</button></div>
+          <pre tabindex="0" aria-live="polite"><code id="request"><span id="goal-line"></span>
+<span id="task-title">Use my current goal.</span> Read <span id="task-url">${site}agents/start.md</span>
+<span id="input-line"></span>
+<span id="intent"></span></code></pre>
+        </div>
+        <div class="formats"><a id="guide" href="../how-to/">All guides</a><a id="json" href="../how-to/tasks.json" type="application/json">Task index</a><a id="md" href="start.md" type="text/markdown">Markdown</a></div>
       </div>
-      <div class="formats"><a id="guide" href="../how-to/">All guides</a><a id="json" href="../how-to/tasks.json" type="application/json">Task index</a><a id="md" href="start.md" type="text/markdown">Markdown</a></div>
-      <p class="brief-help">This page only prepares instructions. Keep code and keys in your trusted environment. <a href="#how-to-use">How to use Agent view</a></p>
+      <div id="pairing">
+        <ol class="pair-steps">
+          <li><a href="${onboarding.setup_url}">Prepare a device</a> or ask the owner for an existing device address. Check that it’s trusted.</li>
+          <li><a href="${onboarding.pairing_url}">Request pairing</a> from the agent’s client. Keep its credentials on that client.</li>
+          <li>Have the owner <a href="${onboarding.approval_url}">approve on the device</a>. <a href="${onboarding.verify_url}">Reconnect and verify</a> with the same profile, then choose <strong>Yes, show tasks</strong>.</li>
+        </ol>
+        <div class="snippet">
+          <div><span>Pairing brief</span><button type="button" aria-live="polite" data-copy hidden>Copy setup</button></div>
+          <pre tabindex="0"><code id="setup-request">Help me pair with my trusted Useless OS device. Read ${site}agents/start.md
+Use my existing profile or ask for the verified device address. Request pairing if authorized and wait for owner approval. Check access only. Do not install software or start a job.</code></pre>
+        </div>
+      </div>
+      <noscript>Send your goal and scope with the <a href="start.md">agent instructions</a>. <a href="../how-to/">Browse tasks</a> or <a href="sandbox.md">read the sandbox guide</a>.</noscript>
+      <p class="brief-help">This page only prepares instructions. Keep code and keys off this site. <a href="#how-to-use">How to use Agent view</a></p>
     </div>
   </section>
+</section>
+<section class="report" id="sample-report" aria-labelledby="report-title">
+  <div><div class="eyebrow"><i class="marker"></i>Sample final report</div>
+  <h2 id="report-title">What comes back?</h2>
+  <p>For a request to add 12, 7 and 5, the agent should check the sum you expect. A readiness check only reports access and blockers.</p></div>
+  <dl>
+    <div><dt>Result</dt><dd>24</dd></div>
+    <div><dt>Job name</dt><dd><code>sum-three</code></dd></div>
+    <div><dt>Verification</dt><dd>Completed. Output matched the expected 24.</dd></div>
+    <div><dt>Cleanup</dt><dd>Clear. The sandbox was removed.</dd></div>
+    <div><dt>Blockers</dt><dd>None</dd></div>
+  </dl>
 </section>
 <section id="sandbox" class="resources sandbox-goals" aria-labelledby="sandbox-title">
   <div class="eyebrow"><i class="marker"></i>Sandbox tasks</div>
@@ -87,6 +122,7 @@ ${siteHeader('../','agents/')}
 </section>
 <section class="boundary" aria-labelledby="trust">
   <h2 id="trust">Where the work happens</h2>
+  <p class="trials">Check the <a href="../validation/#onboarding-and-reliability">onboarding results</a> and the <a href="${onboarding.trial_url}">three-agent trial protocol</a>. Scripted checks alone cannot establish independent onboarding.</p>
   <ol>
     <li><h3>Read the public task</h3><p>Use the <a href="task.schema.json" type="application/schema+json">task schema</a> to check its format. This site never needs a token, a private URL or your code.</p></li>
     <li><h3>Ask the trusted device</h3><p>Use the <a href="../SKILL.md" type="text/markdown">setup skill</a> with a <a href="${repo}docs/AGENT_SETUP.md">verified profile</a>. Check <code>GET /a2c/tools</code> and <code>factory.onboard</code> as that caller. Stop if access or isolation differs.</p></li>

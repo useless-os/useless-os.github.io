@@ -89,7 +89,7 @@ ${inline('script',script)}</body></html>`);
   page('validation','Live and physical validation','What’s been <em>tested?</em>',ledger.split('\n\n')[1],
     summary,`<a class="button" href="${docs}VALIDATION.md#run-the-suite">Run the suite ↗</a><a href="checks.json" type="application/json">Checks · JSON</a>`,
     controls+sections+`<div class="notes"><h2>Record a result</h2>
-      <p>Open checks include partial results. A date marks the day of the test in UTC. Earlier trials without a recorded date stay partial. A scripted run can pass while independent onboarding remains open.</p>
+      <p>Open checks include partial results. A date marks the day of the test in UTC. Earlier trials without a recorded date stay partial. A scripted run can pass while independent onboarding remains open. Use the <a href="${docs}validation/independent-onboarding.md">trial protocol and results template ↗</a> for three unfamiliar agents.</p>
       <p>Update the <a href="${docs}VALIDATION.md#record-a-result">main repository tracker ↗</a> with the environment, outcome, cleanup and a sanitized report. This page and the JSON index use the same reviewed tables.</p>
       <a href="../isolation/">What each isolation option covers →</a></div>`);
   write('validation/checks.json',JSON.stringify(checks,null,2)+'\n');

@@ -58,7 +58,10 @@ test('an agent can start from HTML or llms.txt without running JavaScript',()=>{
   homepage.window.close();
   assert.ok(read('/').includes('href="agents/start.md"'));
   assert.ok(list.includes('('+directory.start_url+')'));
-  assert.match(start,/Do your thing/);
+  assert.match(start,/unfilled placeholder/);
+  assert.match(start,/Use Useless OS to run/);
+  assert.match(start,/latest release predates/i);
+  assert.match(start,/mode=check/);
   assert.match(start,/ask what result they want/);
   assert.match(start,/continue without asking/);
   assert.match(directory.decisions.missing_goal,/Never assume/);
@@ -154,12 +157,15 @@ test('handoff picker distinguishes a goal from an access check and changes every
     assert.equal(copied,doc.querySelector('#request').textContent);
   };
   assert.equal(picker.value,'');
+  doc.querySelector('[aria-controls=paired]').click();
   await copy();
   assert.ok(copied.includes(directory.start_url) && copied.includes('Use my current goal'));
   assert.match(copied,/Complete the authorized work/);
   for(const [name,row] of Object.entries(tasks)) {
     picker.value=name;
     picker.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
+    assert.equal(doc.querySelector('#inputs').textContent,row.inputs);
+    doc.querySelector('input[value=complete]').click();
     assert.equal(doc.querySelector('#guide').href,row.guide);
     assert.equal(doc.querySelector('#json').href,row.task_url);
     assert.equal(doc.querySelector('#md').href,row.markdown_url);
@@ -167,7 +173,9 @@ test('handoff picker distinguishes a goal from an access check and changes every
     await copy();
     assert.match(copied,/Complete the authorized work/);
     assert.ok(copied.includes(row.title) && copied.includes(row.task_url));
+    assert.ok(copied.includes(row.inputs) && copied.includes('[describe the result'));
     doc.querySelector('input[value=check]').click();
+    assert.equal(doc.querySelector('#guide').href,row.guide+'?mode=check');
     await copy();
     assert.doesNotMatch(copied,/Complete the authorized work/);
     assert.ok(copied.includes(row.title) && copied.includes(row.task_url));
@@ -370,4 +378,89 @@ test('agent instructions offer an access-only example and keep return links loca
   assert.match(page.querySelector('#request').textContent,/without submitting work/);
   check.window.close();
   agent.window.close();
+});
+
+test('new callers can find setup, owner approval and a scoped pairing brief without entering private data', async t=>{
+  const dom=html('agents/');
+  t.after(()=>dom.window.close());
+  const doc=dom.window.document;
+  const links=[...doc.querySelectorAll('#brief a')].map(a=>a.href);
+  for (const field of ['setup_url','pairing_url','approval_url','verify_url']) {
+    assert.ok(links.includes(directory.onboarding[field]));
+    assert.ok(read(directory.start_url).includes(directory.onboarding[field]) || field==='verify_url');
+  }
+  assert.match(doc.querySelector('.compatibility').textContent,/build from main.*latest release.*predates/i);
+  assert.equal(doc.querySelectorAll('textarea,input:not([type=radio])').length,0);
+  assert.equal(doc.querySelector('#pairing').hidden,false);
+  let copied;
+  dom.window.navigator.clipboard={writeText:async text=>{copied=text}};
+  dom.window.eval(doc.querySelector('script').textContent);
+  assert.ok(doc.querySelector('#paired').hidden);
+  doc.querySelector('#pairing [data-copy]').click();
+  await Promise.resolve();
+  assert.match(copied,/owner approval.*Do not install software or start a job/s);
+  doc.querySelector('[aria-controls=paired]').click();
+  assert.ok(doc.querySelector('#pairing').hidden && !doc.querySelector('#paired').hidden);
+  doc.querySelector('[aria-controls=pairing]').click();
+  assert.equal(doc.querySelector('#paired').hidden,true);
+  assert.deepEqual(Array.from(doc.querySelectorAll('#sample-report dt'),el=>el.textContent),
+    ['Result','Job name','Verification','Cleanup','Blockers']);
+  assert.match(doc.querySelector('#sample-report').textContent,/24/);
+  assert.ok(json(directory.validation_url).some(row=>row.name==='Independent onboarding'));
+});
+
+test('a supplied sandbox answer is verified against its input, independently of the first-job example',()=>{
+  const sandbox=json(tasks.sandbox.task_url);
+  assert.match(sandbox.verify,/expected output you supplied/);
+  assert.doesNotMatch(sandbox.verify,/42/);
+  assert.match(read(sandbox.markdown_url),/examples expect `42`/);
+  assert.match(json(tasks['first-run'].task_url).verify,/42/);
+});
+
+test('human and agent switches keep each goal, example and access limit, including in the copied guide',()=>{
+  const roundtrip=(params,check)=>{
+    const open=path=>{
+      const dom=html(path);
+      dom.window.eval(dom.window.document.querySelector('script').textContent);
+      return dom;
+    };
+    const agent=open('agents/?'+params+(check?'&mode=check':'')+'&token=discard-me#brief');
+    const doc=agent.window.document;
+    const before=doc.querySelector('#request').textContent;
+    const link=doc.querySelector('.human-view').href;
+    assert.equal(link,doc.querySelector('#guide').href);
+    assert.ok(!link.includes('discard-me'));
+    const human=open(link);
+    const guide=human.window.document;
+    const handoff=guide.querySelector('.agent-brief pre code').textContent;
+    if(check){
+      assert.match(handoff,/without submitting work/);
+      assert.doesNotMatch(handoff,/Complete the authorized/);
+    }
+    const again=open(guide.querySelector('.agent-view').href);
+    assert.equal(again.window.document.querySelector('#request').textContent,before);
+    for(const dom of [agent,human,again]) dom.window.close();
+  };
+  for(const {id} of directory.sandbox_goals) {
+    for(const check of [false,true]) roundtrip('goal='+id,check);
+  }
+  for(const lang of Object.keys(json(directory.sandbox_url).examples)) roundtrip('goal=run-code&example='+lang,true);
+  for(const task of ['repair','sandbox','first-run']) roundtrip('task='+task,true);
+});
+
+test('the optional browser tool sees the same selected read-only brief as its user',async t=>{
+  const dom=html('agents/?goal=compare-runtimes&mode=check#brief');
+  t.after(()=>dom.window.close());
+  const doc=dom.window.document;
+  let tool;
+  Object.defineProperty(doc,'modelContext',{value:{registerTool:t=>{tool=t;}}});
+  dom.window.eval(doc.querySelector('script').textContent);
+  const result=await tool.execute({query:'compare runtimes'});
+  assert.equal(result.selection.goal,'compare-runtimes');
+  assert.equal(result.selection.task,'observability');
+  assert.equal(result.selection.check_only,true);
+  assert.match(result.next,/without submitting work/);
+  assert.equal(result.selection.brief,doc.querySelector('#request').textContent);
+  doc.querySelector('[aria-controls=pairing]').click();
+  assert.equal((await tool.execute({query:'sandbox'})).selection.pairing,true);
 });

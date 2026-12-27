@@ -52,6 +52,8 @@ def discover(public):
     directory = json.loads(read(page.directory))
     assert directory['read_only'] is True
     start = read(directory['start_url'])
+    assert 'mode=check' in start and 'unfilled placeholder' in start
+    assert 'latest release predates' in directory['onboarding']['compatibility']
     assert 'ask what result they want' in start and 'Never substitute a demo' in start
     assert directory['decisions']['missing_goal'].startswith('Ask')
     assert directory['decisions']['ambiguous_target'].startswith('Ask')
@@ -75,6 +77,14 @@ def discover(public):
     assert catalog['goals']['run-code']['task_url'] == records['sandbox']['task_url']
     assert catalog['goals']['test-project']['options'] == {'test_only': True}
     assert catalog['goals']['reuse-workspace']['options'] == {'session': True}
+    assert 'expected output you supplied' in records['sandbox']['verify']
+    assert '42' not in records['sandbox']['verify']
+    comparison = catalog['goals']['compare-runtimes']
+    assert comparison['task'] == 'observability' and comparison['action'] == 'factory.jobs'
+    observer = json.loads(read(comparison['task_url']))
+    assert observer['task'] == observer['preflight']['target'] == 'observability'
+    assert observer['preflight']['tool'] == 'factory.onboard' and 'factory.jobs' in observer['actions']
+    records['observability'] = observer
     print('Homepage → directory → current goal, sandbox and metrics guides', flush=True)
     return records
 
@@ -167,7 +177,19 @@ def run(options, root, tasks):
         check(device, tasks['metrics'])
         gauges = device.call('factory.metrics')['gauges']
         assert gauges['jobs_window'] == gauges['jobs_verified_clear'] == len(jobs)
-        assert len(device.call('factory.jobs')['jobs']) == len(jobs)
+        check(device, tasks['observability'])
+        history = device.call('factory.jobs')
+        assert len(history['jobs']) == len(jobs)
+        data = history['analytics']['runtimes']['docker']
+        assert data['jobs'] == data['verified_clear'] == data['execution_ms']['samples'] == len(jobs)
+        for field in ['execution_ms', 'cpu_usec', 'memory_peak_bytes']:
+            for metric in ['samples', 'mean', 'p95']:
+                key = f'sandbox_docker_{field}_{metric}'
+                if data[field] is None:
+                    assert key not in gauges
+                else:
+                    assert data[field][metric] == gauges[key]
+        print('Compare runtimes matched available gauges. One backend, no ranking.', flush=True)
         assert Device(origin, tokens['observer']).call('factory.jobs')['jobs'] == []
         print('Metrics confirm all jobs. Second caller sees none.')
 

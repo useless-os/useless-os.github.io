@@ -1,4 +1,4 @@
-import {sandboxTopics} from '../agents/sandbox.mjs';
+import {goals,examples,sandboxTopics} from '../agents/sandbox.mjs';
 import {taskFiles, scopeHint} from '../agents/catalog.mjs';
 import {siteHeader, siteFooter} from '../navigation.mjs';
 import assert from 'node:assert/strict';
@@ -7,7 +7,7 @@ import {mkdirSync, readFileSync} from 'node:fs';
 // Keep URL slugs stable. All instructions and copyable examples live in the product docs.
 const routes = [
   ['first-run', 'Verify your first job', 'Run', 'rocket', 'factory.onboard', 'New agent', '42'],
-  ['sandbox', 'Run code in a sandbox', 'Run', 'terminal', 'sandbox.run', '6 × 7', '42'],
+  ['sandbox', 'Run code in a sandbox', 'Run', 'terminal', 'sandbox.run', 'Your code', 'Verified output'],
   ['solve', 'Generate a tested worker', 'Run', 'idea', 'factory.solve', 'Goal + tests', 'Worker'],
   ['runtime', 'Connect a runtime', 'Run', 'chip', 'sandbox.status', 'Device', 'Runtime'],
   ['prepare', 'Inspect a repository before building', 'Run', 'lens', 'factory.prepare', 'Repository', 'Build plan'],
@@ -141,7 +141,9 @@ export function buildHowTos({current, write, repo, escape, inline, styles, navig
         `Use the ${client} client skill in the reviewed checkout or load ${device} with skill.read for the device steps.`,
         `Check factory.onboard for ${guide.url} as the intended caller. ${scopeHint(task.onboard_scope)} You need ${inputs[0].toLowerCase()+inputs.slice(1)}`, instruction,
         'Stop on missing inputs or authority. Report the result and evidence.'].join(' ');
-      return `<section class="agent-brief" aria-labelledby="brief-title">
+      const variants = (index[guide.url].sandbox_goals || []).map(key=>[key,goals[key].title]);
+      const samples = guide.url==='sandbox' ? Object.keys(examples) : [];
+      return `<section class="agent-brief" aria-labelledby="brief-title" data-goals="${escape(JSON.stringify(variants))}" data-samples="${samples.join(' ')}">
         <div class="brief-meta"><div class="eyebrow"><i class="marker"></i>Agent handoff</div>
           <h2 id="brief-title">Give your agent <br>the task.</h2>
           <dl><dt>Client skill</dt><dd><a href="${repo}skills/${client}/SKILL.md">${client} ↗</a></dd>

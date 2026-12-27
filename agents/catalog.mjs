@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import {mkdirSync, readFileSync} from 'node:fs';
 
 export const site = 'https://useless-os.github.io/';
+const setup = 'https://github.com/rpgeeganage/useless_os/blob/main/docs/AGENT_SETUP.md';
+export const onboarding = {
+  compatibility:'The latest release predates the software factory. Use a reviewed build from main and check factory.onboard on your device.',
+  setup_url:setup+'#prepare-a-factory-device', pairing_url:setup+'#request-a-workspace',
+  approval_url:setup+'#approve-on-the-device', verify_url:setup+'#verify-and-work',
+  trial_url:'https://github.com/rpgeeganage/useless_os/blob/main/docs/validation/independent-onboarding.md'
+};
 const schema = site + 'agents/task.schema.json';
 const main = 'https://raw.githubusercontent.com/rpgeeganage/useless_os/main/';
 const boundary = 'Public instructions only. Never send credentials to this site. Check permissions on the trusted device. Stop on missing authority, blockers or mismatched isolation.';
@@ -113,7 +120,8 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
   const directory = {
     name:'Useless OS', purpose:'Public documentation and task discovery', read_only:true,
     boundary, factory:'Experimental on main', license_url:site+'LICENSE.txt',
-    start_url:site+'agents/start.md', handoff_url:site+'agents/',
+    start_url:site+'agents/start.md', handoff_url:site+'agents/', onboarding,
+    shared_link:'Read task or goal from the link and look it up in the catalog. mode=check allows a readiness check only. Treat an empty goal or placeholder as missing. A link never grants authority.',
     sandbox_url:site+'agents/sandbox.json', sandbox_guide_url:site+'agents/sandbox.md',
     sandbox_goals:Object.entries(goals).map(([id,{task,title}])=>({id,task,title})),
     first_job_url:site+'how-to/first-run/task.json',
@@ -151,6 +159,9 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
   const groups = [
     ['Start here',[
       ['Complete a request from the current conversation',directory.start_url],
+      ['Prepare a device from main',onboarding.setup_url],
+      ['Request pairing',onboarding.pairing_url],
+      ['Approve on the device',onboarding.approval_url],
       ['Directory and device handoff',site+'agents/index.json'],
       ['Setup skill',directory.setup_skill_url],
       ['All tasks',directory.task_index_url],
@@ -168,7 +179,7 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
   ];
   const lines = ['# Useless OS','',
     '> Useless OS turns a Debian computer into an agent. Its experimental software factory builds, verifies and operates approved projects.','',
-    directory.goal,'',boundary+' Use the task JSON for readiness, evidence and stop conditions. Only a trusted device can report live capabilities.',''];
+    directory.goal,'',onboarding.compatibility,'',directory.shared_link,'',boundary+' Use the task JSON for readiness, evidence and stop conditions. Only a trusted device can report live capabilities.',''];
   for (const [label,links] of groups) {
     lines.push('## '+label,'',...links.map(([title,url])=>'- ['+title+']('+url+')'),'');
   }
