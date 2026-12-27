@@ -47,9 +47,12 @@ test('an agent can start from HTML or llms.txt without running JavaScript',()=>{
   const start = read(directory.start_url);
   const homepage=html('/');
   const hero=homepage.window.document.querySelector('.hero');
-  const showcase=hero.querySelector('.actions a[href="agents/"]');
+  const showcase=homepage.window.document.querySelector('.view-links .agent-view');
   assert.equal(showcase.href,directory.handoff_url);
-  assert.equal(showcase.textContent.trim(),'See agent view');
+  assert.equal(showcase.textContent.trim(),'Agent view');
+  assert.equal(showcase.nextElementSibling.className,'github');
+  assert.equal(hero.querySelector('.actions .agent-view'),null);
+  assert.equal(hero.querySelector('a[href="agents/#how-to-use"]').href,directory.handoff_url+'#how-to-use');
   assert.equal(hero.querySelector('a[href="#demo"]').hash,'#demo');
   assert.equal(hero.querySelector('a[href="how-to/"]').href,site+'how-to/');
   homepage.window.close();
@@ -327,4 +330,44 @@ test('a sandbox link preserves read-only intent and never imports arbitrary code
   assert.equal(unknown.window.document.querySelector('#task').value,'');
   assert.equal(unknown.window.document.querySelector('#example').value,'');
   unknown.window.close();
+});
+
+test('the header switches views in both directions for each page and keeps all 30 guide contexts',()=>{
+  for(const path of ['', 'story/', 'skills/', 'validation/', 'how-to/', 'isolation/',
+    ...Object.keys(tasks).map(task=>'how-to/'+task+'/')]) {
+    const human=html(path);
+    const doc=human.window.document;
+    const entry=doc.querySelector('.topbar .agent-view');
+    assert.equal(entry.nextElementSibling.className,'github');
+    assert.equal(entry.pathname,'/agents/');
+    assert.equal(doc.querySelector('.menu [href$="#factory-request"]').href,site+'#factory-request');
+    const agent=html(entry.href);
+    const page=agent.window.document;
+    agent.window.eval(page.querySelector('script').textContent);
+    const task=path.split('/')[1]||'';
+    assert.equal(page.querySelector('#task').value,task);
+    if(task) assert.equal(page.querySelector('#json').href,tasks[task].task_url);
+    const back=page.querySelector('.topbar .human-view');
+    assert.equal(back.nextElementSibling.className,'github');
+    assert.equal(back.href,site+path);
+    agent.window.close();
+    human.window.close();
+  }
+});
+
+test('agent instructions offer an access-only example and keep return links local',()=>{
+  const agent=html('agents/?from=//invalid.example&task=invalid');
+  const doc=agent.window.document;
+  assert.equal(doc.querySelectorAll('#how-to-use ol li').length,3);
+  assert.match(doc.querySelector('#how-to-use').textContent,/Copy brief.*paste it.*paired device/s);
+  agent.window.eval(doc.querySelector('script').textContent);
+  assert.equal(doc.querySelector('.human-view').href,site);
+  const check=html(doc.querySelector('.instructions a[href*="mode=check"]').href);
+  const page=check.window.document;
+  check.window.eval(page.querySelector('script').textContent);
+  assert.equal(page.querySelector('#task').value,'first-run');
+  assert.ok(page.querySelector('[value=check]').checked);
+  assert.match(page.querySelector('#request').textContent,/without submitting work/);
+  check.window.close();
+  agent.window.close();
 });

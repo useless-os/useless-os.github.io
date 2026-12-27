@@ -19,6 +19,13 @@
     <path d="m15 13 5 4-5 4m9-1h5" stroke="#92f6ae" stroke-width="2.8"/>
     <path fill="#ff8c43" d="M6 29h32l4 6H2Z"/>
   </symbol>
+  <symbol id="sandbox" viewBox="0 0 44 40">
+    <path fill="#ffe1a9" d="M4 12 22 3l18 9-18 9Z"/>
+    <path fill="#ff984e" d="m4 12 18 9v16L4 28Z"/>
+    <path fill="#ffbf77" d="m40 12-18 9v16l18-9Z"/>
+    <path fill="#99e8af" d="m12 8 7-3 18 9v7l-6 3v-8Z"/>
+    <path d="m9 20 4 5-4 1m7 3 2 1" stroke-width="2.4"/>
+  </symbol>
   <symbol id="gears" viewBox="0 0 44 40">
     <path fill="#ffad66" d="M13 4h6l1 4 4 2 4-1 3 5-3 3v4l2 3-3 5-4-1-4 2-1 4h-6l-1-4-4-2-3 1-2-5 3-3v-5l-2-3 3-5 4 1 3-2Z"/>
     <circle cx="16" cy="19" r="6" fill="#fff9ee"/>

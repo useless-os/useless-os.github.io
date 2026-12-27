@@ -54,7 +54,7 @@
 .sample-card .labels{padding:6px 0 26px;justify-content:space-around;gap:9%;font-size:clamp(15px,1.23vw,18px);letter-spacing:-.025em;line-height:1.3;text-align:center}
 .labels b{flex:1}
 .walk{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(215px,1fr) minmax(0,2.75fr);gap:8%;align-items:start;padding:54px 0 68px}
-.walk aside{position:sticky;top:112px}
+.walk aside{position:sticky;top:var(--header-space,112px)}
 .walk aside h2{margin-bottom:14px;color:var(--muted)}
 .walk nav a{display:flex;gap:12px;border-top:1px solid var(--line);padding:15px 0;line-height:1.35;font-size:16px;font-weight:660;letter-spacing:-.018em}
 .walk nav a span{font:700 13px/1.6 var(--mono)}

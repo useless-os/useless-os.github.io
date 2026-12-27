@@ -70,3 +70,17 @@
   .resources>div a{gap:10px;padding:15px 12px}
   .resources>div a svg{width:34px}
 }
+
+#how-to-use h2{font-size:clamp(20px,2vw,24px);margin:26px 0 16px;letter-spacing:-.026em}
+.instructions{list-style:none;counter-reset:instruction;margin:0;padding:0;display:grid;gap:15px;max-width:51ch}
+.instructions li{counter-increment:instruction;position:relative;padding-left:44px;line-height:1.48;color:var(--muted)}
+.instructions li:before{content:counter(instruction);position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border:1.5px solid;border-radius:50%;font-weight:750;line-height:1;background:var(--sun);color:var(--ink);box-shadow:1px 2px}
+.instructions li:nth-child(2):before{background:var(--orange)}
+.instructions li:last-child:before{background:var(--mint)}
+.instructions strong,.instructions a,.brief-help a{color:var(--ink);font-weight:670}
+.instructions a,.brief-help a{text-decoration-color:var(--orange);text-decoration-thickness:2px}
+.handoff .brief-help{max-width:none;margin:7px 0 6px;padding-top:13px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:480px){
+  .instructions li{font-size:16px;padding-left:37px}
+  .instructions li:before{width:25px;height:25px}
+}

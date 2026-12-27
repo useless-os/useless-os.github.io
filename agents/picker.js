@@ -9,6 +9,8 @@
   const label = copy.textContent;
   const canonical = document.querySelector('link[rel=canonical]').href;
   const params = new URLSearchParams(location.search);
+  const origin = params.get('from');
+  const section = ['story','skills','how-to','validation','isolation'].includes(origin) ? '../'+origin+'/' : '../';
   const option = Array.from(picker.options).find(o=>o.dataset.goal
     ? o.dataset.goal===params.get('goal') : !params.has('goal') && o.value===params.get('task'));
   if (option) picker.value = option.value;
@@ -22,6 +24,8 @@
     const goal = choice.dataset.goal;
     const task = choice.dataset.target || choice.value;
     const base = task ? '../how-to/' + task + '/' : '../how-to/';
+    // Always derive the return link from the rendered tasks or a known page.
+    document.querySelector('.human-view').href = task ? base : location.hash==='#sandbox' ? '../#factory-request' : section;
     const json = goal ? 'sandbox.json' : task ? base+'task.json' : base+'tasks.json';
     const check = choices.querySelector('input:checked').value === 'check';
     document.querySelector('#sample-choice').hidden = goal!=='run-code';
@@ -65,6 +69,7 @@
       history.replaceState(null,'',route);
     }
   }
+  window.addEventListener('hashchange',()=>update());
   choices.addEventListener('change', update);
   update();
   choices.hidden = false;

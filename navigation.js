@@ -8,6 +8,9 @@
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);
   const page = menu.querySelector('a[aria-current]');
+  const view = document.querySelector('.topbar .agent-view');
+  const sandbox = document.querySelector('#factory-request');
+  const sandboxStart = document.getElementById('openshell') || sandbox;
   let active;
   let hover;
   let scheduled = false;
@@ -15,8 +18,11 @@
   function update() {
     scheduled = false;
     const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-    const line = Math.min(180, window.innerHeight / 2);
+    const line = Math.min(Math.max(180,menu.getBoundingClientRect().bottom + 30), window.innerHeight / 2);
+    const inSandbox = sandbox && !bottom && sandboxStart.getBoundingClientRect().top <= line &&
+      sandbox.getBoundingClientRect().bottom > line;
     const current = sections.find(item => {
+      if (inSandbox) return item.section === sandbox;
       if (bottom) return item.link.hash === '#docs';
       const start = item.section.getBoundingClientRect();
       const end = item.link.hash === '#deploy' ? document.getElementById('continuity')?.getBoundingClientRect() : start;
@@ -25,6 +31,7 @@
     if (active !== current) {
       active?.removeAttribute('aria-current');
       active = current;
+      if (view && sandbox) view.href = inSandbox ? 'agents/#sandbox' : 'agents/';
       active?.setAttribute('aria-current', 'location');
     }
 

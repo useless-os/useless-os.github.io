@@ -22,8 +22,8 @@ try {
       };
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
       const menuFits = () => page.locator('.topbar .menu a:visible').evaluateAll(links =>
-        links.length === 8 && links.every(link =>
-          link.offsetHeight >= 44 && link.querySelector('span').getClientRects().length === 1 &&
+        links.length === 9 && links.every(link =>
+          link.offsetWidth >= 44 && link.offsetHeight >= 44 && link.querySelector('span').getClientRects().length === 1 &&
           link.querySelector('use').getBBox().width > 0));
       const pawFollows = href => page.waitForFunction(target => {
         const link = document.querySelector('.menu a[href="' + target + '"]').getBoundingClientRect();
@@ -47,7 +47,7 @@ try {
           dog.bottom <= area.bottom + 2 && getComputedStyle(img).objectFit === 'contain';
       }), 'Incomplete dog at ' + width);
       const probes = width === 1440 ?
-        [366,375,396,476,500,501,551,620,621,760,761,901,970,971,981,1050,1051,1150,1151,1081,1131,1221,1261,1366,width] : [width];
+        [320,340,360,361,366,375,396,476,500,501,551,620,621,660,661,760,761,901,970,971,981,1050,1051,1150,1151,1081,1131,1221,1261,1280,1281,1366,width] : [width];
       for (const probe of probes) {
         if (probes.length > 1) await page.setViewportSize({width:probe,height:940});
         assert.ok(await page.locator('.pitch .button').evaluateAll(
@@ -58,8 +58,12 @@ try {
           const nav = head.querySelector('nav').getBoundingClientRect();
           const repo = head.querySelector('.github').getBoundingClientRect();
           const box = head.getBoundingClientRect();
+          const view = head.querySelector('.view-switch').getBoundingClientRect();
+          const brand = head.querySelector('.brand img').getBoundingClientRect();
           return nav.left >= box.left - 1 && Math.max(nav.right,repo.right) <= box.right + 1 &&
-            (nav.right <= repo.left || nav.top >= repo.bottom);
+            brand.right <= view.left && Math.abs(brand.top + brand.height/2 - view.top - view.height/2) < 2 &&
+            repo.top === view.top && view.height >= 44 && repo.height >= 44 && view.right < repo.left &&
+            (nav.right <= view.left || nav.top >= repo.bottom);
         }), 'Header links exceed their container at ' + probe);
         assert.ok(await fits(), 'Homepage overflows at ' + probe);
         assert.ok(await page.locator('.field-links a').evaluateAll(links =>
@@ -149,12 +153,22 @@ try {
         assert.ok(await fits(),'Starter task overflows at ' + width);
         if (id === 'pair-task') await capture('#start','start');
       }
-      const agentView = page.getByRole('link',{name:'See agent view',exact:true});
+      const agentView = page.getByRole('link',{name:'Agent view',exact:true});
       assert.ok(await agentView.evaluate(link=>link.offsetHeight>=44),'Agent link too small at '+width);
       await agentView.click();
       await page.locator('#request').waitFor();
       assert.equal(new URL(page.url()).pathname,'/agents/');
-      await page.goBack();
+      assert.ok(await page.locator('#how-to-use .instructions').isVisible());
+      await page.locator('.human-view').click();
+      await page.locator('.menu a[href="#factory-request"]').click();
+      await page.locator('.menu a[href="#factory-request"][aria-current=location]').waitFor();
+      assert.equal(await page.locator('.menu [aria-current]').count(),1);
+      await page.locator('.agent-view').click();
+      await page.locator('#sandbox-title').waitFor();
+      assert.equal(new URL(page.url()).hash,'#sandbox');
+      await page.locator('.human-view').click();
+      await page.locator('#request-title').waitFor();
+      assert.equal(new URL(page.url()).hash,'#factory-request');
       await page.locator('.pitch a[href="skills/"]').click();
       await page.locator('#flow').waitFor();
       await page.goto('http://127.0.0.1:8080/');

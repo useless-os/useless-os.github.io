@@ -451,7 +451,7 @@ test('all public pages share navigation, current location and working local link
   const tasks = JSON.parse(read('how-to/tasks.json'));
   const routes = ['', 'agents/', 'story/', 'skills/', 'isolation/', 'validation/', 'how-to/',
     ...Object.values(tasks).map(task => new URL(task.guide).pathname.slice(1))];
-  const paths = ['#start','how-to/','skills/','#demo','#deploy','isolation/','validation/','#docs'];
+  const paths = ['#start','how-to/','skills/','#demo','#deploy','#factory-request','isolation/','validation/','#docs'];
   let footer;
   for (const route of routes) {
     const dom = new JSDOM(read(route+'index.html'),{url:app+route});

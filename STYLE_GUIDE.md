@@ -21,7 +21,7 @@ Pair each new factory task with a guide, its skill names and the JSON task index
 
 ## Make the same goal usable by a person and an agent
 
-- Keep the mint **See agent view** button beside **Explore skills** on the homepage. Link it and **For agents** in the footer to the [handoff page](https://useless-os.github.io/agents/). Keep the [plain instructions](https://useless-os.github.io/agents/start.md) visible from the homepage. Allow a brief to use the current goal, name one task or request a read-only check. Avoid collecting user input on the public site.
+- Keep the mint **Agent view** switch beside **GitHub** across the public site. Switch back with **Human view**. Preserve the selected guide through the switch. Link the homepage to the [instructions](https://useless-os.github.io/agents/#how-to-use) and **For agents** in the footer to the [handoff page](https://useless-os.github.io/agents/). Keep the [plain instructions](https://useless-os.github.io/agents/start.md) visible from the homepage. Allow a brief to use the current goal, name one task or request a read-only check. Avoid collecting user input on the public site.
 - Keep the goal, caller, isolation and success criteria together. Ask for an absent goal. Never substitute the first example. Give the next useful step when a caller lacks access.
 - Derive HTML, Markdown and task JSON from the same reviewed inputs. Update `src/factory/tasks.json`, the matching skills and `docs/FACTORY_HOWTOS.md` in the product first. Set the readiness scope there. Keep the final **Check** and **Stop** paragraphs precise enough for a caller to decide whether to proceed.
 - Define sandbox goals and example inputs once in `agents/sandbox.mjs`. Use an existing device task as the readiness target. Keep skill links and schemas with that task. Match the chosen example across the homepage, the resident and external requests, the handoff and the public catalog. Keep the user’s supplied code as the default when no example was chosen. Preserve access-only mode across task changes.
@@ -56,7 +56,7 @@ Draw original SVGs with round joins, round caps and a dark outline. Start with a
 
 ## Keep navigation consistent
 
-Use `navigation.mjs` and `navigation.css` for every page except the embedded console. Keep the eight primary destinations in the same order. Use `aria-current` for the current section or page. Never hide destinations at a breakpoint. On phones, use the two rows of four illustrated links and maintain 44-pixel touch targets. Local links such as Workflows and All skills belong below the page heading. Keep the footer links consistent. Use ordinary links that work without scripts.
+Use `navigation.mjs` and `navigation.css` for every page except the embedded console. Keep the nine primary destinations in the same order, with [Sandbox](https://useless-os.github.io/#factory-request) between Factory and Isolation. Use `aria-current` for the current section or page. Never hide destinations at a breakpoint. On phones, use four illustrated links on the first row and five on the second and maintain 44-pixel touch targets. Local links such as Workflows and All skills belong below the page heading. Keep the footer links consistent. Use ordinary links that work without scripts.
 
 Put the first task near the top. Use a concrete example for longer workflows. Show which values came from a local test and link to the corresponding guide and validation record. Verify changes in the narrowest phone view and check keyboard focus with the sticky menu.
 

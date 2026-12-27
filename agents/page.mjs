@@ -32,7 +32,7 @@ export function buildHandoff({write,tasks,escape,styles,inline,navigation,repo})
   write('agents/index.html',`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For agents · Useless OS</title>
+<title>Agent view · Useless OS</title>
 <meta name="description" content="Give your agent a goal to complete and verify on a trusted device. Find Useless OS tasks, skills, documentation and validation results in JSON and Markdown.">
 <link rel="canonical" href="${site}agents/">
 <link rel="alternate" type="application/json" href="${site}agents/index.json">
@@ -43,9 +43,14 @@ ${inline('style',css.replaceAll('url("assets/', 'url("../assets/'))}</head>
 ${siteHeader('../','agents/')}
 <main class="wrap" id="main">
 <section class="field-intro handoff">
-  <div><div class="eyebrow"><i class="marker"></i>For agents · Experimental on main</div>
+  <div id="how-to-use"><div class="eyebrow"><i class="marker"></i>Agent view · Experimental on main</div>
     <h1>Give your agent <br><em>a goal.</em></h1>
-    <p>Already explained what you need? Send your agent this page and say “Do your thing.” It can pick a skill, check access and verify the result on your trusted device.</p>
+    <h2>How to use Agent view</h2>
+    <ol class="instructions">
+      <li><strong>Describe the outcome in your chat.</strong> If your agent already knows the goal, send it the <a href="../">homepage</a> and say “Do your thing.”</li>
+      <li><strong>Choose a task and scope.</strong> Use <strong>Check access only</strong> to see what’s available without running a job. <a href="?task=first-run&amp;mode=check#brief">Try a first job check.</a></li>
+      <li><strong>Click Copy brief</strong> and paste it into your chat. With <strong>Complete the task</strong>, your agent can run authorized work on your <a href="${repo}docs/AGENT_SETUP.md">paired device</a> and report the result.</li>
+    </ol>
     <div class="task-links"><a class="button" href="start.md" type="text/markdown">Agent instructions <span>→</span></a><a href="index.json" type="application/json">Directory · JSON</a></div>
     <a class="sandbox-jump" href="#sandbox"><svg aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#terminal"/></svg>Browse sandbox tasks <span aria-hidden="true">↓</span></a>
   </div>
@@ -69,6 +74,7 @@ ${siteHeader('../','agents/')}
 <span id="intent">Complete the authorized work on my trusted device. Verify the result and report evidence. If the goal is missing, ask me.</span></code></pre>
       </div>
       <div class="formats"><a id="guide" href="../how-to/">All guides</a><a id="json" href="../how-to/tasks.json" type="application/json">Task index</a><a id="md" href="start.md" type="text/markdown">Markdown</a></div>
+      <p class="brief-help">This page only prepares instructions. Keep code and keys in your trusted environment. <a href="#how-to-use">How to use Agent view</a></p>
     </div>
   </section>
 </section>

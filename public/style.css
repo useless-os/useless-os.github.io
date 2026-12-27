@@ -585,12 +585,9 @@ code{font-family:var(--mono);font-size:.91em}
 }
 
 /* The same field book marks the how-to directory and its homepage entry. */
-.hero .agent-view{background:#d0f5d5;box-shadow:3px 4px var(--ink)}
-.hero .agent-view:hover{background:#aceaaf;box-shadow:4px 5px var(--ink)}
-.hero .agent-view:active{box-shadow:none}
-.agent-face{width:1.55em;height:1.45em;flex:none;transform:rotate(-7deg)}
-.agent-view:is(:hover,:focus-visible) .agent-face{transform:rotate(7deg)}
-@media(prefers-reduced-motion:no-preference){.agent-face{transition:transform .18s}}
+.hero .sample-task{background:#fff1d8;box-shadow:3px 4px var(--ink)}
+.hero .sample-task:hover{background:#ffe1ac;box-shadow:4px 5px var(--ink)}
+.hero .sample-task:active{box-shadow:none}
 .hero-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;font-size:15px;margin-top:3px}
 .hero-shortcuts a{display:inline-flex;align-items:center;min-height:44px;gap:5px}
 .hero-shortcuts .icon{width:1.1em;height:1.1em}
