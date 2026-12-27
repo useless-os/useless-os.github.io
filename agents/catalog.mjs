@@ -13,6 +13,18 @@ function preflight(task, scope) {
   const isolation = scope === 'caller' ? ['managed'] : ['managed','container','gateway','gvisor','microvm'];
   const properties = {isolation:{type:'string', enum:isolation}};
   const required = [];
+  const constraints = {};
+  if (['runtime','pipeline','incident'].includes(scope)) {
+    properties.candidates={type:'array',uniqueItems:true,minItems:1,maxItems:4,items:{
+      type:'string',enum:isolation.filter(value=>value!=='managed')}};
+    properties.min_ram_mib=properties.min_free_mib={type:'integer',minimum:0};
+    constraints.not={type:'object',properties:{isolation:{},candidates:{}},required:['isolation','candidates']};
+  }
+  if(task==='sandbox') {
+    properties.language={type:'string',enum:['python','node','go','rust']};
+    properties.session={type:'boolean'};
+  }
+  if(task==='build') properties.test_only={type:'boolean'};
   if (scope === 'program') {
     properties.program = name;
     required.push('program','isolation');
@@ -23,7 +35,7 @@ function preflight(task, scope) {
   } else assert(['runtime','caller'].includes(scope), 'Unknown readiness scope for '+task);
   return {
     tool:'factory.onboard', target:task,
-    options_schema:{type:'object',properties,required,additionalProperties:false},
+    options_schema:{type:'object',properties,required,additionalProperties:false,...constraints},
     encoding:'Set args.target to target. Serialize the options as a JSON string in args.text.',
     require:{task, ready:true, blocked:[], missing_actions:[]}
   };

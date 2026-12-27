@@ -39,6 +39,8 @@ python3 -B tests/agent_handoff.py --checkout /path/to/main --image "$LOCAL_PYTHO
 
 Add `--public` to read the published homepage and guides instead of `dist/`. This checks the client protocol and specific tasks. Independent agents still need trials with their own tools and goals.
 
+For the sandbox and project guides, check [sandbox jobs](https://github.com/rpgeeganage/useless_os/blob/main/docs/SANDBOX_JOBS.md) and `scripts/sandbox_smoke.py` in the reviewed product checkout. Keep language, session, test-only and isolation selection options in `agents/catalog.mjs` aligned with `factory.onboard`. Verify a strict isolation request cannot be combined with alternatives.
+
 ## Publish a how-to
 
 The [factory how-tos](https://useless-os.github.io/how-to/) are generated from `docs/FACTORY_HOWTOS.md` in the reviewed main checkout. Use [the writing guide](STYLE_GUIDE.md#write-a-factory-how-to). The [agent task index](https://useless-os.github.io/how-to/tasks.json) and every handoff use `src/factory/tasks.json` from that same checkout. The build checks client and device skill names, both action policies, titles, destinations, task examples, action names and public version labels. The browser test visits each route, checks the drawings and records the directory, repair introduction and first step.

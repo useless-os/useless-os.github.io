@@ -96,6 +96,15 @@ test('task JSON, Markdown, skill metadata and rendered checks agree for every gu
     for(const invalid of [{...sample,token:'never'}, {...sample,isolation:'native'}, {...sample,program:'a',pipeline:'b'}]) {
       assert.equal(options(invalid),false,task);
     }
+    if(task==='sandbox'){
+      assert.ok(options({language:'rust',session:true,candidates:['gvisor','container'],min_free_mib:512}));
+      assert.equal(options({language:'shell'}),false);
+      assert.equal(options({isolation:'microvm',candidates:['container']}),false);
+      assert.equal(options({candidates:['managed']}),false);
+      assert.equal(options({candidates:['gvisor','gvisor']}),false);
+      assert.equal(options({min_ram_mib:-1}),false);
+    }
+    assert.equal(options({...sample,test_only:true}),task==='build');
     if (row.onboard_scope==='program') assert.equal(options({isolation:'container'}),false);
     if (row.onboard_scope==='caller') assert.equal(options({isolation:'container'}),false);
     for (const group of ['client','device']) {
