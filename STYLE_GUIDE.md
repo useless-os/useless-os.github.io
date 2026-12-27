@@ -21,7 +21,7 @@ Pair each new factory task with a guide, its skill names and the JSON task index
 
 ## Make the same goal usable by a person and an agent
 
-- Link **For agents** to the [handoff page](https://useless-os.github.io/agents/). Keep the [plain instructions](https://useless-os.github.io/agents/start.md) visible from the homepage. Allow a brief to use the current goal, name one task or request a read-only check. Avoid collecting user input on the public site.
+- Keep the mint **See agent view** button beside **Explore skills** on the homepage. Link it and **For agents** in the footer to the [handoff page](https://useless-os.github.io/agents/). Keep the [plain instructions](https://useless-os.github.io/agents/start.md) visible from the homepage. Allow a brief to use the current goal, name one task or request a read-only check. Avoid collecting user input on the public site.
 - Keep the goal, caller, isolation and success criteria together. Ask for an absent goal. Never substitute the first example. Give the next useful step when a caller lacks access.
 - Derive HTML, Markdown and task JSON from the same reviewed inputs. Update `src/factory/tasks.json`, the matching skills and `docs/FACTORY_HOWTOS.md` in the product first. Set the readiness scope there. Keep the final **Check** and **Stop** paragraphs precise enough for a caller to decide whether to proceed.
 - Keep the discovery links in the static HTML. Optional browser tools read the page locally. Never send a token, start a job, contact a device or change a filter from those tools. Keep discovery separate from the embedded console.

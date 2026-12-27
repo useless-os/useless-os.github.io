@@ -113,6 +113,7 @@ article p{color:var(--muted)}
 .setup-help a{text-decoration:none}
 .setup-help a:hover,.browse:hover{text-decoration:underline}
 @media(min-width:761px) and (max-width:1080px){.actions .button{font-size:clamp(14px,1.75vw,16px);padding-inline:10px}.actions .icon{width:17px}.actions{gap:10px}}
+@media(min-width:761px) and (max-width:840px){.skill-key{font-size:12.5px;gap:6px 12px}}
 @media(max-width:760px){.skill-key{font-size:13px}.setup-help{gap:12px 22px}}
 .inline{gap:10px;width:fit-content;font-weight:700;line-height:1.3}
 .prompt{background:var(--paper);padding:clamp(24px,2.75vw,38px);border:2px solid var(--ink);border-radius:17px;box-shadow:5px 6px var(--ink);min-width:0}
@@ -570,8 +571,18 @@ code{font-family:var(--mono);font-size:.91em}
 }
 
 /* The same field book marks the how-to directory and its homepage entry. */
-.skill-key a,.workflow-notes h3 a{color:#993c09;text-decoration:none;font-weight:700}
-.skill-key a:hover,.workflow-notes h3 a:hover{text-decoration:underline}
+.hero .agent-view{background:#d0f5d5;box-shadow:3px 4px var(--ink)}
+.hero .agent-view:hover{background:#aceaaf;box-shadow:4px 5px var(--ink)}
+.hero .agent-view:active{box-shadow:none}
+.agent-face{width:1.55em;height:1.45em;flex:none;transform:rotate(-7deg)}
+.agent-view:is(:hover,:focus-visible) .agent-face{transform:rotate(7deg)}
+@media(prefers-reduced-motion:no-preference){.agent-face{transition:transform .18s}}
+.hero-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;font-size:15px;margin-top:3px}
+.hero-shortcuts a{display:inline-flex;align-items:center;min-height:44px;gap:5px}
+.hero-shortcuts .icon{width:1.1em;height:1.1em}
+.hero-shortcuts a,.workflow-notes h3 a{color:#993c09;text-decoration:none;font-weight:700}
+.hero-shortcuts a:hover,.workflow-notes h3 a:hover{text-decoration:underline}
+@media(max-width:450px){.hero-shortcuts{font-size:clamp(13px,3.6vw,15px);gap:0 16px}}
 .more-links{display:flex;justify-content:space-around;flex-wrap:wrap;gap:18px 28px;margin-top:38px;padding:27px 0 0;border-top:1px solid var(--line)}
 .more-links a[href]{display:inline-block}
 .field-call{display:grid;grid-template-columns:18% minmax(0,1fr) auto;align-items:center;gap:26px 4%;padding:34px 0 28px;border-bottom:1px solid var(--line)}

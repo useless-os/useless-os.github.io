@@ -45,6 +45,14 @@ test('an agent can start from HTML or llms.txt without running JavaScript',()=>{
   assert.equal(directory.device.discovery,'GET /a2c/tools');
   assert.equal(directory.first_job_url,tasks['first-run'].task_url);
   const start = read(directory.start_url);
+  const homepage=html('/');
+  const hero=homepage.window.document.querySelector('.hero');
+  const showcase=hero.querySelector('.actions a[href="agents/"]');
+  assert.equal(showcase.href,directory.handoff_url);
+  assert.equal(showcase.textContent.trim(),'See agent view');
+  assert.equal(hero.querySelector('a[href="#demo"]').hash,'#demo');
+  assert.equal(hero.querySelector('a[href="how-to/"]').href,site+'how-to/');
+  homepage.window.close();
   assert.ok(read('/').includes('href="agents/start.md"'));
   assert.ok(list.includes('('+directory.start_url+')'));
   assert.match(start,/Do your thing/);

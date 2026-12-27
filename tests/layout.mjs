@@ -149,6 +149,12 @@ try {
         assert.ok(await fits(),'Starter task overflows at ' + width);
         if (id === 'pair-task') await capture('#start','start');
       }
+      const agentView = page.getByRole('link',{name:'See agent view',exact:true});
+      assert.ok(await agentView.evaluate(link=>link.offsetHeight>=44),'Agent link too small at '+width);
+      await agentView.click();
+      await page.locator('#request').waitFor();
+      assert.equal(new URL(page.url()).pathname,'/agents/');
+      await page.goBack();
       await page.locator('.pitch a[href="skills/"]').click();
       await page.locator('#flow').waitFor();
       await page.goto('http://127.0.0.1:8080/');
