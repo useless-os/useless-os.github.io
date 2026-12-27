@@ -67,6 +67,8 @@ Keep the field book illustration, paper background, warm accent and high-contras
 
 Keep **How-tos** in the primary menu at phone and desktop widths. Put the field book directly below the introduction. Show a first job, a project repair and an isolation check as separate links. Link to the full directory and its machine-readable index. Reserve secondary navigation for background and project links.
 
+Group the other shortcuts in related pairs on a shared paper panel. Give each link a small ink drawing, a clear label and a chevron. The whole row should respond to touch and show a visible keyboard focus ring. Keep each target at least 44 pixels tall and check the longest label at 320 pixels wide.
+
 Use [isolation](https://useless-os.github.io/isolation/) to show the boundary a caller requests, the selected backend and its limits. Keep the request identical from readiness to execution. Label illustrative commands as examples. A registered runtime does not prove a guest booted.
 
 Use [validation](https://useless-os.github.io/validation/) for the test scope, environment, UTC date and evidence. Pull status labels, counts and links from the product tables. Show partial trials clearly. Avoid progress percentages across unrelated checks. Keep all routes and results readable with scripts disabled. Follow the [refresh procedure](README.md#refresh-validation-results-and-isolation-guidance) after changes.

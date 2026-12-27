@@ -47,7 +47,7 @@ try {
           dog.bottom <= area.bottom + 2 && getComputedStyle(img).objectFit === 'contain';
       }), 'Incomplete dog at ' + width);
       const probes = width === 1440 ?
-        [366,375,396,476,551,620,621,760,761,901,981,1051,1081,1131,1221,1261,1366,width] : [width];
+        [366,375,396,476,500,501,551,620,621,760,761,901,970,971,981,1050,1051,1150,1151,1081,1131,1221,1261,1366,width] : [width];
       for (const probe of probes) {
         if (probes.length > 1) await page.setViewportSize({width:probe,height:940});
         assert.ok(await page.locator('.pitch .button').evaluateAll(
@@ -62,10 +62,23 @@ try {
             (nav.right <= repo.left || nav.top >= repo.bottom);
         }), 'Header links exceed their container at ' + probe);
         assert.ok(await fits(), 'Homepage overflows at ' + probe);
+        assert.ok(await page.locator('.field-links a').evaluateAll(links =>
+          links.length === 8 && links.every(link => {
+            const label = document.createRange();
+            label.selectNodeContents(link.lastChild);
+            return link.offsetHeight >= 44 && link.querySelector('svg').getBBox().width > 0 &&
+              label.getClientRects().length === 1 && link.scrollWidth <= link.clientWidth;
+          })), 'Missing illustration, wrapped label or small guide target at ' + probe);
       }
       await capture('.head','navigation');
       assert.ok(await page.locator('.topbar a[href="how-to/"]').isVisible());
       await capture('.field-call','tasks');
+      const shortcuts = page.locator('.field-links a');
+      await shortcuts.first().focus();
+      await page.keyboard.press('Tab');
+      assert.ok(await shortcuts.nth(1).evaluate(link =>
+        link.matches(':focus-visible') && getComputedStyle(link).outlineStyle !== 'none'));
+      await shortcuts.nth(1).blur();
       await page.locator('.menu a[href="#demo"]').hover();
       await pawFollows('#demo');
       await capture('.head','nav-hover');

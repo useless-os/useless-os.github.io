@@ -30,6 +30,22 @@ function mount(t, example) {
   };
 }
 
+test('homepage groups the eight secondary guides into accessible pairs', t => {
+  const find = mount(t);
+  const nav = find('#how-tos nav[aria-label="More factory guides"]');
+  const pairs = Array.from(nav.children, group => Array.from(group.querySelectorAll('a'), link => {
+    assert.ok(link.textContent.trim());
+    assert.ok(link.querySelector('svg[aria-hidden="true"]'));
+    return link.getAttribute('href');
+  }));
+  assert.deepEqual(pairs, [
+    ['how-to/program/', 'how-to/model/'],
+    ['how-to/service/', 'how-to/maintenance/'],
+    ['how-to/metrics/', 'how-to/observability/'],
+    ['isolation/', 'validation/']
+  ]);
+});
+
 test('public page points to a real source checkout and a sandboxed preview', t => {
   const find = mount(t);
   assert.match(find('main').textContent, /agent-native/i);
