@@ -96,3 +96,9 @@ git diff -- .github/workflows/pages.yml
 The [project license](LICENSE) applies to the site and dog artwork. [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) is bundled under the [SIL Open Font License](public/assets/OFL.txt).
 
 The Apple, Debian, Docker, Linux and Raspberry Pi marks in `public/assets/platforms` come from [Simple Icons 14.15.0](https://github.com/simple-icons/simple-icons/tree/14.15.0/icons). These marks identify the systems described here. They belong to their respective owners. See [Simple Icons’ usage guidance](https://github.com/simple-icons/simple-icons/blob/14.15.0/DISCLAIMER.md).
+
+## Private verification in both views
+
+Open `/#verification` for the scripted refund example. The [agent brief](https://useless-os.github.io/agents/?goal=check-fix&mode=check#brief) carries the same goal. The read-only choice must stop after readiness. The website never submits a check.
+
+Edit `agents/verification.mjs` to update both panels, the picker option, the public JSON and the Markdown handoff. Keep the `build` preflight target and three-field reference aligned with the reviewed client. The operator and offline links describe separate responsibilities. When the product promotes verification to its own task, review the target, discovery schema and old links together. Keep compatibility for `goal=check-fix` and `mode=check`. Run the site and layout checks before publishing.

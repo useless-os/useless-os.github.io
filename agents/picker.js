@@ -24,7 +24,8 @@
     const goal = choice.dataset.goal;
     const task = choice.dataset.target || choice.value;
     const base = task ? '../how-to/' + task + '/' : '../how-to/';
-    const json = goal ? 'sandbox.json' : task ? base+'task.json' : base+'tasks.json';
+    const proof = goal==='check-fix';
+    const json = proof ? 'verification.json' : goal ? 'sandbox.json' : task ? base+'task.json' : base+'tasks.json';
     const check = choices.querySelector('input:checked').value === 'check';
     find('#sample-choice').hidden = goal!=='run-code';
     if (goal!=='run-code') example.value = '';
@@ -33,17 +34,23 @@
     if (example.value) context.set('example',example.value);
     if (check) context.set('mode','check');
     const query = context.size ? '?'+context.toString() : '';
-    const human = task ? base : location.hash==='#sandbox' ? '../' : section;
+    const human = proof ? '../' : task ? base : location.hash==='#sandbox' ? '../' : section;
     const demo = !task && (location.hash==='#monitoring' || origin==='demo');
-    find('.human-view').href = human+query+(demo?'#demo':!task && location.hash==='#sandbox' ? '#factory-request' : '');
+    find('.human-view').href = human+query+(proof?'#verification':demo?'#demo':!task && location.hash==='#sandbox' ? '#factory-request' : '');
     for (const link of document.querySelectorAll('[data-monitor]')) {
       link.href='?'+link.dataset.monitor+(check?'&mode=check':'')+'#brief';
     }
-    find('#guide').href = base+query;
+    for (const link of document.querySelectorAll('[data-proof]')) {
+      const dest = new URL(link.href);
+      if (check || link.hasAttribute('data-readiness')) dest.searchParams.set('mode','check');
+      else dest.searchParams.delete('mode');
+      link.href = dest.href;
+    }
+    find('#guide').href = proof ? '../'+query+'#verification' : base+query;
     find('#guide').textContent = task ? 'Open guide' : 'All guides';
     find('#json').href = json;
-    find('#json').textContent = goal ? 'Sandbox JSON' : task ? 'Task JSON' : 'Task index';
-    find('#md').href = goal ? 'sandbox.md' : task ? base+'index.md' : 'start.md';
+    find('#json').textContent = proof ? 'Verification JSON' : goal ? 'Sandbox JSON' : task ? 'Task JSON' : 'Task index';
+    find('#md').href = proof ? 'verification.md' : goal ? 'sandbox.md' : task ? base+'index.md' : 'start.md';
 
     const spec = JSON.parse(choice.dataset.spec || 'null') || {
       url:new URL('start.md',canonical).href,inputs:'The result you want, the intended target and how to verify success.'

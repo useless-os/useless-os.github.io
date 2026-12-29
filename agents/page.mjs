@@ -1,3 +1,4 @@
+import {verification,verificationPanel} from './verification.mjs';
 import {walkthrough} from './monitoring.mjs';
 import {readFileSync} from 'node:fs';
 import {siteHeader,siteFooter} from '../navigation.mjs';
@@ -7,7 +8,7 @@ import {site,onboarding,scopeHint} from './catalog.mjs';
 
 export function buildHandoff({write,tasks,escape,styles,inline,navigation,repo,monitor}) {
   const file = path => readFileSync(path,'utf8');
-  const css = styles + file('how-to/style.css') + file('agents/style.css') + file('agents/monitoring.css');
+  const css = styles + file('how-to/style.css') + file('agents/style.css') + file('agents/monitoring.css') + file('agents/verification.css');
   const spec = (id,goal) => escape(JSON.stringify(briefSpec(id,tasks[id],scopeHint(tasks[id].onboard_scope),goal,goals[goal])));
   const choices = Object.entries(tasks).map(([slug,task])=>
     `<option value="${slug}" data-task-id="${slug}" data-spec="${spec(slug)}" data-inputs="${escape(task.inputs)}" data-topics="${escape([task.client,task.device,sandboxTopics(slug),...task.actions].join(' '))}">${escape(task.title)}</option>`).join('');
@@ -25,6 +26,7 @@ export function buildHandoff({write,tasks,escape,styles,inline,navigation,repo,m
     ['book','Markdown guide list','../llms.txt','Read one guide at a time, without the page layout.'],
     ['rocket','Task index','../how-to/tasks.json','Match inputs, skills and actions across all guides.'],
     ['toolbox','Skill catalog','../skills/index.json','Find the client or resident skill for the job.'],
+    ['lens','Private verification','verification.json','Check a proposed fix and inspect the verdict.'],
     ['chip','Documentation','../docs/index.json','Find setup instructions and API references.'],
     ['lens','Validation results','../validation/checks.json','Separate local results from pending field trials.']
   ];
@@ -56,6 +58,7 @@ ${siteHeader('../','agents/')}
     </ol>
     <blockquote class="goal-sample">“Use Useless OS to run my approved project’s tests and report failures. Don’t install it.”</blockquote>
     <div class="task-links"><a class="button" href="start.md" type="text/markdown">Agent instructions <span>→</span></a><a href="index.json" type="application/json">Directory · JSON</a></div>
+    <a data-proof href="?goal=check-fix#verification">Check a proposed fix →</a>
     <a class="sandbox-jump" href="#sandbox"><svg aria-hidden="true" viewBox="0 0 44 40"><use href="../assets/menu.svg#terminal"/></svg>Browse sandbox tasks <span aria-hidden="true">↓</span></a>
   </div>
   <section id="brief" class="dispatch" aria-labelledby="brief-heading">
@@ -70,7 +73,7 @@ ${siteHeader('../','agents/')}
       </div>
       <div id="paired" hidden>
         <div class="choices">
-          <label for="task">Task<select id="task"><option value="">Use my current goal</option><optgroup label="Sandbox tasks">${options}</optgroup><optgroup label="All guides">${choices}</optgroup></select></label>
+          <label for="task">Task<select id="task"><option value="">Use my current goal</option><optgroup label="Private verification"><option value="goal-check-fix" data-goal="check-fix" data-target="build" data-spec="${escape(JSON.stringify(verification))}">${verification.title}</option></optgroup><optgroup label="Sandbox tasks">${options}</optgroup><optgroup label="All guides">${choices}</optgroup></select></label>
           <label id="sample-choice" hidden for="example">Code<select id="example"><option value="">Use my supplied code</option>${samples}</select></label>
           <p class="needs"><strong>Required inputs</strong> <span id="inputs"></span></p>
           <fieldset><legend>Scope of work</legend>
@@ -104,6 +107,7 @@ Use my existing profile or ask for the verified device address. Request pairing 
     </div>
   </section>
 </section>
+${verificationPanel(escape,true)}
 ${walkthrough(monitor,true)}
 <section class="report" id="sample-report" aria-labelledby="report-title">
   <div><div class="eyebrow"><i class="marker"></i>Sample final report</div>

@@ -1,3 +1,4 @@
+import {verificationPanel,writeVerification} from './agents/verification.mjs';
 import {monitoring,previewGauges,walkthrough} from './agents/monitoring.mjs';
 import {buildDirectory, discovery} from './agents/catalog.mjs';
 import {sandboxExample} from './agents/sandbox.mjs';
@@ -143,7 +144,7 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 const [reset, homepage] = readFileSync('public/style.css', 'utf8').split('/* navigation */');
 assert(reset && homepage, 'Keep the shared navigation after the site reset');
 const sharedStyles = reset + readFileSync('navigation.css','utf8');
-const styles = sharedStyles + homepage + readFileSync('agents/monitoring.css','utf8');
+const styles = sharedStyles + homepage + readFileSync('agents/monitoring.css','utf8') + readFileSync('agents/verification.css','utf8');
 write('style.css', styles);
 // The edited conversation is a static article. Only its public source links
 // and bundled stylesheet are resolved at build time.
@@ -163,6 +164,7 @@ const catalog = buildSkills({source, client, repo, read, write, escape, inline, 
 const sample = sandboxExample(escape);
 const monitor = monitoring(howTos.index);
 let home = withNavigation(readFileSync('public/index.html', 'utf8'), '', '')
+  .replace('@@verification@@', () => verificationPanel(escape))
   .replace('@@monitoring@@', () => walkthrough(monitor))
   .replace('@@languageRadios@@', () => sample.radios)
   .replace('@@residentSource@@', () => sample.resident)
@@ -245,6 +247,9 @@ assert(current('src/factory/jobs/metrics.rs').includes('useless_factory_') &&
   current('src/web.rs').includes('/a2c/metrics'), 'Review metric extraction and access controls');
 const extras = [...howTos.links];
 const aliases = {
+  'PR_VERIFICATION.md':'verification check-fix pull request PR independent test private cases receipt verify_check factory.discover factory.onboard factory.submit factory.status recovery rollout review',
+  'PR_TRIAL.md':'blinded replay synthetic historical reviewer evidence false alerts trial',
+  'VERIFIER_HOST.md':'privacy isolated runtime capacity headroom restore edge device verifier',
   'ISOLATION.md': 'microVM Firecracker Kata microkernel sandbox gateway routing container factory.onboard',
   'VALIDATION.md': 'validation tracker results live hardware physical Raspberry Pi conformance',
   'FACTORY_APPLICATIONS.md': 'applications requirements planning environment program lifecycle simulation cost cancellation dependency storage database SQLite PostgreSQL MySQL private profile transfer export restore drills specialist selection',
@@ -309,6 +314,7 @@ ${app}
 // Check every generated page including metadata, copied text and hidden search entries.
 const pages = [...written.filter(path=>path.endsWith('index.html') && !path.startsWith('console/')), 'agents/index.html'];
 buildDirectory({write,current,tasks:howTos.index,skills:catalog.entries,docs:references,pages});
+writeVerification({write,current});
 write('agents/monitoring.json',JSON.stringify(monitor,null,2)+'\n');
 buildHandoff({write,tasks:howTos.index,escape,styles:sharedStyles,inline,navigation,repo,monitor});
 for (const path of written) {

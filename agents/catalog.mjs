@@ -139,6 +139,8 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
       pending:'Reconnect to the original operation. Never infer completion from submission.',
       complete:'Report the result, evidence, cleanup and remaining limitations. Redact private inputs.'
     },
+    verification_url:site+'agents/verification.json', verification_guide_url:site+'agents/verification.md',
+    verification_goal:{id:'check-fix',target:'build',title:'Check a proposed fix'},
     monitoring_url:site+'agents/monitoring.json',
     task_index_url:site+'how-to/tasks.json', task_schema_url:schema,
     setup_skill_url:site+'SKILL.md', skills_url:site+'skills/index.json', docs_url:site+'docs/index.json',
@@ -155,7 +157,11 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
   };
   sandboxDirectory({site,tasks,current,boundary,write});
   emit('agents/index.json',directory);
-  emit('agents/start.md',current('docs/AGENT_HANDOFF.md'));
+  const start = current('docs/AGENT_HANDOFF.md');
+  const note = 'For `goal=check-fix`, follow [private verification]('+directory.verification_guide_url+'). '+
+    'Use only the approved reference on the trusted device. With `mode=check`, report readiness and stop before submitting.';
+  emit('agents/start.md',start.includes(directory.verification_guide_url) ? start :
+    start.replace('## Choose a route',note+'\n\n## Choose a route'));
   emit('agents/task.schema.json',readFileSync('agents/task.schema.json','utf8'));
   emit('skills/index.json',skills);
   emit('docs/index.json',docs);
@@ -173,6 +179,8 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
       ['Task JSON Schema',schema],
       ['Client and resident skills',directory.skills_url],
       ['Documentation catalog',directory.docs_url],
+      ['Check an approved fix with private cases',directory.verification_url],
+      ['Private verification and operator guides',directory.verification_guide_url],
       ['Read-only console examples and monitoring checks',directory.monitoring_url],
       ['Validation results and pending trials',directory.validation_url],
       ['Pairing and setup',directory.device.setup_url],

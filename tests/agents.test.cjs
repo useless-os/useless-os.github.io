@@ -153,8 +153,8 @@ test('handoff picker distinguishes a goal from an access check and changes every
   dom.window.eval(doc.querySelector('script').textContent);
   const picker=doc.querySelector('#task');
   assert.equal(picker.querySelectorAll('[data-task-id]').length,Object.keys(tasks).length);
-  assert.equal(picker.querySelectorAll('[data-goal]').length,directory.sandbox_goals.length);
-  assert.equal(picker.options.length,Object.keys(tasks).length+directory.sandbox_goals.length+1);
+  assert.equal(picker.querySelectorAll('[data-goal]').length,directory.sandbox_goals.length+1);
+  assert.equal(picker.options.length,Object.keys(tasks).length+directory.sandbox_goals.length+2);
   const copy=async()=>{
     doc.querySelector('[data-copy]').click();
     await new Promise(resolve=>setImmediate(resolve));
@@ -187,6 +187,35 @@ test('handoff picker distinguishes a goal from an access check and changes every
     assert.doesNotMatch(copied,/Complete the authorized work/);
     assert.ok(copied.includes(row.title) && copied.includes(row.task_url));
     assert.match(copied,/without submitting work/);
+  }
+});
+
+test('private verification keeps the selected caller task and the check-only boundary across views',()=>{
+  const proof=json(directory.verification_url);
+  assert.equal(proof.goal,directory.verification_goal.id);
+  assert.equal(proof.preflight.target,'build');
+  assert.equal(proof.preflight.read_only,true);
+  assert.equal(proof.resume.resubmit,false);
+  assert.deepEqual(Object.keys(JSON.parse(proof.submit.text)).sort(),['isolation','verification','version']);
+  assert.ok(read(directory.verification_guide_url).includes(proof.briefs.check));
+  assert.ok(read(directory.start_url).includes(directory.verification_guide_url));
+  for (const mode of ['check','run']) {
+    const query='?goal=check-fix'+(mode==='check'?'&mode=check':'');
+    const human=html('/'+query+'#verification');
+    const agent=html('/agents/'+query+'#brief');
+    try {
+      for (const dom of [human,agent]) {
+        const doc=dom.window.document;
+        dom.window.eval(doc.querySelector('script').textContent);
+        assert.equal(doc.querySelector('#verification-brief').textContent,proof.briefs.check);
+      }
+      const doc=agent.window.document;
+      assert.equal(doc.querySelector('#request').textContent,proof.briefs[mode]);
+      assert.equal(doc.querySelector('#json').href,proof.url);
+      assert.equal(doc.querySelector('#md').href,proof.markdown_url);
+      assert.equal(doc.querySelector('.human-view').href,site+query+'#verification');
+      assert.equal(human.window.document.querySelector('.agent-view').href,site+'agents/'+query+'#verification');
+    } finally { human.window.close(); agent.window.close(); }
   }
 });
 
