@@ -221,7 +221,9 @@ test('guide index is searchable and resets to six starting points', t => {
     return Array.from(index.querySelectorAll('a:not([hidden])'), a => a.href);
   };
   assert.ok(index.children.length >= 27);
-  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/') || guide.href.startsWith(app+'how-to/') || ['/isolation/','/validation/'].includes(guide.pathname));
+  for (const guide of index.querySelectorAll('a')) assert.ok(guide.href.includes('/blob/main/docs/') || guide.href.startsWith(app+'how-to/') || ['/isolation/','/validation/'].includes(guide.pathname) || guide.href===app+'#verification');
+  assert.ok(search('private verification').includes(app+'#verification'));
+  assert.ok(find('#verification #verification-brief').textContent.includes('without submitting work'));
   assert.ok(search('validation tracker').includes(app+'validation/'));
   assert.ok(search('firecracker').includes(app+'isolation/'));
   assert.ok(search('factory.resume').includes(app+'how-to/recovery/'));

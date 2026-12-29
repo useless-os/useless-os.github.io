@@ -26,7 +26,28 @@
       guide.querySelector('.snippet pre code').textContent = brief.text;
     }
   }
-  if (checkOnly) for (const link of document.querySelectorAll('[data-monitor]')) {
+  const proof = document.getElementById('verification');
+  if (proof && view && location.hash==='#verification') {
+    view.href = 'agents/?goal=check-fix'+(checkOnly?'&mode=check':'')+'#verification';
+  }
+  const copy = proof?.querySelector('[data-proof-copy]');
+  if (copy) {
+    copy.hidden = false;
+    const code = proof.querySelector('#verification-brief');
+    let timer;
+    copy.addEventListener('click',async()=>{
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.textContent = 'Copied ✓';
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        copy.textContent = 'Selected · copy manually';
+      }
+      timer = setTimeout(()=>{copy.textContent='Copy request';},3000);
+    });
+  }
+  if (checkOnly) for (const link of document.querySelectorAll('[data-monitor],[data-proof]')) {
     const target = new URL(link.href);
     target.searchParams.set('mode','check');
     link.href = target.href;
@@ -41,7 +62,7 @@
   const page = menu.querySelector('a[aria-current]');
   const sandbox = document.querySelector('#factory-request');
   const sandboxStart = document.getElementById('openshell') || sandbox;
-  let active;
+  let active, wasProof;
   let hover;
   let scheduled = false;
 
@@ -58,15 +79,18 @@
       const end = item.link.hash === '#deploy' ? document.getElementById('continuity')?.getBoundingClientRect() : start;
       return start.top <= line && (end || start).bottom > line;
     })?.link;
-    if (active !== current) {
+    const inProof = proof && proof.getBoundingClientRect().top<=line && proof.getBoundingClientRect().bottom>line;
+    if (active !== current || inProof !== wasProof) {
+      wasProof = inProof;
       active?.removeAttribute('aria-current');
       active = current;
       if (view && sandbox) {
         const demo = current?.hash==='#demo';
         const params = new URLSearchParams();
-        if (demo) params.set('from','demo');
+        if (inProof) params.set('goal','check-fix');
+        else if (demo) params.set('from','demo');
         if (checkOnly) params.set('mode','check');
-        view.href = 'agents/'+(params.size?'?'+params:'')+(demo?'#monitoring':inSandbox?'#sandbox':'');
+        view.href = 'agents/'+(params.size?'?'+params:'')+(inProof?'#verification':demo?'#monitoring':inSandbox?'#sandbox':'');
       }
       active?.setAttribute('aria-current', 'location');
     }

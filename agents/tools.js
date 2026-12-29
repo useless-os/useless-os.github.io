@@ -6,7 +6,7 @@
   if (typeof context?.registerTool !== 'function') return;
   const site = 'https://useless-os.github.io/';
   const handoff = {
-    directory_url:site+'agents/index.json', start_url:site+'agents/start.md', sandbox_url:site+'agents/sandbox.json',
+    directory_url:site+'agents/index.json', start_url:site+'agents/start.md', sandbox_url:site+'agents/sandbox.json', verification_url:site+'agents/verification.json',
     get selection() {
       const picker = document.querySelector('#task');
       if (!picker) return undefined;
@@ -58,6 +58,11 @@
     const guide = site+'how-to/'+task+'/';
     entries.push([[task,title,node.dataset.inputs,node.dataset.topics,node.dataset.search].join(' '),
       {task,title,guide,task_url:guide+'task.json',markdown_url:guide+'index.md'}]);
+  }
+  if (document.getElementById('verification')) {
+    entries.push(['check-fix build private verification pull request check a proposed fix factory.onboard factory.submit factory.status receipt headroom',
+      {task:'build',goal:'check-fix',title:'Check a proposed fix',guide:site+'#verification',
+        task_url:handoff.verification_url,markdown_url:site+'agents/verification.md'}]);
   }
   search('search_useless_os_tasks','Find Useless OS how-tos by goal, skill or action. Returns up to ten guides and their JSON and Markdown links. Does not run work.',entries);
   search('search_useless_os_skills','Find public Useless OS client and resident skill sources by keyword. Discovery grants no authority.',
