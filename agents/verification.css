@@ -23,3 +23,9 @@
 .proof-text{max-width:80ch;padding-bottom:24px}
 .proof :is(button,a,summary):hover{text-decoration:underline}
 @media(max-width:800px){.proof-pair,.proof-grid{grid-template-columns:1fr}.proof aside{transform:none}.proof .proof-links{gap:4px 16px}.proof caption{font-size:18px}}
+.proof-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-block:24px}
+.proof-routes h3{margin-bottom:8px}
+.proof-routes a{display:flex;align-items:center;min-height:44px;padding-block:8px;border-top:1px solid var(--line);font-size:16px;line-height:1.4;color:var(--ink);text-decoration:none}
+.proof-tasks{padding-bottom:6px}
+.proof-tasks p a{color:var(--ink)}
+@media(max-width:800px){.proof-routes{grid-template-columns:1fr}}

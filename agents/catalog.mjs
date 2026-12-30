@@ -33,7 +33,17 @@ function preflight(task, scope) {
     properties.session={type:'boolean'};
   }
   if(task==='build') properties.test_only={type:'boolean'};
-  if (scope === 'program') {
+  if (scope === 'workflow') {
+    delete properties.isolation;
+    properties.ref = {type:'string',maxLength:48,pattern:'^[a-z0-9]+(-[a-z0-9]+)*$'};
+    required.push('ref');
+  } else if (scope === 'verification') {
+    const reference = {type:'string',maxLength:48,pattern:'^[a-z0-9]([a-z0-9-]*[a-z0-9])?$'};
+    properties.verification = properties.version = reference;
+    properties.isolation.enum = ['container','gvisor','microvm'];
+    properties.headroom = {const:true};
+    required.push('verification','version','isolation');
+  } else if (scope === 'program') {
     properties.program = name;
     required.push('program','isolation');
   } else if (scope === 'pipeline' || scope === 'incident') {
@@ -58,7 +68,7 @@ export function taskFiles(guides, repo, source, write) {
     const page = site+root;
     const modes = goalsFor(url);
     const entry = index[url] = {
-      ...task, ...(modes.length ? {sandbox_url:site+'agents/sandbox.json',sandbox_goals:modes} : {}), guide:page, task_url:page+'task.json', markdown_url:page+'index.md',
+      ...task, ...(guide.workflow ? {workflow:guide.workflow} : {}), ...(modes.length ? {sandbox_url:site+'agents/sandbox.json',sandbox_goals:modes} : {}), guide:page, task_url:page+'task.json', markdown_url:page+'index.md',
       client_skill_url:main+'skills/'+task.client+'/SKILL.md',
       device_skill_url:main+'trusted/skills/'+task.device+'/SKILL.md'
     };
@@ -94,8 +104,8 @@ export function taskFiles(guides, repo, source, write) {
       ...(modes.length ? ['[Sandbox goals and example inputs]('+entry.sandbox_url+') · [Sandbox instructions]('+site+'agents/sandbox.md)'] : []),
       'Client skill ['+task.client+']('+entry.client_skill_url+'). Resident skill ['+task.device+']('+entry.device_skill_url+').',
       task.inputs+' Required actions include '+task.actions.join(', ')+'.',
-      task.instruction,
-      'Check factory.onboard for `'+url+'` on the enrolled device. '+scopeHint(task.onboard_scope)+' Require ready=true and no blockers. Run examples only from a reviewed checkout with the intended caller.',
+      ...(guide.workflow ? [] : [task.instruction]),
+      'Check factory.onboard for `'+url+'` on the enrolled device. '+scopeHint(task.onboard_scope)+(task.onboard_scope==='workflow' ? '' : ' Require ready=true and no blockers.')+' Run examples only from a reviewed checkout with the intended caller.',
       body
     ];
     write(root+'index.md',setup.join('\n\n')+'\n');
@@ -105,6 +115,8 @@ export function taskFiles(guides, repo, source, write) {
 
 export function scopeHint(scope) {
   return {
+    verification:'Use the approved ID and version. Require factory.discover to list private-check and the exact approved isolation in verification.isolations. Add headroom=true only for a container readiness check with an approved profile.',
+    workflow:'Send only the approved ref as JSON text. Confirm factory.discover lists this workflow for the current caller. Require the same ref, the appropriate role, ready=true, no blockers and submitted=false.',
     program:'Supply the approved program and its exact isolation.',
     caller:'Check with the intended caller and omit isolation overrides.',
     incident:'Supply the approved pipeline, event and requested isolation.',
@@ -140,7 +152,10 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
       complete:'Report the result, evidence, cleanup and remaining limitations. Redact private inputs.'
     },
     verification_url:site+'agents/verification.json', verification_guide_url:site+'agents/verification.md',
-    verification_goal:{id:'check-fix',target:'build',title:'Check a proposed fix'},
+    verification_goal:{id:'check-fix',target:'private-check',title:'Check a proposed fix'},
+    workflows:Object.entries(tasks).filter(([,t])=>t.workflow).map(([task,t])=>({
+      task,task_url:t.task_url,read_only:t.workflow.read_only,reads:t.workflow.reads,writes:t.workflow.writes
+    })),
     monitoring_url:site+'agents/monitoring.json',
     task_index_url:site+'how-to/tasks.json', task_schema_url:schema,
     setup_skill_url:site+'SKILL.md', skills_url:site+'skills/index.json', docs_url:site+'docs/index.json',
@@ -150,14 +165,20 @@ export function buildDirectory({write, current, tasks, skills, docs, pages}) {
       setup_url:main+'docs/AGENT_SETUP.md', api_url:main+'docs/DEBIAN_AGENT_API.md',
       client_url:main+'examples/factory/submit.py',
       discovery:'GET /a2c/tools', transport:'POST /a2c', resident:['factory.discover','skill.read'],
-      preflight:'Read the selected task. Use factory.onboard with the same caller and requested isolation. Require ready=true and no blockers.',
+      preflight:'Read the selected task. Use factory.onboard as the same caller. Workflow checks take only ref. Preserve isolation for tasks that require it. Require ready=true and no blockers.',
       completion:'Keep the original job or operation name. Check factory.status or factory.progress as appropriate. Pending, timeout and unknown results require inspection. Never resubmit blindly.'
     },
     tasks:Object.entries(tasks).map(([task,t])=>({task,title:t.title,task_url:t.task_url}))
   };
   sandboxDirectory({site,tasks,current,boundary,write});
   emit('agents/index.json',directory);
-  const start = current('docs/AGENT_HANDOFF.md');
+  const start = current('docs/AGENT_HANDOFF.md')
+    .replace(/\]\(FACTORY_HOWTOS\.md#([a-z0-9-]+)\)/g, (_,slug)=>{
+      const guide=Object.values(tasks).find(t=>t.title.toLowerCase().replaceAll(' ','-')===slug);
+      assert(guide,slug);
+      return ']('+guide.markdown_url+')';
+    })
+    .replace('](FACTORY_CONTINUITY.md#',']('+new URL('FACTORY_CONTINUITY.md',setup).href+'#');
   const note = 'For `goal=check-fix`, follow [private verification]('+directory.verification_guide_url+'). '+
     'Use only the approved reference on the trusted device. With `mode=check`, report readiness and stop before submitting.';
   emit('agents/start.md',start.includes(directory.verification_guide_url) ? start :

@@ -1,3 +1,4 @@
+import {nativeRoutes,nativeChapter} from './native.mjs';
 import {briefFor,briefSpec} from '../agents/brief.mjs';
 import {goals,examples,sandboxTopics} from '../agents/sandbox.mjs';
 import {taskFiles, scopeHint} from '../agents/catalog.mjs';
@@ -36,7 +37,8 @@ const routes = [
   ['application', 'Create an application from a requirement', 'Run', 'idea', 'factory.objective', 'Requirement', 'Tested project'],
   ['planning', 'Preview and cancel an objective', 'Automate', 'path', 'factory.negotiate', 'Constraints', 'Execution plan'],
   ['storage', 'Choose a service database', 'Automate', 'disk', 'factory.negotiate', 'Service', 'Database'],
-  ['transfer', 'Move a verified application', 'Automate', 'rocket', 'factory.artifacts', 'Signed package', 'Fresh checks']
+  ['transfer', 'Move a verified application', 'Automate', 'rocket', 'factory.artifacts', 'Signed package', 'Fresh checks'],
+  ...nativeRoutes
 ];
 const slug = title => title.toLowerCase().replaceAll(' ', '-');
 const number = n => String(n).padStart(2, '0');
@@ -54,10 +56,14 @@ export function buildHowTos({current, write, repo, escape, inline, styles, navig
   current('examples/verify_factory.rs');
   assert.deepEqual(Object.keys(tasks), routes.map(([url])=>url), 'Review the agent task index');
   const policies = ['trusted','image'].map(dir=>JSON.parse(current(dir+'/policy.json')).actions);
+  const dispatcher = current('src/factory/jobs/native.rs');
+  current('examples/factory/native.py');
   const guides = chapters.map((chapter,i) => {
-    const [heading,...steps] = chapter.trim().split(/^### /m);
-    const [title, intro] = heading.trim().split('\n\n');
     const [url, expected, category, icon, method, from, to] = routes[i];
+    const [heading,...originalSteps] = chapter.trim().split(/^### /m);
+    const [title, summary] = heading.trim().split('\n\n');
+    const {intro,steps,workflow} = ['workflow','verification'].includes(tasks[url].onboard_scope)
+      ? nativeChapter(chapter,tasks[url],url,dispatcher) : {intro:summary,steps:originalSteps};
     assert.equal(title, expected);
     const task = tasks[url];
     assert.equal(task.title,title);
@@ -73,10 +79,10 @@ export function buildHowTos({current, write, repo, escape, inline, styles, navig
     assert(!method.includes('.') || actions.includes('"' + method + '"'), method);
     for (const [, file] of chapter.matchAll(/\b((?:examples\/factory|scripts)\/[\w-]+\.(?:py|yaml))\b/g)) current(file);
     for (const [, action] of chapter.matchAll(/\b((?:factory|sandbox)\.[a-z]+)\b/g)) {
-      if (['factory.yaml','factory.issue','factory.events','factory.isolation','factory.role','factory.regression','factory.pool','factory.project','factory.release','factory.program','factory.scaffold','factory.health','factory.application','factory.provision','factory.maintenance'].includes(action)) continue;
+      if (['factory.yaml','factory.native','factory.issue','factory.events','factory.isolation','factory.role','factory.regression','factory.pool','factory.project','factory.release','factory.program','factory.scaffold','factory.health','factory.application','factory.provision','factory.maintenance'].includes(action)) continue;
       assert(actions.includes('"'+action+'"'), 'Unknown guide action ' + action);
     }
-    return {url, task, title, intro, i, steps, category, icon, method, from, to};
+    return {url, task, title, intro, i, steps, workflow, category, icon, method, from, to};
   });
   const topics = guide => [guide.url,guide.task.client,guide.task.device,...guide.task.actions,
     sandboxTopics(guide.url),guide.task.inputs,guide.task.instruction,guide.steps.join(' ').replace(/\x60{3}[\s\S]*?\x60{3}/g,'')].join(' ').replace(/\s+/g,' ');
@@ -116,7 +122,7 @@ export function buildHowTos({current, write, repo, escape, inline, styles, navig
       assert(!source.includes('\x60\x60\x60') && !source.includes('\n'),source);
       return `<p>${words(source)}</p>`;
     }
-    const heading = guide ? title.replace(/(a requirement|an objective|a service database|a verified application|an application template|a service backup|service targets|a stateful service|recover a program|factory metrics|a factory program|a release|before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
+    const heading = guide ? title.replace(/(a requirement|an objective|a service database|a verified application|an application template|a service backup|service targets|a stateful service|recover a program|factory metrics|a factory program|a release|before building|regression tests|across devices|a worker|first job|tested worker|a sandbox|a runtime|reviewer role|project offline|refund bug|a local model|a draft|a proposal|signed patch|interrupted job|across stages|isolation|privately|a private check|a private pull request|from an issue|a dependency fix|review eligibility|a blinded study|and costs|host evidence|a rollout|end to end|a verifier restore|device continuity|infrastructure plan)$/,'<em>$1.</em>') : 'What do you want<br>to <em>get done?</em>';
     const art = guide ? `<div class="sample-card">
       <div><span>Example</span><code>${guide.method}</code></div>
       <div class="drawing">${icon(base,guide.icon)}<svg class="trail" aria-hidden="true" viewBox="0 0 92 45"><path d="M3 29C9 6 56 3 49 24S21 22 40 14Q63 4 87 30m-2-16 2 16-17 2"/></svg><img src="${base}assets/test-box.svg" alt=""></div>

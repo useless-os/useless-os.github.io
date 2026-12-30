@@ -9,6 +9,16 @@
     "onboard_scope", "preflight", "instruction", "steps", "verify", "stop"
   ],
   "$defs": {
+    "request": {
+      "type": "object",
+      "required": ["action", "target", "text"],
+      "properties": {
+        "action": {"enum": ["factory.progress", "factory.objective"]},
+        "target": {"$ref": "#/$defs/slug"},
+        "text": {"$ref": "#/$defs/text"}
+      },
+      "additionalProperties": false
+    },
     "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
     "text": {"type": "string", "minLength": 1},
     "site": {"type": "string", "format": "uri", "pattern": "^https://useless-os\\.github\\.io/"},
@@ -36,7 +46,19 @@
     "steps": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/text"}},
     "verify": {"$ref": "#/$defs/text"},
     "stop": {"$ref": "#/$defs/text"},
-    "onboard_scope": {"enum": ["caller", "runtime", "program", "pipeline", "incident"]},
+    "onboard_scope": {"enum": ["caller", "runtime", "program", "pipeline", "incident", "verification", "workflow"]},
+    "workflow": {
+      "type": "object",
+      "required": ["reads", "writes", "read_only", "example"],
+      "properties": {
+        "reads": {"type": "array", "items": {"$ref": "#/$defs/slug"}, "minItems": 1, "uniqueItems": true},
+        "writes": {"type": "array", "items": {"$ref": "#/$defs/slug"}, "uniqueItems": true},
+        "read_only": {"type": "boolean"},
+        "example": {"$ref": "#/$defs/request"},
+        "resume": {"$ref": "#/$defs/request"}
+      },
+      "additionalProperties": false
+    },
     "preflight": {
       "type": "object",
       "required": ["tool", "target", "options_schema", "encoding", "require"],

@@ -164,7 +164,7 @@ const catalog = buildSkills({source, client, repo, read, write, escape, inline, 
 const sample = sandboxExample(escape);
 const monitor = monitoring(howTos.index);
 let home = withNavigation(readFileSync('public/index.html', 'utf8'), '', '')
-  .replace('@@verification@@', () => verificationPanel(escape))
+  .replace('@@verification@@', () => verificationPanel(escape,howTos.index))
   .replace('@@monitoring@@', () => walkthrough(monitor))
   .replace('@@languageRadios@@', () => sample.radios)
   .replace('@@residentSource@@', () => sample.resident)
@@ -314,7 +314,7 @@ ${app}
 // Check every generated page including metadata, copied text and hidden search entries.
 const pages = [...written.filter(path=>path.endsWith('index.html') && !path.startsWith('console/')), 'agents/index.html'];
 buildDirectory({write,current,tasks:howTos.index,skills:catalog.entries,docs:references,pages});
-writeVerification({write,current});
+writeVerification({write,current,tasks:howTos.index});
 write('agents/monitoring.json',JSON.stringify(monitor,null,2)+'\n');
 buildHandoff({write,tasks:howTos.index,escape,styles:sharedStyles,inline,navigation,repo,monitor});
 for (const path of written) {

@@ -37,7 +37,15 @@ export function briefFor(spec, check, sample = '') {
 
 export function briefSpec(id, task, scope, goal, variant) {
   const fields = variant || task;
+  let instruction = fields.instruction;
+  if (task.workflow) {
+    const {reads,writes,read_only} = task.workflow;
+    const read = 'Read with factory.progress ('+reads.join(', ')+').';
+    const write = read_only ? 'This workflow is read-only.' :
+      'Only authorized writes use factory.objective ('+writes.join(', ')+') with a fresh operation name. After a lost write reply use factory.progress with op resume under the same name.';
+    instruction = [instruction,read,write,'Send workflow, ref, op and any required input as JSON text. Stop on an uncertain result.'].join(' ');
+  }
   return {id, target:id, title:fields.title, inputs:fields.inputs, scope, goal, options:variant?.options,
     url:goal ? task.sandbox_url : task.task_url, client:task.client, device:task.device,
-    actions:goal ? [variant.action] : task.actions, instruction:fields.instruction, verify:fields.verify, stop:fields.stop};
+    actions:goal ? [variant.action] : task.actions, instruction, verify:fields.verify, stop:fields.stop};
 }

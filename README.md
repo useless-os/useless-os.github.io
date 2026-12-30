@@ -101,4 +101,10 @@ The Apple, Debian, Docker, Linux and Raspberry Pi marks in `public/assets/platfo
 
 Open `/#verification` for the scripted refund example. The [agent brief](https://useless-os.github.io/agents/?goal=check-fix&mode=check#brief) carries the same goal. The read-only choice must stop after readiness. The website never submits a check.
 
-Edit `agents/verification.mjs` to update both panels, the picker option, the public JSON and the Markdown handoff. Keep the `build` preflight target and three-field reference aligned with the reviewed client. The operator and offline links describe separate responsibilities. When the product promotes verification to its own task, review the target, discovery schema and old links together. Keep compatibility for `goal=check-fix` and `mode=check`. Run the site and layout checks before publishing.
+Edit `agents/verification.mjs` to update both panels, the picker option, the public JSON and the Markdown handoff. Use the `private-check` task for verification, with the `software-factory` client skill and `build-worker` device skill. Submit only the approved ID, version and isolation. An optional headroom check belongs to readiness. Use the original reference on reconnect. Keep compatibility for `goal=check-fix` and `mode=check`. Run the site and layout checks before publishing.
+
+## Workflow guides
+
+The [private check](https://useless-os.github.io/how-to/private-check/) and the workflow guides share the product task catalog and how-to chapters. The website adapts compact chapters into three steps in `how-to/native.mjs`. The build compares read and write operations with the product dispatcher. Replace sample operation names, references, revisions and digests privately before using an example. A check-only brief stops at readiness.
+
+Try [a private PR plan](https://useless-os.github.io/agents/?task=pr-check&mode=check#brief), [a recovery rehearsal](https://useless-os.github.io/how-to/recovery-rehearsal/) or [a read-only plan comparison](https://useless-os.github.io/how-to/infra-review/). Reporting uses a recording transport. Rehearsals and synthetic studies provide no live deployment or field evidence.

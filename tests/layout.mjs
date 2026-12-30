@@ -378,7 +378,8 @@ try {
       await search.fill('absent-action');
       await page.locator('.no-guides button').click();
       await page.locator('[data-filter="Inspect"]').click();
-      assert.equal(await page.locator('[data-category]:visible').count(),6);
+      assert.equal(await page.locator('[data-category]:visible').count(),11);
+      assert.ok(await page.locator('[href="infra-review/"]').isVisible());
       const destinations = await page.locator('[data-category]').evaluateAll(cards=>cards.map(c=>c.href));
       for (const url of destinations) {
         await page.goto(url);
@@ -403,6 +404,17 @@ try {
           await capture('#step-1','howto-body');
         }
       }
+      await page.goto('http://127.0.0.1:8080/#verification');
+      await page.locator('.proof-tasks summary').click();
+      assert.ok(await fits(),'Workflow links overflow at '+width);
+      await page.locator('.proof-primary').click();
+      assert.match(await page.locator('#request').innerText(),/private-check.*without submitting work/s);
+      await page.locator('.proof-tasks summary').click();
+      await page.locator('[data-workflow="pr-check"]').click();
+      assert.match(await page.locator('#request').innerText(),/pr-check.*without submitting work/s);
+      await page.locator('.human-view').click();
+      assert.match(page.url(),/how-to\/pr-check\/\?mode=check/);
+      assert.match(await page.locator('.agent-brief pre').innerText(),/without submitting work/);
       assert.deepEqual(errors, []);
       console.log('Passed', width, 'px');
     } catch (error) {

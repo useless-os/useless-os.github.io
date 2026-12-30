@@ -96,7 +96,8 @@ test('task JSON, Markdown, skill metadata and rendered checks agree for every gu
     assert.equal(gate.target,task);
     assert.equal(gate.require.task,task);
     const options = ajv.compile(gate.options_schema);
-    const sample = {caller:{},runtime:{isolation:'container'},pipeline:{pipeline:'example'},
+    const sample = {workflow:{ref:'sample'},verification:{verification:'change-17',version:'v3',isolation:'container'},
+      caller:{},runtime:{isolation:'container'},pipeline:{pipeline:'example'},
       incident:{pipeline:'example',event:'alert'},program:{program:'example',isolation:'container'}}[row.onboard_scope];
     assert.ok(options(sample),task);
     for(const invalid of [{...sample,token:'never'}, {...sample,isolation:'native'}, {...sample,program:'a',pipeline:'b'}]) {
@@ -193,7 +194,7 @@ test('handoff picker distinguishes a goal from an access check and changes every
 test('private verification keeps the selected caller task and the check-only boundary across views',()=>{
   const proof=json(directory.verification_url);
   assert.equal(proof.goal,directory.verification_goal.id);
-  assert.equal(proof.preflight.target,'build');
+  assert.equal(proof.preflight.target,'private-check');
   assert.equal(proof.preflight.read_only,true);
   assert.equal(proof.resume.resubmit,false);
   assert.deepEqual(Object.keys(JSON.parse(proof.submit.text)).sort(),['isolation','verification','version']);
@@ -376,7 +377,7 @@ test('a sandbox link preserves read-only intent and never imports arbitrary code
   unknown.window.close();
 });
 
-test('the header switches views in both directions for each page and keeps all 30 guide contexts',()=>{
+test('the header switches views in both directions for each page and keeps all guide contexts',()=>{
   for(const path of ['', 'story/', 'skills/', 'validation/', 'how-to/', 'isolation/',
     ...Object.keys(tasks).map(task=>'how-to/'+task+'/')]) {
     const human=html(path);
@@ -547,5 +548,86 @@ test('monitoring examples, limitations, evidence and actions agree in HTML, JSON
       target.window.close();
     });
     dom.window.close();
+  }
+});
+
+test('approved workflows expose only their own inputs, read operations and resumable writes',()=>{
+  const ids = Object.keys(tasks).filter(id=>tasks[id].onboard_scope==='workflow');
+  assert.equal(ids.length,13);
+  assert.deepEqual(directory.workflows.map(w=>w.task),ids);
+  const ajv=new Ajv();
+  const start=read(directory.start_url);
+  assert.doesNotMatch(start,/\]\(FACTORY_/);
+  for(const {task:id,task_url,reads,writes,read_only} of directory.workflows){
+    const task=json(task_url);
+    assert.equal(task.task,id);
+    assert.deepEqual(task.workflow.reads,reads);
+    assert.deepEqual(task.workflow.writes,writes);
+    assert.equal(read_only,writes.length===0);
+    assert.equal(task.actions.includes('factory.objective'),!read_only);
+    assert.ok(start.includes(task.markdown_url));
+    const ready=ajv.compile(task.preflight.options_schema);
+    assert.ok(ready({ref:'approved-7'}));
+    for (const invalid of [{},{ref:'x',op:'run'},{ref:'alias',isolation:'container'},
+      {ref:'bad--ref'},{ref:'a'.repeat(49)},{ref:'../case'},{ref:'user',caller:'other'}]){
+      assert.equal(ready(invalid),false,id);
+    }
+    const {example,resume}=task.workflow;
+    const body=JSON.parse(example.text);
+    assert.equal(body.workflow,id);
+    assert.ok(ready({ref:body.ref}));
+    assert.ok((example.action==='factory.objective'?writes:reads).includes(body.op));
+    assert.ok(read(task.markdown_url).includes('do '+example.action+' '+example.target+' '+example.text));
+    if(read_only){
+      assert.equal(resume,undefined);
+      assert.equal(example.action,'factory.progress');
+    }else{
+      assert.match(read(task.markdown_url),/workflow_limit.*stop and check the original operation.*before any retry/);
+      assert.equal(resume.action,'factory.progress');
+      assert.equal(resume.target,example.target);
+      assert.deepEqual(JSON.parse(resume.text),{workflow:id,ref:body.ref,op:'resume'});
+    }
+  }
+  assert.equal(JSON.parse(tasks['pr-check'].workflow.example.text).op,'plan');
+  assert.deepEqual(directory.workflows.filter(w=>w.read_only).map(w=>w.task),
+    ['review-eligibility','comparison','host-evidence','device-continuity','infra-review']);
+});
+
+test('private checks preserve the submitted reference and separate feedback from receipt readback',()=>{
+  const goal=json(directory.verification_url);
+  const task=json(goal.task_url);
+  assert.equal(task.task,'private-check');
+  assert.equal(task.task,directory.verification_goal.target);
+  assert.equal(task.device,'build-worker');
+  assert.equal(task.device,goal.device);
+  const valid=new Ajv().compile(task.preflight.options_schema);
+  const original={verification:'check-7',version:'v3',isolation:'container'};
+  for (const isolation of ['container','gvisor','microvm']) assert.ok(valid({...original,isolation}));
+  assert.ok(valid({...original,headroom:true}));
+  for(const changed of [{headroom:false},{verification:'bad-'},{version:'A'},{isolation:'managed'},
+      {ref:'project'},{verification:'x'.repeat(49)},{version:''}]) assert.equal(valid({...original,...changed}),false);
+  assert.equal(goal.resume.text,goal.submit.text);
+  assert.equal(goal.resume.request_matches,true);
+  assert.equal(goal.feedback.requires_consent,true);
+  assert.equal(goal.receipt.independently_pinned_key,true);
+  assert.deepEqual(goal.receipt.require,{outcome:'pass',cleanup:'clear'});
+  assert.doesNotMatch(goal.briefs.check,/factory\.submit|factory\.objective/);
+});
+
+test('both verification panels link to the same fourteen guides with check-only agent shortcuts',()=>{
+  const expected=['private-check',...directory.workflows.map(w=>w.task)].sort();
+  for (const path of ['/?mode=check#verification','/agents/#verification']){
+    const dom=html(path);
+    try {
+      const doc=dom.window.document;
+      const links=[...doc.querySelectorAll('.proof-routes [data-workflow]')];
+      assert.deepEqual(links.map(a=>a.dataset.workflow).sort(),expected);
+      dom.window.eval(doc.querySelector('script').textContent);
+      for(const a of links) {
+        const id=a.dataset.workflow;
+        const expect=path.startsWith('/agents/') ? site+'agents/?task='+id+'&mode=check#brief' : tasks[id].guide+'?mode=check';
+        assert.equal(a.href,expect);
+      }
+    } finally {dom.window.close();}
   }
 });

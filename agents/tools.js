@@ -60,8 +60,8 @@
       {task,title,guide,task_url:guide+'task.json',markdown_url:guide+'index.md'}]);
   }
   if (document.getElementById('verification')) {
-    entries.push(['check-fix build private verification pull request check a proposed fix factory.onboard factory.submit factory.status receipt headroom',
-      {task:'build',goal:'check-fix',title:'Check a proposed fix',guide:site+'#verification',
+    entries.push(['check-fix private-check private verification pull request check a proposed fix factory.onboard factory.submit factory.status receipt headroom',
+      {task:'private-check',goal:'check-fix',title:'Check a proposed fix',guide:site+'#verification',
         task_url:handoff.verification_url,markdown_url:site+'agents/verification.md'}]);
   }
   search('search_useless_os_tasks','Find Useless OS how-tos by goal, skill or action. Returns up to ten guides and their JSON and Markdown links. Does not run work.',entries);

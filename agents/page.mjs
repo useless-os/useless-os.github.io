@@ -73,7 +73,7 @@ ${siteHeader('../','agents/')}
       </div>
       <div id="paired" hidden>
         <div class="choices">
-          <label for="task">Task<select id="task"><option value="">Use my current goal</option><optgroup label="Private verification"><option value="goal-check-fix" data-goal="check-fix" data-target="build" data-spec="${escape(JSON.stringify(verification))}">${verification.title}</option></optgroup><optgroup label="Sandbox tasks">${options}</optgroup><optgroup label="All guides">${choices}</optgroup></select></label>
+          <label for="task">Task<select id="task"><option value="">Use my current goal</option><optgroup label="Private verification"><option value="goal-check-fix" data-goal="check-fix" data-target="${verification.target}" data-spec="${escape(JSON.stringify(verification))}">${verification.title}</option></optgroup><optgroup label="Sandbox tasks">${options}</optgroup><optgroup label="All guides">${choices}</optgroup></select></label>
           <label id="sample-choice" hidden for="example">Code<select id="example"><option value="">Use my supplied code</option>${samples}</select></label>
           <p class="needs"><strong>Required inputs</strong> <span id="inputs"></span></p>
           <fieldset><legend>Scope of work</legend>
@@ -107,7 +107,7 @@ Use my existing profile or ask for the verified device address. Request pairing 
     </div>
   </section>
 </section>
-${verificationPanel(escape,true)}
+${verificationPanel(escape,tasks,true)}
 ${walkthrough(monitor,true)}
 <section class="report" id="sample-report" aria-labelledby="report-title">
   <div><div class="eyebrow"><i class="marker"></i>Sample final report</div>
